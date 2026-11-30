@@ -112,10 +112,6 @@ service firebase.storage {
 These rules allow public reads and writes from any authenticated session (including anonymous Participant sessions), which ReVISit's browser-based flow requires. They do not provide per-participant isolation or admin-only writes at the Firebase layer. Enable [App Check enforcement](#verify-the-deployed-setup) for Firestore and Storage, enable [ReVISit Authentication](./enabling-authentication.md) for analysis pages, and avoid storing directly identifying personal data in unencrypted study records.
 :::
 
-![Firebase Storage Rules tab with custom read and write rules entered](./img/enabling-authentication/step17.png)
-
-<!-- TODO: Screenshot — Show the Firebase Storage Rules tab with allow read: if true; and allow write: if request.auth != null; entered and the Publish button highlighted with a #FFBD59 border and arrow. Alt: Firebase Storage Rules tab with read and authenticated write rules entered. Replace ./img/enabling-authentication/step17.png. -->
-
 ## Adding automatic transcription for Think Aloud studies
 
 If you plan to use [Think Aloud](../../designing-studies/think-aloud.md) studies with Firebase and want transcripts, install the [Google Cloud Speech-to-Text extension](https://extensions.dev/extensions/googlecloud/speech-to-text) from the Firebase Extensions marketplace.
