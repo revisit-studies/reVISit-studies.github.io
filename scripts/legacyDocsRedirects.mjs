@@ -1,5 +1,23 @@
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
+
+// Every retired prefix recorded in versions.json history has a retained archive.
+const retiredVersions = {
+  'v1.0.6': [
+    '0.1.0',
+    'v1.0.0-beta5', 'v1.0.0-beta6', 'v1.0.0-beta8', 'v1.0.0-beta10',
+    'v1.0.0-beta11', 'v1.0.0-beta12', 'v1.0.0-beta13', 'v1.0.0-beta14',
+    'v1.0.0-beta15', 'v1.0.0-beta16',
+    'v1.0.0', 'v1.0.1', 'v1.0.2', 'v1.0.3', 'v1.0.4', 'v1.0.5',
+  ],
+  'v2.0.2': [
+    'v2.0.0-rc1', 'v2.0.0-rc2', 'v2.0.0-rc3', 'v2.0.0-rc4',
+    'v2.0.0-rc5', 'v2.0.0-rc6', '2.0.0-rc7', 'v2.0.0', 'v2.0.1',
+  ],
+  'v2.1.1': ['v2.1.0'],
+  'v2.3.2': ['v2.3.0', 'v2.3.1'],
+  'v2.4.3': ['v2.4.0', 'v2.4.1', 'v2.4.2'],
+};
 
 // These links keep the same topic in a retained snapshot. Only known paths are listed.
 const versionRedirects = [
@@ -68,7 +86,11 @@ const versionRedirects = [
   ]],
 ];
 
+const versionRoots = Object.entries(retiredVersions).flatMap(([archive, versions]) =>
+  versions.map(version => [version, archive]));
+
 const redirects = [
+  ...versionRoots.map(([version, archive]) => [`/docs/${version}/`, `/docs/${archive}/introduction/`]),
   ...versionRedirects.flatMap(([from, to, topics]) => topics.map(topic => [
     `/docs/${from}/${topic}/`, `/docs/${to}/${topic}/`,
   ])),
@@ -101,14 +123,49 @@ function redirectPage(target) {
 `;
 }
 
+// GitHub Pages serves 404.html for deep links without a dedicated redirect file.
+function redirectMissingRetiredPage(docsPath, versionMap) {
+  if (!location.pathname.startsWith(docsPath)) return;
+
+  const [version] = location.pathname.slice(docsPath.length).split('/');
+  if (!Object.hasOwn(versionMap, version)) return;
+
+  const target = docsPath + versionMap[version] + '/introduction/';
+  location.replace(target + location.search + location.hash);
+}
+
+async function addRetiredVersionFallback(outDir, docsPath, archivedVersions) {
+  const args = JSON.stringify([docsPath, Object.fromEntries(archivedVersions)]).replaceAll('<', '\\u003c');
+  const script = `<script id="retired-docs-redirect">(${redirectMissingRetiredPage.toString()})(...${args})</script>`;
+
+  const file = join(outDir, '404.html');
+  const page = await readFile(file, 'utf8');
+  if (!page.includes('<head>')) throw new Error('Cannot add retired docs redirects to 404.html');
+  await writeFile(file, page.replace('<head>', () => '<head>' + script));
+}
+
 export default function legacyDocsRedirects() {
   return {
     name: 'legacy-docs-redirects',
     // GitHub Pages serves these HTML files directly, including old TypeDoc .html URLs.
     async postBuild({ baseUrl, outDir, routesPaths }) {
       const routes = new Set(routesPaths);
+      const docsPath = baseUrl + 'docs/';
+      const archivedVersions = versionRoots.filter(([version]) =>
+        !routes.has(docsPath + version + '/introduction/'));
+      const allRedirects = new Map(redirects);
 
-      await Promise.all(redirects.map(async ([from, to]) => {
+      // Match same-path topics in the retained archive. Explicit redirects take precedence.
+      for (const [version, archive] of archivedVersions) {
+        const prefix = docsPath + archive + '/';
+        for (const route of routes) {
+          if (!route.startsWith(prefix)) continue;
+          const source = `/docs/${version}/${route.slice(prefix.length)}`;
+          if (!allRedirects.has(source)) allRedirects.set(source, '/' + route.slice(baseUrl.length));
+        }
+      }
+
+      await Promise.all([...allRedirects].map(async ([from, to]) => {
         if (routes.has(baseUrl + from.slice(1))) return;
 
         const target = baseUrl + to.slice(1);
@@ -124,6 +181,7 @@ export default function legacyDocsRedirects() {
           if (error.code !== 'EEXIST') throw error;
         }
       }));
+      await addRetiredVersionFallback(outDir, docsPath, archivedVersions);
     },
   };
 }
