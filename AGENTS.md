@@ -24,10 +24,23 @@ Verbiage
 - "Study Config": The configuration file that defines the parameters and settings of a user study.
 
 Study Configs
-The study configurations are defined in JSON files with schemas. These configs specify various aspects of the study, including the visualization tools to be used, the tasks participants need to complete, and the data sources involved. You can find the full definition of the study config typescript at https://raw.githubusercontent.com/revisit-studies/study/dev/src/parser/parser.ts. When adding new docs, always ready the current version of the schema and assume that you should read from the `dev` branch (replace dev in the string above if you're asked to look at a different branch).
+The study configurations are defined in JSON files with schemas. These configs specify various aspects of the study, including the visualization tools to be used, the tasks participants need to complete, and the data sources involved. You can find the full definition of the study config typescript at https://raw.githubusercontent.com/revisit-studies/study/dev/src/parser/parser.ts. Check the schema at the ref for the docs you are editing.
+
+- Use the study release tag from `current-release.json` in ReVISit config schema URLs under `docs/current`. Use `dev` under `docs/next`. The release script pins promoted Next examples to the new release tag.
+- Keep the existing historical schema pins in the reVISitPy examples. Run `yarn check:schemas` to verify the maintained examples.
 
 How you should interact with this docs codebase
 You should read docs related to features that you're adding Fore example, if we're adding anew component, read the docs for the other component types. You can run git commands but don't run them unless asked to. Don't interact with GitHub issues or pull requests directly. You should only ever write user facing documentation, we don't host any development/architectural documents in this repo.
 
+Current and Next docs
+- `docs/current` documents the latest study release. `docs/next` documents the study `dev` branch, including unreleased features. Each release archives `docs/current` into `versioned_docs/` and replaces it with `docs/next`.
+- Document unreleased features only in `docs/next`.
+- Apply every change to `docs/current` to the same file in `docs/next`, unless `dev` has removed or replaced that content. Otherwise the next release undoes the change. The `docs_drift.yml` workflow fails a pull request when a `docs/current` change is missing from `docs/next`; the `current-only` label skips it when that is intentional. The drift check treats the release-specific ReVISit schema refs in Current and Next as equivalent.
+- `typedoc/` and `libraries/` in both trees are generated from the study repo, so don't edit them. Library pages come from each library's `config.json` in the study repo. The committed `docs/next` copies are stale placeholders that every build regenerates from study `dev`, so they are expected to differ from `docs/current`.
+- Only edit `versioned_docs/` when asked to update an old release.
+
 Typedoc
 Typedoc is built from the app for every release and included as reference material so you don't need to add that to this repo. Assume it will be handled, but state your assumption.
+
+Retiring docs versions
+- When removing a version from `versions.json`, update `scripts/legacyDocsRedirects.mjs` in the same PR. Record the retired version and its retained replacement, compare the old published routes with the replacement, and add explicit redirects for moved pages with verified equivalents. Update any existing redirects that point into the version being removed. Verify the version entry and representative deep links in production and preview builds.
