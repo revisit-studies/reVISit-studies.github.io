@@ -147,7 +147,7 @@ To choose a different tab or change tab order, see [Configuring the Landing Page
 
 ```json title="public/global.json"
 {
-  "$schema": "https://raw.githubusercontent.com/revisit-studies/study/v3.0.0/src/parser/GlobalConfigSchema.json",
+  "$schema": "https://raw.githubusercontent.com/revisit-studies/study/dev/src/parser/GlobalConfigSchema.json",
   "configsList": ["basic-questionnaire-study"],
   "tabs": [{ "label": "Tutorials" }],
   "configs": {
