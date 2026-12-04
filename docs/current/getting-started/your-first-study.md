@@ -41,7 +41,7 @@ Create a new file called `config.json` in `basic-questionnaire-study`. Then, cop
 
 ```json title="public/basic-questionnaire-study/config.json"
 {
-    "$schema": "https://raw.githubusercontent.com/revisit-studies/study/dev/src/parser/StudyConfigSchema.json",
+    "$schema": "https://raw.githubusercontent.com/revisit-studies/study/v3.0.0/src/parser/StudyConfigSchema.json",
     "studyMetadata": {
         "title": "Basic Questionnaire Study",
         "version": "pilot",
@@ -147,7 +147,7 @@ To choose a different tab or change tab order, see [Configuring the Landing Page
 
 ```json title="public/global.json"
 {
-  "$schema": "https://raw.githubusercontent.com/revisit-studies/study/dev/src/parser/GlobalConfigSchema.json",
+  "$schema": "https://raw.githubusercontent.com/revisit-studies/study/v3.0.0/src/parser/GlobalConfigSchema.json",
   "configsList": ["basic-questionnaire-study"],
   "tabs": [{ "label": "Tutorials" }],
   "configs": {

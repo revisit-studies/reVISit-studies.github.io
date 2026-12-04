@@ -22,7 +22,7 @@ Before editing the replication Study Config, open [`public/global.json`](https:/
 
 ```json title="public/global.json"
 {
-  "$schema": "https://raw.githubusercontent.com/revisit-studies/study/dev/src/parser/GlobalConfigSchema.json",
+  "$schema": "https://raw.githubusercontent.com/revisit-studies/study/v3.0.0/src/parser/GlobalConfigSchema.json",
   "configsList": [
     "tutorial",
     "tutorial-replication"
