@@ -39,7 +39,7 @@ Check out the [detailed documentation](../../typedoc/interfaces/StudyConfig) for
 
 ## Study Metadata
 
-The study metadata defines elements such as the study title, authors, and description. The title and description are shown on the landing page when you have multiple studies. The other fields are hidden to the user, but are saved to the database with participant tracking information. This allows you to see which version of the study a participant took. For more detailed documentation on the study metadata, check out the [documentation](../../typedoc/interfaces/StudyMetadata).
+The study metadata defines elements such as the study title, authors, and description. The title, description, and optional `thumbnail` image are shown on the study card on the landing page. The other fields are hidden to the user, but are saved to the database with participant tracking information. This allows you to see which version of the study a participant took. For more detailed documentation on the study metadata, check out the [documentation](../../typedoc/interfaces/StudyMetadata).
 
 ## UI Configuration
 

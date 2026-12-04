@@ -50,10 +50,17 @@ Paths containing runtime placeholders, such as `my-study/assets/{{chart}}.tsx`, 
 | Disabled Sidebar | Component uses sidebar locations but sidebar is disabled | Enable the sidebar or move the location to belowStimulus or aboveStimulus |
 | Empty Sidebar | The sidebar is enabled but no component puts content in it | Set `uiConfig.withSidebar` to `false`, or add sidebar instructions, responses, or navigation buttons. See [Sidebar Configuration](./forms.md#sidebar-configuration) |
 | Default Contact Email | The contact email is set to the default value `contact@revisit.dev`. Please update it to your own email address | Update the contactEmail field in uiConfig to your own email address |
+| Local Storage Deployment | This study stores participant data in each participant's own browser (local storage), so the study designer cannot collect it. Local storage is only meant for development on localhost | Set VITE_STORAGE_ENGINE to firebase or supabase before deploying the study. See [Local storage deployment](#local-storage-deployment) |
 
 ### Default contact email
 
 The default contact email warning is suppressed on recognized local development hosts, such as `localhost`. Even if no warning appears during local testing, set `uiConfig.contactEmail` to your study team's address before collecting data. See [Set a Contact Email for Error Pages](#set-a-contact-email-for-error-pages).
+
+### Local storage deployment
+
+This warning appears when `VITE_STORAGE_ENGINE` in your `.env` file is set to `localStorage` and the study is opened from a host other than a local development host, such as `localhost` or `127.0.0.1`. With local storage, each participant's answers stay in their own browser, so you can't collect them. The warning is not shown while you develop locally. It appears on every study in the deployment, and the study page also shows an orange **Local Storage** badge in the top bar.
+
+To fix it, set up [Firebase](../data-and-deployment/firebase/setup.md) or [Supabase](../data-and-deployment/supabase/setup.md), set `VITE_STORAGE_ENGINE` to `firebase` or `supabase`, and deploy again.
 
 ## After the Config Loads
 
