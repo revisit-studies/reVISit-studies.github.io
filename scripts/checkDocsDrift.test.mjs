@@ -66,3 +66,42 @@ test('ignores generated references and checks head rather than the working tree'
   await write('docs/next/guide.md', '# Guide\n\nShared intro.\n\nFixed setup.\n');
   assert.deepEqual(await findDocsDrift(root, base, head), ['guide.md']);
 });
+
+const schema = ref => `https://raw.githubusercontent.com/revisit-studies/study/${ref}/src/parser/GlobalConfigSchema.json`;
+
+test('ignores a schema-ref-only edit even when Next removed the example', async t => {
+  const { root, write, commit } = await createSite(t);
+  await write('docs/current/guide.md', `# Guide\n\n${schema('dev')}\n`);
+  const base = commit('Current still points at dev');
+  await write('docs/current/guide.md', `# Guide\n\n${schema('v3.0.0')}\n`);
+  commit('Pin Current to the release');
+  assert.deepEqual(await findDocsDrift(root, base), []);
+});
+
+test('checks edits next to versioned schema URLs against a divergent Next page', async t => {
+  const { root, write, commit } = await createSite(t);
+  const guide = (ref, setup, extra = '') => `# Guide\n\n${extra}${schema(ref)}\n${setup}\n`;
+  await write('docs/current/guide.md', guide('v3.0.0', 'Shared setup.'));
+  await write('docs/next/guide.md', guide('dev', 'Shared setup.', 'Unreleased intro.\n\n'));
+  const base = commit('Different docs with their own refs');
+  await write('docs/current/guide.md', guide('v3.0.0', 'Fixed setup.'));
+  commit('Fix Current only');
+  assert.deepEqual(await findDocsDrift(root, base), ['guide.md']);
+  await write('docs/next/guide.md', guide('dev', 'Fixed setup.', 'Unreleased intro.\n\n'));
+  commit('Apply the fix to Next');
+  assert.deepEqual(await findDocsDrift(root, base), []);
+});
+
+test('checks additions and deletions for pages with versioned schema URLs', async t => {
+  const { root, write, commit, base } = await createSite(t);
+  await write('docs/current/new-page.md', `# New\n\n${schema('v3.0.0')}\n`);
+  await write('docs/next/new-page.md', `# New\n\n${schema('dev')}\n`);
+  const added = commit('Add matching pages with different schema refs');
+  assert.deepEqual(await findDocsDrift(root, base), []);
+  await rm(path.join(root, 'docs/current/new-page.md'));
+  commit('Remove Current page only');
+  assert.deepEqual(await findDocsDrift(root, added), ['new-page.md']);
+  await rm(path.join(root, 'docs/next/new-page.md'));
+  commit('Remove Next page too');
+  assert.deepEqual(await findDocsDrift(root, added), []);
+});

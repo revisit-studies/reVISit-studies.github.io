@@ -23,12 +23,16 @@ async function* markdownFiles(root, directory = '') {
   }
 }
 
+export function retargetDocsSchemaLinks(text, relative, targetRef) {
+  return text.replace(schemaUrl, (url, prefix, ref, suffix) =>
+    ref === historicalPins.get(relative) ? url : `${prefix}${targetRef}${suffix}`);
+}
+
 export async function pinPromotedSchemaLinks(docsDir, tag) {
   for await (const relative of markdownFiles(docsDir)) {
     const file = path.join(docsDir, relative);
     const original = await readFile(file, 'utf8');
-    const pinned = original.replace(schemaUrl, (url, prefix, ref, suffix) =>
-      ref === historicalPins.get(relative) ? url : `${prefix}${tag}${suffix}`);
+    const pinned = retargetDocsSchemaLinks(original, relative, tag);
     if (pinned !== original) await writeFile(file, pinned);
   }
 }

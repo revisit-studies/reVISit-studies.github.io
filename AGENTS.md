@@ -35,7 +35,7 @@ You should read docs related to features that you're adding Fore example, if we'
 Current and Next docs
 - `docs/current` documents the latest study release. `docs/next` documents the study `dev` branch, including unreleased features. Each release archives `docs/current` into `versioned_docs/` and replaces it with `docs/next`.
 - Document unreleased features only in `docs/next`.
-- Apply every change to `docs/current` to the same file in `docs/next`, unless `dev` has removed or replaced that content. Otherwise the next release undoes the change. The `docs_drift.yml` workflow fails a pull request when a `docs/current` change is missing from `docs/next`; the `current-only` label skips it when that is intentional.
+- Apply every change to `docs/current` to the same file in `docs/next`, unless `dev` has removed or replaced that content. Otherwise the next release undoes the change. The `docs_drift.yml` workflow fails a pull request when a `docs/current` change is missing from `docs/next`; the `current-only` label skips it when that is intentional. The drift check treats the release-specific ReVISit schema refs in Current and Next as equivalent.
 - `typedoc/` and `libraries/` in both trees are generated from the study repo, so don't edit them. Library pages come from each library's `config.json` in the study repo. The committed `docs/next` copies are stale placeholders that every build regenerates from study `dev`, so they are expected to differ from `docs/current`.
 - Only edit `versioned_docs/` when asked to update an old release.
 
