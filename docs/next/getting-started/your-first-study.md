@@ -143,7 +143,9 @@ After this, add `basic-questionnaire-study` at the start of the existing `config
 ]
 ```
 
-To choose a different tab or change tab order, see [Configuring the Landing Page](../data-and-deployment/landing-page.md).
+The **Tutorials** tab is hidden on the landing page by default. To see your study, open the settings menu (the gear icon in the top bar) on the landing page and select **Show tutorials**. Your browser remembers this choice.
+
+To choose a different tab that is always shown, change tab order, or sort studies into groups, see [Configuring the Landing Page](../data-and-deployment/landing-page.md).
 
 :::info
 Study IDs in `global.json` can include dots, spaces, and other special characters, but reVISit cleans them for URLs by replacing dots (`.`), spaces, and slashes (`/`) with underscores (`_`). (e.g. `example.revisit/study` becomes `example_revisit_study`)
