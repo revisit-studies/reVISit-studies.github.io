@@ -3,6 +3,7 @@ import { cp, mkdtemp, readFile, rm, symlink, writeFile } from 'node:fs/promises'
 import os from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { pinPromotedSchemaLinks } from './docsSchemaLinks.mjs';
 import { syncStudyDocs } from './syncStudyDocs.mjs';
 import { verifyStudyRelease } from './resolveStudyRelease.mjs';
 
@@ -62,12 +63,14 @@ export async function createDocsVersion({ siteDir, tag, docsRef, studyCommit, st
       cwd: siteDir, maxBuffer: 128 * 1024 * 1024,
     });
     execFileSync('tar', ['-xf', '-', '-C', staging], { input: archive });
-    if (studyDir) await syncStudyDocs(studyDir, path.join(staging, 'docs/next'));
+    const promotedDocs = path.join(staging, 'docs/next');
+    await pinPromotedSchemaLinks(promotedDocs, tag);
+    if (studyDir) await syncStudyDocs(studyDir, promotedDocs);
 
     await cp(path.join(staging, `versioned_docs/version-${current.version}`), path.join(siteDir, `versioned_docs/version-${current.version}`), { recursive: true });
     await cp(path.join(staging, `versioned_sidebars/version-${current.version}-sidebars.json`), path.join(siteDir, `versioned_sidebars/version-${current.version}-sidebars.json`));
     await rm(path.join(siteDir, 'docs/current'), { recursive: true });
-    await cp(path.join(staging, 'docs/next'), path.join(siteDir, 'docs/current'), { recursive: true });
+    await cp(promotedDocs, path.join(siteDir, 'docs/current'), { recursive: true });
     await cp(path.join(staging, 'sidebars.next.ts'), path.join(siteDir, 'sidebars.current.ts'));
     await writeFile(path.join(siteDir, 'versions.json'), `${JSON.stringify([current.version, ...versions], null, 2)}\n`);
     await writeFile(statePath, `${JSON.stringify(source, null, 2)}\n`);

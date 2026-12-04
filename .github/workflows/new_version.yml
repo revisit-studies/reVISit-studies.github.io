@@ -84,6 +84,7 @@ jobs:
 
       - name: Validate release snapshot
         run: |
+          yarn check:schemas
           yarn test
           yarn typecheck
           yarn build
