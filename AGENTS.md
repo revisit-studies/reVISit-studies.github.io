@@ -41,3 +41,6 @@ Current and Next docs
 
 Typedoc
 Typedoc is built from the app for every release and included as reference material so you don't need to add that to this repo. Assume it will be handled, but state your assumption.
+
+Retiring docs versions
+- When removing a version from `versions.json`, update `scripts/legacyDocsRedirects.mjs` in the same PR. Record the retired version and its retained replacement, compare the old published routes with the replacement, and add explicit redirects for moved pages with verified equivalents. Update any existing redirects that point into the version being removed. Verify the version entry and representative deep links in production and preview builds.
