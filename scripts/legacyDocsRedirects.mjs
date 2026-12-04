@@ -1,12 +1,18 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 
+// These beta releases published the Firebase setup and deployment guides under /tutorials/.
+const betaTutorialVersions = [
+  'v1.0.0-beta5', 'v1.0.0-beta6', 'v1.0.0-beta8',
+  'v1.0.0-beta10', 'v1.0.0-beta11', 'v1.0.0-beta12',
+];
+
 // Every retired prefix recorded in versions.json history has a retained archive.
 const retiredVersions = {
   'v1.0.6': [
     '0.1.0',
-    'v1.0.0-beta5', 'v1.0.0-beta6', 'v1.0.0-beta8', 'v1.0.0-beta10',
-    'v1.0.0-beta11', 'v1.0.0-beta12', 'v1.0.0-beta13', 'v1.0.0-beta14',
+    ...betaTutorialVersions,
+    'v1.0.0-beta13', 'v1.0.0-beta14',
     'v1.0.0-beta15', 'v1.0.0-beta16',
     'v1.0.0', 'v1.0.1', 'v1.0.2', 'v1.0.3', 'v1.0.4', 'v1.0.5',
   ],
@@ -19,80 +25,13 @@ const retiredVersions = {
   'v2.4.3': ['v2.4.0', 'v2.4.1', 'v2.4.2'],
 };
 
-// These links keep the same topic in a retained snapshot. Only known paths are listed.
-const versionRedirects = [
-  ['v1.0.0-beta16', 'v1.0.6', ['data-and-deployment/deploying-to-static-website']],
-  ['v1.0.0', 'v1.0.6', [
-    'analysis/dashboard',
-    'analysis/tableview',
-    'getting-started/installation',
-    'typedoc',
-  ]],
-  ['v1.0.1', 'v1.0.6', [
-    'analysis/dashboard',
-    'analysis/tableview',
-  ]],
-  ['v1.0.2', 'v1.0.6', [
-    'data-and-deployment/prolific-integration',
-    'introduction',
-    'typedoc',
-    'typedoc/interfaces/ImageComponent',
-  ]],
-  ['v1.0.4', 'v1.0.6', [
-    'analysis/dashboard',
-    'analysis/tableview',
-    'data-and-deployment/firebase-setup',
-    'introduction',
-    'typedoc/interfaces/BaseResponse',
-    'typedoc/interfaces/LikertResponse',
-    'typedoc/interfaces/MarkdownComponent',
-    'typedoc/interfaces/SliderResponse',
-  ]],
-  ['v2.0.0', 'v2.0.2', [
-    'data-and-deployment/lifecycle-of-revisit',
-    'data-and-deployment/prolific-integration',
-    'introduction',
-    'revisitpy/examples',
-    'typedoc',
-  ]],
-  ['v2.0.1', 'v2.0.2', [
-    'analysis/data-export',
-    'designing-studies/provenance-tracking',
-  ]],
-  ['v2.1.0', 'v2.1.1', [
-    'analysis/table',
-    'typedoc/interfaces/Answer',
-    'typedoc/interfaces/ReactComponent',
-    'typedoc/interfaces/ShortTextResponse',
-  ]],
-  ['v2.4.1', 'v2.4.3', [
-    'analysis/live-monitor',
-    'designing-studies/plugin-libraries',
-    'designing-studies/record-screen',
-    'getting-started',
-    'getting-started/your-first-study',
-    'introduction',
-    'libraries/sam',
-    'typedoc/interfaces/BaseResponse',
-    'typedoc/interfaces/CheckboxResponse',
-    'typedoc/interfaces/ComponentBlock',
-    'typedoc/interfaces/ImageComponent',
-    'typedoc/interfaces/LongTextResponse',
-    'typedoc/interfaces/ReactComponent',
-    'typedoc/interfaces/SliderResponse',
-    'typedoc/interfaces/StudyRules',
-    'typedoc/interfaces/VegaComponentPath',
-    'typedoc/interfaces/VideoComponent',
-  ]],
-];
-
 const versionRoots = Object.entries(retiredVersions).flatMap(([archive, versions]) =>
   versions.map(version => [version, archive]));
 
 const redirects = [
   ...versionRoots.map(([version, archive]) => [`/docs/${version}/`, `/docs/${archive}/introduction/`]),
-  ...versionRedirects.flatMap(([from, to, topics]) => topics.map(topic => [
-    `/docs/${from}/${topic}/`, `/docs/${to}/${topic}/`,
+  ...betaTutorialVersions.flatMap(version => ['firebase-setup', 'deploying-to-static-website'].map(topic => [
+    `/docs/${version}/tutorials/${topic}/`, `/docs/v1.0.6/data-and-deployment/${topic}/`,
   ])),
   ['/docs/', '/docs/introduction/'],
   ['/docs/typedoc/interfaces/MatrixResponse/', '/docs/typedoc/type-aliases/MatrixResponse/'],
