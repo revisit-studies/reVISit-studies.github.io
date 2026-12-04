@@ -3,35 +3,13 @@ import type { Config } from "@docusaurus/types";
 import type * as Preset from "@docusaurus/preset-classic";
 import currentRelease from "./current-release.json";
 
-const enableGtag = process.env.ENABLE_GTAG === "true";
 const baseUrl = process.env.BASE_URL || "/";
 const isPreviewBuild = baseUrl !== "/";
 
 const config: Config = {
   title: "Home | ReVISit",
   tagline: "reVISit: Reproducible and Powerful Visualization User Studies",
-  // Use a conventional raster favicon so link unfurlers can display the site
-  // icon. Its fixed light tile remains legible in both light and dark clients.
-  favicon: "favicon.ico",
-  headTags: [
-    {
-      tagName: "link",
-      attributes: {
-        rel: "icon",
-        type: "image/png",
-        sizes: "256x256",
-        href: "/img/logos/favicon.png",
-      },
-    },
-    {
-      tagName: "link",
-      attributes: {
-        rel: "apple-touch-icon",
-        sizes: "256x256",
-        href: "/img/logos/favicon.png",
-      },
-    },
-  ],
+  favicon: "img/logos/favicon.svg",
 
   url: "https://revisit.dev",
   baseUrl,
@@ -96,14 +74,10 @@ const config: Config = {
         theme: {
           customCss: "./src/css/custom.css",
         },
-        ...(enableGtag
-          ? {
-              gtag: {
-                trackingID: "G-FLX70EGV5P",
-                anonymizeIP: true,
-              },
-            }
-          : {}),
+        gtag: {
+          trackingID: "G-FLX70EGV5P",
+          anonymizeIP: true,
+        },
       } satisfies Preset.Options,
     ],
   ],
@@ -172,8 +146,9 @@ const config: Config = {
       title: "ReVISit",
       logo: {
         alt: "ReVISit Logo",
-        src: "img/logos/revisitLogoThumbnail-dotted-light.svg",
-        srcDark: "img/logos/revisitLogoThumbnail-dotted-dark.svg",
+        // The wordmark is illegible at navbar size, so use the compact mark,
+        // which works on both light and dark backgrounds.
+        src: "img/logos/favicon.svg",
       },
       items: [
         {

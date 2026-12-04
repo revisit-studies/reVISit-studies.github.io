@@ -24,7 +24,10 @@ Verbiage
 - "Study Config": The configuration file that defines the parameters and settings of a user study.
 
 Study Configs
-The study configurations are defined in JSON files with schemas. These configs specify various aspects of the study, including the visualization tools to be used, the tasks participants need to complete, and the data sources involved. You can find the full definition of the study config typescript at https://raw.githubusercontent.com/revisit-studies/study/dev/src/parser/parser.ts. When adding new docs, always ready the current version of the schema and assume that you should read from the `dev` branch (replace dev in the string above if you're asked to look at a different branch).
+The study configurations are defined in JSON files with schemas. These configs specify various aspects of the study, including the visualization tools to be used, the tasks participants need to complete, and the data sources involved. You can find the full definition of the study config typescript at https://raw.githubusercontent.com/revisit-studies/study/dev/src/parser/parser.ts. Check the schema at the ref for the docs you are editing.
+
+- Use the study release tag from `current-release.json` in ReVISit config schema URLs under `docs/current`. Use `dev` under `docs/next`. The release script pins promoted Next examples to the new release tag.
+- Keep the existing historical schema pins in the reVISitPy examples. Run `yarn check:schemas` to verify the maintained examples.
 
 How you should interact with this docs codebase
 You should read docs related to features that you're adding Fore example, if we're adding anew component, read the docs for the other component types. You can run git commands but don't run them unless asked to. Don't interact with GitHub issues or pull requests directly. You should only ever write user facing documentation, we don't host any development/architectural documents in this repo.
