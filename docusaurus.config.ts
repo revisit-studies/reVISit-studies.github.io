@@ -1,30 +1,20 @@
 import { themes as prismThemes } from "prism-react-renderer";
 import type { Config } from "@docusaurus/types";
 import type * as Preset from "@docusaurus/preset-classic";
+import currentRelease from "./current-release.json";
 
-const enableGtag = process.env.ENABLE_GTAG === "true";
-const isPreviewBuild = Boolean(process.env.BASE_URL);
+const baseUrl = process.env.BASE_URL || "/";
+const isPreviewBuild = baseUrl !== "/";
 
 const config: Config = {
   title: "Home | ReVISit",
   tagline: "reVISit: Reproducible and Powerful Visualization User Studies",
-  // Browsers use the scalable SVG favicon. Link unfurlers can use the separate
-  // raster touch icon below for compact previews.
   favicon: "img/logos/favicon.svg",
-  headTags: [
-    {
-      tagName: "link",
-      attributes: {
-        rel: "apple-touch-icon",
-        sizes: "256x256",
-        href: "/img/logos/favicon.png",
-      },
-    },
-  ],
 
   url: "https://revisit.dev",
-  baseUrl: process.env.BASE_URL ?? "/",
+  baseUrl,
   trailingSlash: true,
+  noIndex: isPreviewBuild,
 
   organizationName: "University of Utah", // Usually your GitHub org/user name.
   projectName: "ReVISit", // Usually your repo name.
@@ -60,7 +50,8 @@ const config: Config = {
       "classic",
       {
         docs: {
-          sidebarPath: "./sidebars.ts",
+          path: "docs/current",
+          sidebarPath: "./sidebars.current.ts",
           showLastUpdateTime: true,
           showLastUpdateAuthor: false,
           editUrl: ({ versionDocsDirPath, docPath }) => {
@@ -70,8 +61,9 @@ const config: Config = {
             return `https://github.com/revisit-studies/reVISit-studies.github.io/edit/main/${versionDocsDirPath}/${docPath}`;
           },
           lastVersion: "current",
+          includeCurrentVersion: true,
           versions: {
-            current: { label: "v2.4.4", path: "" },
+            current: { label: currentRelease.version, path: "", banner: "none" },
           },
         },
         blog: {
@@ -82,16 +74,24 @@ const config: Config = {
         theme: {
           customCss: "./src/css/custom.css",
         },
-        ...(enableGtag
-          ? {
-              gtag: {
-                trackingID: "G-FLX70EGV5P",
-                anonymizeIP: true,
-              },
-            }
-          : {}),
+        gtag: {
+          trackingID: "G-FLX70EGV5P",
+          anonymizeIP: true,
+        },
       } satisfies Preset.Options,
     ],
+  ],
+
+  plugins: [
+    ["@docusaurus/plugin-content-docs", {
+      id: "next",
+      path: "docs/next",
+      routeBasePath: "docs/next",
+      sidebarPath: "./sidebars.next.ts",
+      versions: { current: { label: "Next", path: "", banner: "unreleased" } },
+      editUrl: ({ docPath }) => docPath.startsWith("typedoc/") ? undefined
+        : `https://github.com/revisit-studies/reVISit-studies.github.io/edit/main/docs/next/${docPath}`,
+    }],
   ],
 
   themeConfig: {
@@ -146,18 +146,19 @@ const config: Config = {
       title: "ReVISit",
       logo: {
         alt: "ReVISit Logo",
-        src: "img/logos/revisitLogoThumbnail-dotted-light.svg",
-        srcDark: "img/logos/revisitLogoThumbnail-dotted-dark.svg",
+        // The wordmark is illegible at navbar size, so use the compact mark,
+        // which works on both light and dark backgrounds.
+        src: "img/logos/favicon.svg",
       },
       items: [
         {
-          type: "docSidebar",
+          type: "custom-docSidebar",
           sidebarId: "docs",
           position: "left",
           label: "Documentation",
         },
         {
-          type: "docSidebar",
+          type: "custom-docSidebar",
           sidebarId: "reference",
           position: "left",
           label: "Reference",
@@ -171,7 +172,7 @@ const config: Config = {
           position: "left",
         },
         {
-          type: "docsVersionDropdown",
+          type: "custom-docsVersions",
           position: "right",
         },
         {
@@ -180,6 +181,7 @@ const config: Config = {
           position: "right",
         },
         {
+          type: "custom-versionedLink",
           href: "https://revisit.dev/study/",
           label: "Demo",
           position: "right",
