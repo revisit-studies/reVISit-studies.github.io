@@ -1,78 +1,115 @@
+import { isUtf8 } from 'node:buffer';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { writeFileSync } from 'node:fs';
 import { mkdtemp, rm } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { retargetDocsSchemaLinks } from './docsSchemaLinks.mjs';
 
+const maxBuffer = 512 * 1024 * 1024;
 // Builds regenerate these from the study repository, so Next follows study dev.
 const generatedDirectories = ['typedoc/', 'libraries/'];
 
-// Recompute the patch after normalizing the links so a ref-only edit has no hunks.
-function normalizedChangeIsInNext(scratch, [before, after, next]) {
-  if (before === after || after === next) return true;
-  if (before === undefined || after === undefined || next === undefined) return false;
+function diffEdits(directory, target) {
+  const diff = spawnSync('git', [
+    'diff', '--no-index', '--no-ext-diff', '--no-textconv', '--no-color',
+    '--unified=0', '--no-indent-heuristic', '--', 'base', target,
+  ], { cwd: directory, encoding: 'utf8', maxBuffer });
+  if (diff.status === 0) return [];
+  if (diff.status !== 1) throw diff.error ?? new Error(diff.stderr || 'Could not diff docs.');
 
-  for (const directory of ['before', 'after']) mkdirSync(path.join(scratch, directory), { recursive: true });
-  writeFileSync(path.join(scratch, 'before/page.md'), before);
-  writeFileSync(path.join(scratch, 'after/page.md'), after);
-  writeFileSync(path.join(scratch, 'page.md'), next);
-  const options = { cwd: scratch, encoding: 'utf8', maxBuffer: 512 * 1024 * 1024 };
-  const patch = spawnSync('git', ['diff', '--no-index', '--', 'before/page.md', 'after/page.md'], options);
-  if (patch.status !== 1) throw patch.error ?? new Error(patch.stderr || 'Could not diff normalized docs.');
-  return spawnSync('git', ['apply', '--check', '--reverse', '-C1', '-p2'], {
-    ...options, input: patch.stdout,
-  }).status === 0;
+  const edits = [];
+  let edit;
+  for (const line of diff.stdout.split('\n')) {
+    const hunk = /^@@ -(\d+)(?:,(\d+))? \+\d+(?:,\d+)? @@/.exec(line);
+    if (hunk) {
+      const count = Number(hunk[2] ?? 1);
+      const start = Number(hunk[1]) - (count === 0 ? 0 : 1);
+      edit = { start, end: start + count, added: [], removed: [] };
+      edits.push(edit);
+    } else if (edit && line.startsWith('+')) {
+      edit.added.push(line.slice(1));
+    } else if (edit && line.startsWith('-')) {
+      edit.removed.push(line.slice(1));
+    }
+  }
+  return edits;
+}
+
+function textChangesAreInNext(directory, previous, current, next) {
+  if (current === next) return true;
+
+  writeFileSync(path.join(directory, 'base'), previous);
+  writeFileSync(path.join(directory, 'current'), current);
+  writeFileSync(path.join(directory, 'next'), next);
+  // Both diffs start at the same file. An edit in a repeated passage can only
+  // match a Next edit at the corresponding base lines.
+  const nextEdits = diffEdits(directory, 'next');
+  return diffEdits(directory, 'current').every(edit => {
+    let { start, end } = edit;
+    // When a paragraph is removed, Next may still need its blank separator
+    // for an unreleased paragraph at that spot.
+    if (!edit.added.length && edit.removed.some(line => line.trim())) {
+      while (!edit.removed[start - edit.start].trim()) start += 1;
+      while (!edit.removed[end - edit.start - 1].trim()) end -= 1;
+    }
+    const match = nextEdits.find(candidate => edit.added.length
+      ? candidate.start === start && candidate.end === end
+      : candidate.start <= start && candidate.end >= end);
+    if (!match) return false;
+
+    // Next may insert unreleased lines before, after, or between shared lines.
+    let index = 0;
+    for (const line of edit.added) {
+      index = match.added.indexOf(line, index);
+      if (index === -1) return false;
+      index += 1;
+    }
+    return true;
+  });
 }
 
 // Lists hand-written docs/current files whose changes since base are missing from docs/next.
-// Next can hold unreleased content, so a change only has to be present there, not identical.
 export async function findDocsDrift(siteDir, base, head = 'HEAD') {
-  const git = (args, options = {}) => execFileSync('git', args, { cwd: siteDir, encoding: 'utf8', maxBuffer: 512 * 1024 * 1024, ...options });
+  const git = (args, options = {}) => execFileSync('git', args, { cwd: siteDir, encoding: 'utf8', maxBuffer, ...options });
   const blob = (ref, file) => {
     try {
-      return git(['rev-parse', '--verify', '--quiet', `${ref}:${file}`], { stdio: ['ignore', 'pipe', 'ignore'] }).trim();
-    } catch {
+      return git(['rev-parse', '--verify', '--quiet', `${ref}:${file}`], {
+        stdio: ['ignore', 'pipe', 'ignore'],
+      }).trim();
+    } catch (error) {
+      if (error.status !== 1) throw error;
       return undefined;
     }
   };
   const ancestor = git(['merge-base', base, head]).trim();
-  const range = `${ancestor}..${head}`;
-  const changed = git(['diff', '--name-only', '--no-renames', range, '--', 'docs/current'])
-    .split('\n')
+  const changed = git(['diff', '--name-only', '--no-renames', '-z', ancestor, head, '--', 'docs/current'])
+    .split('\0')
     .filter(Boolean)
     .map(file => file.slice('docs/current/'.length))
     .filter(file => !generatedDirectories.some(directory => file.startsWith(directory)));
   if (!changed.length) return [];
 
-  // Check against head's tree in a scratch index so the working tree does not matter.
   const scratch = await mkdtemp(path.join(os.tmpdir(), 'revisit-docs-drift-'));
   try {
-    const env = { ...process.env, GIT_INDEX_FILE: path.join(scratch, 'index') };
-    git(['read-tree', head], { env });
     return changed.filter(file => {
-      // Identical files, including images, and deletions made in both trees need no patch.
+      const previousBlob = blob(ancestor, `docs/current/${file}`);
       const currentBlob = blob(head, `docs/current/${file}`);
       const nextBlob = blob(head, `docs/next/${file}`);
-      if (currentBlob === nextBlob) return false;
-      if (/\.mdx?$/.test(file)) {
-        const contents = [blob(ancestor, `docs/current/${file}`), currentBlob, nextBlob]
-          .map(id => id && git(['cat-file', 'blob', id]));
-        const normalized = contents.map(text => text === undefined ? text : retargetDocsSchemaLinks(text, file, 'dev'));
-        if (normalized.some((text, index) => text !== contents[index])) {
-          return !normalizedChangeIsInNext(scratch, normalized);
-        }
-      }
-      const patch = git(['diff', '--binary', '--no-renames', range, '--', `docs/current/${file}`]);
-      try {
-        // The change is in Next if undoing it there applies cleanly. One line of context
-        // lets this match where Next has unreleased content next to the change.
-        git(['apply', '--cached', '--check', '--reverse', '-C1', '-p3', '--directory=docs/next'], { env, input: patch, stdio: ['pipe', 'ignore', 'ignore'] });
-        return false;
-      } catch {
-        return true;
-      }
+      if (currentBlob === nextBlob || previousBlob === currentBlob) return false;
+      if (!currentBlob) return true;
+
+      const files = [previousBlob, currentBlob, nextBlob].map(id =>
+        id ? git(['cat-file', 'blob', id], { encoding: 'buffer' }) : Buffer.alloc(0));
+      // Binary assets must match exactly. The blob check above handles a match.
+      if (files.some(content => content.includes(0) || !isUtf8(content))) return true;
+      const text = files.map(content => {
+        const decoded = content.toString('utf8');
+        return /\.mdx?$/.test(file) ? retargetDocsSchemaLinks(decoded, file, 'dev') : decoded;
+      });
+      if (previousBlob && text[0] === text[1]) return false;
+      return !nextBlob || !textChangesAreInNext(scratch, ...text);
     });
   } finally {
     await rm(scratch, { recursive: true, force: true });
