@@ -247,3 +247,101 @@ test('checks a reordered section while allowing additional Next sections', async
   commit('Apply shared order and keep the Next section');
   assert.deepEqual(await findDocsDrift(root, base), []);
 });
+
+test('cannot find a corrected value in a different answer or its feedback', async t => {
+  const { root, write, commit } = await createSite(t);
+  const guide = answers => '# Guide\n\n```json\n[\n' + answers + '\n]\n```\n';
+  const answer = value => '  {\n    "id": "response",\n    "answer": ' + value + '\n  }';
+  await write('docs/current/guide.md', guide(answer(17)));
+  await write('docs/next/guide.md', guide(answer(17)));
+  const base = commit('Share the answer');
+  await write('docs/current/guide.md', guide(answer(15)));
+  await write('docs/next/guide.md', guide(answer('16,\n    "feedback": {"incorrectText": "You entered 15."}')));
+  commit('Mention the expected answer in feedback but use the wrong value');
+  assert.deepEqual(await findDocsDrift(root, base), ['guide.md']);
+
+  const preview = ',\n  {\n    "id": "preview",\n    "answer": 15\n  }';
+  await write('docs/next/guide.md', guide(answer(20) + preview));
+  commit('Use the expected value in another answer');
+  assert.deepEqual(await findDocsDrift(root, base), ['guide.md']);
+
+  await write('docs/next/guide.md', guide(answer(15) + preview));
+  commit('Fix the shared answer next to the preview answer');
+  assert.deepEqual(await findDocsDrift(root, base), []);
+});
+
+test('anchors repeated Returns headings to their own functions', async t => {
+  const { root, write, commit } = await createSite(t);
+  const fn = (name, result) => '### ' + name + '\n\n### Returns\n' + result + '\n\n';
+  const guide = (response, preview) => '# Functions\n\n' + fn('component()', 'Component.')
+    + (preview ? fn('previewResponse()', preview) : '') + fn('response()', response);
+  await write('docs/current/guide.md', guide('Old response.'));
+  await write('docs/next/guide.md', guide('Old response.', 'Old response.'));
+  const base = commit('Add an independent preview function in Next');
+  await write('docs/current/guide.md', guide('Fixed response.'));
+  await write('docs/next/guide.md', guide('Old response.', 'Fixed response.'));
+  commit('Fix the wrong Returns section in Next');
+  assert.deepEqual(await findDocsDrift(root, base), ['guide.md']);
+
+  await write('docs/next/guide.md', guide('Fixed response.', 'Old response.'));
+  commit('Fix the matching Returns section in Next');
+  assert.deepEqual(await findDocsDrift(root, base), []);
+});
+
+test('detects deletion moved across sections and allows pre-existing Next copies', async t => {
+  const { root, write, commit } = await createSite(t);
+  const guide = (setup, deploy) => '# Guide\n\n' + setup + '## Deploy\n' + deploy + 'Shared deployment.\n';
+  const obsolete = 'Old permission instructions.\n';
+  const setup = '## Setup\n' + obsolete + '\n';
+  await write('docs/current/guide.md', guide(setup, ''));
+  await write('docs/next/guide.md', guide(setup, ''));
+  const base = commit('Share the setup instructions');
+  await write('docs/current/guide.md', guide('', ''));
+  await write('docs/next/guide.md', guide('', obsolete));
+  commit('Move removed text to another Next section');
+  assert.deepEqual(await findDocsDrift(root, base), ['guide.md']);
+
+  await write('docs/next/guide.md', guide(setup.replace('## Setup', '## Prepare'), ''));
+  commit('Rename the removed Next section while retaining its content');
+  assert.deepEqual(await findDocsDrift(root, base), ['guide.md']);
+
+  await write('docs/current/guide.md', guide(setup, ''));
+  await write('docs/next/guide.md', guide(setup, obsolete));
+  const duplicateBase = commit('Next already has an independent duplicate');
+  await write('docs/current/guide.md', guide('', ''));
+  await write('docs/next/guide.md', guide('', obsolete));
+  commit('Remove only the corresponding setup section');
+  assert.deepEqual(await findDocsDrift(root, duplicateBase), []);
+});
+
+test('allows a corrected answer beside a separate Next-only use of the old value', async t => {
+  const { root, write, commit } = await createSite(t);
+  const guide = (answer, extra = '') => '# Guide\n\n```json\n{\n  "id": "response",\n  "answer": '
+    + answer + '\n}\n```\n\n' + extra;
+  const extra = 'Next-only example.\n\n```json\n{\n  "id": "preview",\n  "answer": 17\n}\n```\n';
+  await write('docs/current/guide.md', guide(17));
+  await write('docs/next/guide.md', guide(17, extra));
+  const base = commit('Share the answer');
+  await write('docs/current/guide.md', guide(15));
+  await write('docs/next/guide.md', guide(15, extra));
+  commit('Correct the shared answer and keep the separate preview example');
+  assert.deepEqual(await findDocsDrift(root, base), []);
+});
+
+test('checks only section order constraints introduced by Current', async t => {
+  const { root, write, commit } = await createSite(t);
+  const guide = (...titles) => '# Guide\n\n' + titles.map(title => '## ' + title + '\nText for ' + title + '.\n\n').join('');
+  const before = guide('Alpha', 'Beta', 'Gamma', 'Delta');
+  await write('docs/current/guide.md', before);
+  await write('docs/next/guide.md', before);
+  const base = commit('Share the original section order');
+  await write('docs/current/guide.md', guide('Prerequisite', 'Alpha', 'Beta', 'Gamma', 'Delta'));
+  await write('docs/next/guide.md', guide('Alpha', 'Prerequisite', 'Beta', 'Gamma', 'Delta'));
+  commit('Put the new prerequisite in the wrong position in Next');
+  assert.deepEqual(await findDocsDrift(root, base), ['guide.md']);
+
+  await write('docs/current/guide.md', guide('Beta', 'Prerequisite', 'Alpha', 'Gamma', 'Delta'));
+  await write('docs/next/guide.md', guide('Beta', 'Prerequisite', 'Alpha', 'Delta', 'Gamma'));
+  commit('Apply the prerequisite order and keep the separate Next reorder');
+  assert.deepEqual(await findDocsDrift(root, base), []);
+});

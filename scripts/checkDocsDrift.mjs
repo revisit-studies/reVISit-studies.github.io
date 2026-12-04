@@ -40,10 +40,9 @@ function diffEdits(directory, target) {
 // Authored docs use ATX headings. Track ancestors and repeated titles so a
 // preview section cannot satisfy an edit to a different section of the page.
 function markdownSections(text) {
-  const sections = new Map([['', []]]);
-  const occurrences = new Map();
+  let section = { lines: [] };
+  const sections = [section];
   const ancestors = [];
-  let lines = sections.get('');
   let fence;
   const source = text.split('\n');
   const frontMatterEnd = source[0]?.trim() === '---'
@@ -63,23 +62,79 @@ function markdownSections(text) {
         if (heading) {
           const depth = heading[1].length;
           while (ancestors.at(-1)?.depth >= depth) ancestors.pop();
-          const parent = ancestors.at(-1)?.key ?? '';
-          const title = JSON.stringify([parent, depth, heading[2]]);
-          const occurrence = (occurrences.get(title) ?? 0) + 1;
-          occurrences.set(title, occurrence);
-          const key = `${title}:${occurrence}`;
-          ancestors.push({ depth, key });
-          lines = [];
-          sections.set(key, lines);
+          section = { depth, parent: ancestors.at(-1), title: heading[2], lines: [] };
+          ancestors.push(section);
+          sections.push(section);
         }
       }
     }
-    lines.push(line);
+    section.lines.push(line);
   }
   return sections;
 }
 
-function compareEdits(currentEdits, nextEdits) {
+function headingCounts(sections) {
+  const counts = new Map();
+  for (const { depth, title } of sections.slice(1)) {
+    const key = JSON.stringify([depth, title]);
+    counts.set(key, (counts.get(key) ?? 0) + 1);
+  }
+  return counts;
+}
+
+function sectionMaps(documents) {
+  const counts = documents.map(headingCounts);
+  const repeated = new Set(counts.flatMap(count => [...count].filter(([, n]) => n > 1).map(([key]) => key)));
+  const shared = new Set([...counts[1].keys()].filter(key => counts[1].get(key) === 1 && counts[3].get(key) === 1));
+  return documents.map(document => {
+    const keys = new Map();
+    const anchors = new Map();
+    const occurrences = new Map();
+    return new Map(document.map(section => {
+      if (!section.title) return ['', section.lines];
+      const parent = keys.get(section.parent) ?? '';
+      const title = JSON.stringify([section.depth, section.title]);
+      // Same-level labels such as Returns belong to the nearest shared
+      // function heading. Ignore new Next-only function headings as anchors.
+      const identity = JSON.stringify([parent, title, repeated.has(title) ? anchors.get(parent) : undefined]);
+      const index = (occurrences.get(identity) ?? 0) + 1;
+      occurrences.set(identity, index);
+      const key = `${identity}:${index}`;
+      keys.set(section, key);
+      if (shared.has(title)) anchors.set(parent, title);
+      return [key, section.lines];
+    }));
+  });
+}
+
+function tokens(text) {
+  return text.match(/[\p{L}\p{N}\p{M}_]+|[ \t]+|[^\p{L}\p{N}\p{M}_ \t]/gu) ?? [];
+}
+
+function matchesReplacement(edit, candidate, byLine) {
+  if (!byLine || edit.removed.length !== edit.added.length) {
+    return edit.added.every((line, index) => candidate.added[index] === line);
+  }
+
+  let position = 0;
+  return edit.added.every((line, index) => {
+    const before = tokens(edit.removed[index]);
+    const after = tokens(line);
+    const shared = Math.min(before.length, after.length);
+    let start = 0;
+    while (start < shared && before[start] === after[start]) start += 1;
+    let end = 0;
+    while (end < shared - start && before.at(-1 - end) === after.at(-1 - end)) end += 1;
+    const prefix = before.slice(0, start).join('');
+    const suffix = end ? before.slice(-end).join('') : '';
+    const match = candidate.added.findIndex((added, i) =>
+      i >= position && added.startsWith(prefix) && added.endsWith(suffix));
+    position = match + 1;
+    return match !== -1 && candidate.added[match] === line;
+  });
+}
+
+function compareEdits(currentEdits, nextEdits, byLine = true) {
   return currentEdits.every(edit => {
     let { start, end } = edit;
     // Next can retain a blank separator for an unreleased paragraph.
@@ -91,6 +146,12 @@ function compareEdits(currentEdits, nextEdits) {
       ? candidate.start === start && candidate.end === end
       : candidate.start <= start && candidate.end >= end);
     if (!match) return false;
+
+    if (edit.removed.length) {
+      // Replacements begin at the old text's position. A matching value
+      // elsewhere in the same hunk is not evidence the replacement was made.
+      return matchesReplacement(edit, match, byLine);
+    }
 
     let index = 0;
     for (const line of edit.added) {
@@ -109,53 +170,85 @@ function compareText(directory, previous, current, next) {
   return [diffEdits(directory, 'current'), diffEdits(directory, 'next')];
 }
 
-function countLine(lines, line) {
-  return lines.filter(candidate => candidate === line).length;
+function countLines(lines) {
+  const counts = new Map();
+  for (const line of lines) {
+    if (line.trim()) counts.set(line, (counts.get(line) ?? 0) + 1);
+  }
+  return counts;
 }
 
-function sectionChangesAreInNext(directory, previous, current, next, markdown) {
-  const [currentEdits, nextEdits] = compareText(directory, ...[previous, current, next].map(lines => lines.join('\n')));
-  // Git represents a moved paragraph or step as removal plus insertion.
-  for (const { removed } of currentEdits) {
-    for (const line of removed) {
-      if (line.trim() && countLine(previous, line) > countLine(current, line)
-        && countLine(next, line) > countLine(current, line)) return false;
-    }
-  }
+function editsAreInNext(directory, previous, current, next, currentEdits, nextEdits, markdown) {
   if (compareEdits(currentEdits, nextEdits)) return true;
   if (!markdown) return false;
 
   // Compare smaller edits in the same section when Git grouped unrelated
   // changes into a line hunk, e.g. a shared JSON value and a Next-only field.
-  const tokens = lines => (lines.join('\n').match(/[\p{L}\p{N}\p{M}_]+|[ \t]+|[^\p{L}\p{N}\p{M}_ \t]/gu) ?? [])
-    .map(token => JSON.stringify(token)).join('\n');
-  return compareEdits(...compareText(directory, ...[previous, current, next].map(tokens)));
+  const asTokenLines = lines => tokens(lines.join('\n')).map(token => JSON.stringify(token)).join('\n');
+  return compareEdits(...compareText(directory, ...[previous, current, next].map(asTokenLines)), false);
 }
 
-function textChangesAreInNext(directory, [previous, current, next], markdown) {
+function sectionOrderIsInNext(previous, current, next) {
+  const positions = sections => new Map([...sections.keys()].map((key, index) => [key, index]));
+  const before = positions(previous);
+  const after = positions(next);
+  const shared = [...current.keys()].filter(key => after.has(key));
+  return shared.every((first, index) => shared.slice(index + 1).every(second => {
+    // Enforce only a new ordering constraint or one that Current reversed.
+    const alreadyOrdered = before.has(first) && before.has(second) && before.get(first) < before.get(second);
+    return alreadyOrdered || after.get(first) < after.get(second);
+  }));
+}
+
+function textChangesAreInNext(directory, [previous, current, previousNext, next], markdown) {
   if (current === next) return true;
-  const sections = text => markdown ? markdownSections(text) : new Map([['', text.split('\n')]]);
-  const previousSections = sections(previous);
-  const currentSections = sections(current);
-  const nextSections = sections(next);
-  const common = key => previousSections.has(key) && currentSections.has(key);
-  const order = map => JSON.stringify([...map.keys()].filter(common));
-  const currentOrder = order(currentSections);
-  if (currentOrder !== order(previousSections) && currentOrder !== order(nextSections)) return false;
-  for (const key of new Set([...previousSections.keys(), ...currentSections.keys()])) {
-    const before = previousSections.get(key) ?? [];
-    const after = currentSections.get(key);
-    const matched = nextSections.get(key);
-    if (!after) {
-      if (matched) return false;
-      continue;
-    }
+  const documents = [previous, current, previousNext, next];
+  const [previousSections, currentSections, baseNextSections, nextSections] = markdown
+    ? sectionMaps(documents.map(markdownSections))
+    : documents.map(text => new Map([['', text.split('\n')]]));
+  if (!sectionOrderIsInNext(previousSections, currentSections, nextSections)) return false;
+
+  const oldNextCounts = countLines(previousNext.split('\n'));
+  const nextCounts = countLines(next.split('\n'));
+  const requiredRemovals = new Map();
+  for (const [key, before] of previousSections) {
+    const after = currentSections.get(key) ?? [];
+    const previousMatching = baseNextSections.get(key) ?? [];
+    const matching = nextSections.get(key);
     if (before.join('\n') === after.join('\n')) continue;
-    if (!matched) return false;
-    if (after.join('\n') === matched.join('\n')) continue;
-    if (!sectionChangesAreInNext(directory, before, after, matched, markdown)) return false;
+
+    let removed = before;
+    if (currentSections.has(key)) {
+      if (!matching) return false;
+      const [currentEdits, nextEdits] = compareText(directory, ...[before, after, matching].map(lines => lines.join('\n')));
+      if (!editsAreInNext(directory, before, after, matching, currentEdits, nextEdits, markdown)) return false;
+      removed = currentEdits.filter(edit => !edit.added.length).flatMap(edit => edit.removed);
+    } else if (matching) {
+      return false;
+    }
+
+    // A deletion must reduce the number of copies that belonged to the
+    // corresponding section at the base; independent preview copies can stay.
+    const beforeCounts = countLines(before);
+    const afterCounts = countLines(after);
+    const previousMatchingCounts = countLines(previousMatching);
+    for (const [line, count] of countLines(removed)) {
+      const removedCount = Math.min(count, beforeCounts.get(line) - (afterCounts.get(line) ?? 0), previousMatchingCounts.get(line) ?? 0);
+      if (removedCount > 0) requiredRemovals.set(line, (requiredRemovals.get(line) ?? 0) + removedCount);
+    }
   }
-  return true;
+  for (const [key, after] of currentSections) {
+    if (previousSections.has(key)) continue;
+    const matching = nextSections.get(key);
+    if (!matching || !compareEdits(...compareText(directory, '', after.join('\n'), matching.join('\n')))) return false;
+  }
+  const oldCurrentCounts = countLines(previous.split('\n'));
+  const currentCounts = countLines(current.split('\n'));
+  return [...requiredRemovals].every(([line, count]) => {
+    const removedFromPage = (oldCurrentCounts.get(line) ?? 0) - (currentCounts.get(line) ?? 0);
+    const required = Math.min(count, removedFromPage);
+    return required <= 0 || (nextCounts.get(line) ?? 0) <= oldNextCounts.get(line) - required;
+  });
 }
 
 // Lists hand-written docs/current files whose changes since base are missing from docs/next.
@@ -188,7 +281,8 @@ export async function findDocsDrift(siteDir, base, head = 'HEAD') {
       if (currentBlob === nextBlob || previousBlob === currentBlob) return false;
       if (!currentBlob) return true;
 
-      const files = [previousBlob, currentBlob, nextBlob].map(id =>
+      const previousNextBlob = blob(ancestor, `docs/next/${file}`);
+      const files = [previousBlob, currentBlob, previousNextBlob, nextBlob].map(id =>
         id ? git(['cat-file', 'blob', id], { encoding: 'buffer' }) : Buffer.alloc(0));
       // Binary assets must match exactly. The blob check above handles a match.
       if (files.some(content => content.includes(0) || !isUtf8(content))) return true;
