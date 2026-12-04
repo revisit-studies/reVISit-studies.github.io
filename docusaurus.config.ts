@@ -83,6 +83,7 @@ const config: Config = {
   ],
 
   plugins: [
+    "./scripts/legacyDocsRedirects.mjs",
     ["@docusaurus/plugin-content-docs", {
       id: "next",
       path: "docs/next",
