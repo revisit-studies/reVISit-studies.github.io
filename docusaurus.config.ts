@@ -145,8 +145,10 @@ const config: Config = {
 
       // ... other Algolia params
     },
-    // Let unfurlers use the raster favicon instead of publishing a large,
-    // generic Open Graph image for every page.
+    // Small square logo as the default link preview (summary card). Blog posts
+    // that set `image:` in their front matter get a large card instead; see
+    // src/theme/BlogPostPage/Metadata.
+    image: "img/logos/social-card.png",
     metadata: [{ name: "twitter:card", content: "summary" }],
     colorMode: {
       respectPrefersColorScheme: true,

@@ -19,6 +19,9 @@ export default function BlogPostPageMetadata(): ReactNode {
       keywords={keywords}
       image={image}
     >
+      {/* A post with its own image gets a large preview card; the site-wide
+          default is the small summary card with the logo. */}
+      {image && <meta name="twitter:card" content="summary_large_image" />}
       <meta property="og:type" content="article" />
       <meta property="article:published_time" content={date} />
       {authorUrls.map((authorUrl) => (

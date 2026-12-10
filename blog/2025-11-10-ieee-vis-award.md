@@ -3,6 +3,7 @@ layout: post
 title: "ReVISit 2 Paper Wins Best Paper Award at IEEE VIS"
 authors:
   - team
+image: /img/blog_posts/2025-11-10-ieee-vis-award/award_photo.jpg
 ---
 
 We’re happy to share that our paper on reVISit 2 received a Best Paper Award at IEEE VIS 2025. ReVISit 2 is an open framework for designing, deploying, and disseminating browser-based visualization studies across the full experiment life cycle. In this post, we summarize the contributions of the paper, describe the replication studies that demonstrate the system’s capabilities, reflect on feedback from users, and outline how reVISit can support more reproducible and expressive experimental research.

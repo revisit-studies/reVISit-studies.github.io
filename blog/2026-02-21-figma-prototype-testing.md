@@ -3,6 +3,7 @@ layout: post
 title: "Remote Usability Testing of Figma Prototypes with reVISit"
 authors:
   - harrison
+image: /img/blog_posts/2026-02-21-figma-prototype-testing/figma-1.png
 ---
 
 Scheduling one-on-one usability sessions is time-consuming, expensive, and hard to scale. With reVISit's **screen recording** and **think-aloud audio** features, you can run instrumented prototype studies asynchronously — participants navigate your Figma prototype while their screen and voice are captured, and you can run multiple participants at once!

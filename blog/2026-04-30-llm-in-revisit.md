@@ -4,6 +4,7 @@ title: "Integrating an LLM-Based Chatbot into a reVISit Study"
 authors:
   - he
   - lex
+image: /img/blog_posts/2026-04-30-llm/llm-chatbot-study.png
 ---
  
 Studying how people interact with AI is increasingly relevant, and when that AI is embedded in an interactive system, such as a data visualization, the questions get even more interesting. With reVISit, you can now integrate an LLM-based chatbot directly into your study workflow. In this post, we walk through a working demo and show you how to adapt it for your own research.
