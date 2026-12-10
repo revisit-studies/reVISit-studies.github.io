@@ -10,6 +10,14 @@ const config: Config = {
   title: "Home | ReVISit",
   tagline: "reVISit: Reproducible and Powerful Visualization User Studies",
   favicon: "img/logos/favicon.svg",
+  // Fallbacks for the SVG favicon: favicon.ico for browsers without SVG favicon
+  // support (e.g. Safari), apple-touch-icon for iOS home screens, and a web
+  // manifest with 192/512 icons for Android and installed web apps.
+  headTags: [
+    { tagName: "link", attributes: { rel: "icon", href: `${baseUrl}favicon.ico`, sizes: "32x32" } },
+    { tagName: "link", attributes: { rel: "apple-touch-icon", href: `${baseUrl}apple-touch-icon.png` } },
+    { tagName: "link", attributes: { rel: "manifest", href: `${baseUrl}site.webmanifest` } },
+  ],
 
   url: "https://revisit.dev",
   baseUrl,
