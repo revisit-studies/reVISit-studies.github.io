@@ -40,7 +40,7 @@ A second factor in the Stroop test is whether the font color is *neutral* or *in
 }
 ```
 
-## Actions – Combining Factors
+## Actions – Combining Factors {/* #actions */}
 
 In the previous step, we declared all the necessary factors for the experiment. However, we did not provide details on how the `factors` combine with each other. This is done by creating a new factor which is a result of an operation (`action`) performed on previously declared factor(s):
 
@@ -77,19 +77,26 @@ The list of possible `actions` include:
 If the inputs have different lengths, ReVISit stops after the shortest one and shows a parser warning.
 
 ### Action: Concat
-**concat**: concatenates the conditions of two or more factors in order. For example, a `concat` over 
+**concat**: concatenates the conditions of two or more factors in order. For example, given these factors:
+
+```json
+{
+  "f1": ["x", "y", "z"],
+  "f2": ["a", "b", "c"]
+}
 ```
-["f1": ["x", "y", "z"],
-"f2": ["a", "b", "c"]]
-```
- results in 
- ```
- [{ "f1": "x" },
- { "f1": "y" },
- { "f1": "z" },
- { "f2": "a" },
- { "f2": "b" },
- { "f2": "c" }].
+
+Concatenating `f1` and `f2` produces these conditions:
+
+```json
+[
+  { "f1": "x" },
+  { "f1": "y" },
+  { "f1": "z" },
+  { "f2": "a" },
+  { "f2": "b" },
+  { "f2": "c" }
+]
 ```
 Each condition keeps its original parameter names; `concat` does not rename them to the new factor's name.
 

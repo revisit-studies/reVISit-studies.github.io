@@ -22,6 +22,7 @@
     "test:promotion": "node scripts/testDocsPromotion.mjs",
     "test:release-handoff": "node scripts/testDocsPromotion.mjs --study-release-workflow",
     "test:study-docs": "node scripts/testDocsPromotion.mjs --study-references",
+    "check:schemas": "node scripts/docsSchemaLinks.mjs",
     "checkLinks": "node scripts/checkLinks.mjs"
   },
   "dependencies": {

@@ -83,6 +83,7 @@ const config: Config = {
   ],
 
   plugins: [
+    "./scripts/legacyDocsRedirects.mjs",
     ["@docusaurus/plugin-content-docs", {
       id: "next",
       path: "docs/next",
@@ -146,9 +147,8 @@ const config: Config = {
       title: "ReVISit",
       logo: {
         alt: "ReVISit Logo",
-        // The wordmark is illegible at navbar size, so use the compact mark,
-        // which works on both light and dark backgrounds.
-        src: "img/logos/favicon.svg",
+        src: "img/logos/revisitLogoThumbnail-dotted-light.svg",
+        srcDark: "img/logos/revisitLogoThumbnail-dotted-dark.svg",
       },
       items: [
         {
