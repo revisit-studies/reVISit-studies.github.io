@@ -17,7 +17,9 @@ yarn
 yarn serve
 ```
 
-`yarn serve` rebuilds the site before serving it, so it reflects the current documentation sources. 
+`yarn serve` (or its alias `yarn start`) runs the Docusaurus development server, which reloads the page whenever you edit a doc or blog post.
+
+To check the production build instead, run `yarn serve:build`. It builds the site and then serves the static output, so it does not pick up later edits.
 
 The documentation will be available at [http://localhost:3000](http://localhost:3000).
 
