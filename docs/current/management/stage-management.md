@@ -2,30 +2,27 @@
 
 ## Overview
 
-Stage Management helps you organize participants into different parts of your study. It’s useful for studies that have multiple sections or happen over time. Using stages makes it easier to track, filter, and analyze participants based on when they took part in the study, either as a pilot participant or during different phases of data collection.
+Stage Management helps you organize participants into different parts of your study. It’s useful for studies that have multiple sections or happen over time. Using stages makes it easier to track, filter, and analyze participants based on when they took part in the study, either as a pilot participant or during different phases of data collection. Stage names are included in the participant data export, so you can use them to group participants in your analysis.
+
+You can also [limit how many participants](#controlling-recruitment) a stage admits. If your study uses [between-subject factors](../designing-studies/factors.md#between-subject-factors), you can set these limits for each condition.
 
 ## Getting Started
 
 Sign in as an administrator, open **Analysis**, and select the **Stage Management** tab.
 
 :::info
-All studies start with a **DEFAULT** stage, which cannot be removed. The default color is orange (`#F05A30`), but you can change it if you want.
+All studies start with a **DEFAULT** stage, which cannot be removed.
 :::
 
 ## Adding a New Stage
 
-1. Click the **Add New Stage** button.
+You can add as many stages as your study needs, for example for testing, piloting, and the main experiment. Each stage has a name and a color that identifies it in the analysis views. Stage names cannot be `DEFAULT`, `ALL`, or `N/A`.
 
-![Stage Management Add](./img/stage-management/stage-management-add-1.png)
+![Stage Management table with three stages, their status, and participant counts](./img/stage-management/stage-management-add-1.png)
 
-2. Enter a stage name and pick a color. You can type a color code or choose one from the color picker.
-
-![Stage Management Add](./img/stage-management/stage-management-add-2.png)
-
-3. Click the green check mark to save.
 
 :::warning
-Stage names cannot be `DEFAULT`, `ALL`, or `N/A`.
+Stage names cannot be changed after you create them, but you can always change the color.
 :::
 
 ## Setting the Current Stage
@@ -34,21 +31,19 @@ The active stage determines where new participants will be added. Click **Inacti
 
 ## Monitoring Participants and Conditions
 
-The stage table shows **Current** (ongoing participants), **Completed**, and **Total / Maximum**. The total includes both ongoing and completed participants. Rejected participants are excluded from these counts.
+The stage table shows, for each stage, how many participants are in progress (**Current**), have finished (**Completed**), and the sum of both against the stage's maximum (**Total / Maximum**). Rejected participants are not counted.
 
-The **Participant limits for** panel applies to the active stage. If your Study Config declares [between-subject factors](../designing-studies/factors.md#between-subject-factors), the panel also shows a row for each combination of factor levels, with its own **Current**, **Completed**, **Total / Maximum**, and **Enabled** controls. Counts and recruitment settings apply separately to each stage; participants from earlier stages do not count toward the active stage's limits.
+If your study uses [between-subject factors](../designing-studies/factors.md#between-subject-factors), the **participant limits** panel shows the same counts for each condition in the active stage. Each stage counts only its own participants.
 
 ## Controlling Recruitment
 
-Use the **Enabled** switch for a condition combination to control whether new participants can receive it. Confirm the change in the **Enable condition?** or **Disable condition?** dialog. Disabling a combination stops future assignments to it without changing existing participants or their data. You can enable it again later.
+![Participant limits panel for a stage with a fontSize between-subject factor, showing counts, maximums, and recruitment switches for each condition](./img/stage-management/participant-limits.png)
+
+You can limit how many participants take your study at each stage. If you're using between-subject factors, you can also limit how many participants are assigned to each condition, or disable recruitment to a condition.
 
 Once a stage has participant assignments, you can add conditions but cannot remove or rename its existing conditions. Disable recruitment to an existing condition, or create a new stage when you need a different set of conditions.
 
-## Setting Participant Limits
-
-Turn on **Limit participants** to set a maximum for the active stage. Enter **Maximum participants**, then leave the field to save it. Without a limit, the stage table shows **Unlimited**.
-
-For studies with between-subject factors, **Assign participants** lets you choose how to divide that maximum:
+For studies with between-subject factors, **Assign participants** lets you choose how to divide the stage's maximum:
 
 - **Evenly** divides the maximum across enabled condition combinations. If it cannot be divided equally, some combinations receive one extra place. For example, a maximum of 10 across three enabled combinations gives targets of 4, 3, and 3.
 - **Manually** lets you edit each condition's maximum in **Total / Maximum**. Leave each field to save it. The stage's **Maximum participants** follows the sum of the condition maximums, so edit the condition fields to change that total.
@@ -75,23 +70,7 @@ New participants see a **Study full** page when they cannot be admitted. If the 
 
 To reopen recruitment, activate a stage with available places, increase the relevant limits, enable a condition with capacity, or time out an abandoned ongoing participant.
 
-## Changing Stage Colors
 
-Each stage has a color to help you identify it in the analysis views. To change a stage color:
-
-1. Click the edit icon.
-
-![Stage Management Edit](./img/stage-management/stage-management-edit-1.png)
-
-2. Pick a new color or enter a color code.
-
-3. Click the green check mark to save.
-
-![Stage Management Edit](./img/stage-management/stage-management-edit-2.png)
-
-:::warning
-Stage names cannot be changed after you create them, but you can always change the color.
-:::
 
 ## Stage Filter in Participant View
 

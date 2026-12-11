@@ -10,7 +10,7 @@ This setting only hides the study from the landing page. It does not protect the
 
 ## Choose Storage for New Sessions
 
-For a cloud storage study, open the **Datastore** tab and switch **Use local storage for new sessions** on or off. The tab is available when authentication is enabled and a listed administrator is signed in and verified. See [User Management](../data-and-deployment/user-management.md) for authentication setup. This is useful when you need to temporarily stop new sessions from writing to the configured cloud database.
+For a cloud storage study, open the **Datastore** tab and switch **Use local storage for new sessions** on or off. The tab is available when authentication is enabled and a listed administrator is signed in and verified. See [User Management](./user-management.md) for authentication setup. This is useful when you need to temporarily stop new sessions from writing to the configured cloud database.
 
 Before changing the switch, check **Configured storage** (the Firebase or Supabase backend set for this deployment) and **Currently used for analytics** (the backend this page is reading). The tab also shows the deployed `VITE_STORAGE_ENGINE` value and either `VITE_FIREBASE_CONFIG` or the Supabase URL and anonymous key. These details are read-only; changing them requires updating the deployment configuration. **Open database** opens the Firebase Firestore data page or Supabase table editor for the configured project in a new tab. If the Supabase URL does not identify a dashboard project, the link is **Open configured endpoint** and opens that URL instead. Access to the provider page depends on your provider account.
 

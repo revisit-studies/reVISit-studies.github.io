@@ -1,4 +1,4 @@
-# The Lifecycle of a reVISit Study
+# Study Lifecycle
 
 A reVISit study will go through multiple stages over its lifetime. It'll first start as a local study that is iteratively refined until the study is fully built, it will then be deployed and tested, it will be sent out to participants for data to be collected, and finally the study will be disseminated to reviewers.
 
@@ -6,7 +6,7 @@ A reVISit study will go through multiple stages over its lifetime. It'll first s
 
 To assist study designers with each stage of this process, we expose 3 application state switches:
 
-![ReVISit modes](./img/revisit-modes.png)
+![ReVISit modes](./img/study-lifecycle/revisit-modes.png)
 
 1. Data Collection- This enables/disables data collection which is useful when making modifications to the study when you don't want to add data to the database. This also disables sequence assignments, which means viewing the study will not affect your latin square balance.
 2. Development Mode - This enables the study browser in the study interface. This is great for moving around your study during development, and great for reviewers that might want to inspect the stimuli you gave to participants.
@@ -32,7 +32,7 @@ Just as in local development, when testing your study on the production deployme
 
 When you start collecting participant data, you will want to:
 
-- Clear out the testing data from your database using the [snapshots](../analysis/data-management.md) interface
+- Clear out the testing data from your database using the [snapshots](./data-management.md) interface
 - Enable data collection
 - Disable development mode
 - Make the analytics interface not publicly accessible
@@ -41,18 +41,18 @@ When you start collecting participant data, you will want to:
 
 When disseminating your study to reviewers and the wider public, you should:
 
-- Make a snapshot of your data using the [snapshots](../analysis/data-management.md) interface. Snapshots create a copy of your data to protect against any issues, but allows the wider public to see your collected data.
+- Make a snapshot of your data using the [snapshots](./data-management.md) interface. Snapshots create a copy of your data to protect against any issues, but allows the wider public to see your collected data.
 - Disable data collection
 - Enable development mode
 - Make the analytics interface publicly accessible
 
-If you are submitting to a venue that requires anonymization, such as ACM SIGCHI, consider creating a second deployment. If your primary deployment is on GitHub, consider adding a secondary one on such as Netlify or Vercel. For more information about deploying to other websites, see [deploying to a static website](../deploying-to-static-website/).
+If you are submitting to a venue that requires anonymization, such as ACM SIGCHI, consider creating a second deployment. If your primary deployment is on GitHub, consider adding a secondary one on such as Netlify or Vercel. For more information about deploying to other websites, see [deploying to a static website](../data-and-deployment/deploying-to-static-website.md).
 
 import StructuredLinks from '@site/src/components/StructuredLinks/StructuredLinks.tsx';
 
 <StructuredLinks
     referenceLinks={[
-        {name: "ReVISit Modes", url: "../../analysis/revisit-modes"},
-        {name: "Snapshots", url: "../../analysis/data-management/#snapshots"}
+        {name: "ReVISit Modes", url: "../../management/revisit-modes"},
+        {name: "Snapshots", url: "../../management/data-management/#snapshots"}
     ]}
 />

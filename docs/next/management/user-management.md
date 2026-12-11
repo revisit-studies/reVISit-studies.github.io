@@ -1,7 +1,7 @@
-# User Management in reVISit
+# User Management
 
 :::tip
-ReVISit's built-in user management works with Firebase and Supabase. For Firebase, set up Firebase Authentication with Google sign-in using the [Firebase setup guide](./firebase/setup.md). For Supabase, configure GitHub OAuth using the [Supabase authentication guide](./supabase/enabling-authentication.md).
+ReVISit's built-in user management works with Firebase and Supabase. For Firebase, set up Firebase Authentication with Google sign-in using the [Firebase setup guide](../data-and-deployment/firebase/setup.md). For Supabase, configure GitHub OAuth using the [Supabase authentication guide](../data-and-deployment/supabase/enabling-authentication.md).
 :::
 
 ReVISit comes with an authentication and authorization system that allows a Study Designer to manage who can access study data and analysis. Sign-in uses Google through Firebase or GitHub through Supabase, together with the administrator list managed in ReVISit. Enabling authentication does not prevent Participants from taking a study; it protects the analysis dashboard and other administrator pages.
@@ -24,7 +24,7 @@ When authentication is enabled, all administrators are required to log into the 
 When a user goes directly to a study, they are signed in <i>anonymously</i>. This means that no personally identifiable information is captured. This is only done so that we can persist the user data across the entire study.
 :::
 
-When you first set up your ReVISit application, authentication is disabled by default. The person who enables authentication is prompted to sign in with the provider configured for the storage backend: Google for Firebase or GitHub for Supabase. The confirmed account becomes the first administrator. Add other administrators after setup. See the [Firebase](./firebase/enabling-authentication.md) or [Supabase](./supabase/enabling-authentication.md) guide for backend-specific steps.
+When you first set up your ReVISit application, authentication is disabled by default. The person who enables authentication is prompted to sign in with the provider configured for the storage backend: Google for Firebase or GitHub for Supabase. The confirmed account becomes the first administrator. Add other administrators after setup. See the [Firebase](../data-and-deployment/firebase/enabling-authentication.md) or [Supabase](../data-and-deployment/supabase/enabling-authentication.md) guide for backend-specific steps.
 
 :::warning
 Authentication should be enabled prior to deployment. This will prevent any unwanted user from enabling authentication and setting themselves as an administrator. Adding or removing administrators can be done before or after deployment.
@@ -35,7 +35,7 @@ Authentication should be enabled prior to deployment. This will prevent any unwa
 ### Firebase
 
 :::danger
-In general, we do not advise editing the user management data directly in the Firestore Database. This should only be used in cases where the security of the application has been compromised and there is no way to edit the user access within the reVISit application. Please see the [Firebase authentication guide](./firebase/enabling-authentication.md) for editing users within the ReVISit UI.
+In general, we do not advise editing the user management data directly in the Firestore Database. This should only be used in cases where the security of the application has been compromised and there is no way to edit the user access within the reVISit application. Please see the [Firebase authentication guide](../data-and-deployment/firebase/enabling-authentication.md) for editing users within the ReVISit UI.
 :::
 
 ReVISit allows you to handle all necessary user management from the reVISit UI. However, if you are ever in a situation where you have lost access to the reVISit application, you can still edit the user access via the Firestore.
@@ -72,7 +72,7 @@ Once the collection is deleted, your reVISit application will be ready to re-ena
 ### Supabase
 
 :::danger
-In general, we do not advise editing the user management data directly in the Supabase Database. This should only be used in cases where the security of the application has been compromised and there is no way to edit the user access within the ReVISit application. Please see the [Supabase authentication guide](./supabase/enabling-authentication.md) for editing users within the ReVISit UI.
+In general, we do not advise editing the user management data directly in the Supabase Database. This should only be used in cases where the security of the application has been compromised and there is no way to edit the user access within the ReVISit application. Please see the [Supabase authentication guide](../data-and-deployment/supabase/enabling-authentication.md) for editing users within the ReVISit UI.
 :::
 
 #### The `user_management` table row
@@ -114,8 +114,8 @@ import StructuredLinks from '@site/src/components/StructuredLinks/StructuredLink
 
 <StructuredLinks
     referenceLinks={[
-        {name: "Firebase Setup", url: "../firebase/setup"},
+        {name: "Firebase Setup", url: "../../data-and-deployment/firebase/setup"},
         {name: "Firebase Authentication", url: "https://firebase.google.com/products/auth"},
-        {name: "Supabase Setup", url: "../supabase/setup"},
+        {name: "Supabase Setup", url: "../../data-and-deployment/supabase/setup"},
     ]}
 />

@@ -927,7 +927,7 @@ The `responseId` must match the response `id` inside `exampleWithAnswer`.
 
 ## Step 15: Add the microphone library and audio settings
 
-Finally, add the [microphone check library](../designing-studies/plugin-libraries.md) and turn on audio recording for the study. This is useful for running Think Aloud studies, where participants speak their thoughts while completing tasks. To learn more, see the [Think Aloud documentation](../../designing-studies/think-aloud/).
+Finally, add the [microphone check library](../designing-studies/plugin-libraries.md) and turn on audio recording for the study. This is useful for running Think Aloud studies, where participants speak their thoughts while completing tasks. To learn more, see the [Recording Audio documentation](../designing-studies/recording-audio.md).
 
 Add [`importedLibraries`](../typedoc/interfaces/StudyConfig.md#importedlibraries) after `studyMetadata`:
 

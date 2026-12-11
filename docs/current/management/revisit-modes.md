@@ -4,13 +4,13 @@ Each of the reVISit studies has various modes which enable different features. T
 
 ![ReVISit modes study card](./img/revisit-modes/modes-study-card.png)
 
-Here we give a brief introduction to these modes. Check out our [Analysis Platform Documentation](../../analysis) for more information on managing your data and studies. Additionally, you can find our [best practices](../../data-and-deployment/lifecycle-of-revisit) for using these modes to manage the lifecycle of your reVISit study.
+Here we give a brief introduction to these modes. Check out our [Analysis Platform Documentation](../../analysis) for more information on managing your data and studies. Additionally, you can find our [best practices](./study-lifecycle.md) for using these modes to manage the lifecycle of your reVISit study.
 
 ![ReVISit modes](./img/revisit-modes/modes.png)
 
 ## Data Collection
 
-With Data Collection enabled, all data that is captured by participants will be stored either locally or in your cloud database (dependent on your currently specified storage engine). You can check out our [data management documentation](../../analysis/data-management) to learn how to manage participants, create backup datasets, and more.
+With Data Collection enabled, all data that is captured by participants will be stored either locally or in your cloud database (dependent on your currently specified storage engine). You can check out our [data management documentation](./data-management.md) to learn how to manage participants, create backup datasets, and more.
 
 Disabling data collection on a particular study will cause the user to see a `DEMO MODE` icon in the upper right hand corner. This is to alert users that their data is not currently being collected. In this mode, ReVISit also does not capture audio, screen, or webcam recordings, and does not request recording permissions.
 

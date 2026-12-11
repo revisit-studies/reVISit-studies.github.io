@@ -84,7 +84,7 @@ const sidebars: SidebarsConfig = {
           ],
         },
         'designing-studies/provenance-tracking',
-        'designing-studies/think-aloud',
+        'designing-studies/recording-audio',
         'designing-studies/record-screen',
         'designing-studies/previewing-studies',
         'designing-studies/applying-style',
@@ -125,8 +125,18 @@ const sidebars: SidebarsConfig = {
         'data-and-deployment/deploying-with-docker',
         'data-and-deployment/landing-page',
         'data-and-deployment/connecting-to-external-platform',
-        'data-and-deployment/user-management',
-        'data-and-deployment/lifecycle-of-revisit',
+      ],
+    },
+    {
+      type: 'category',
+      label: 'Managing Studies',
+      collapsed: false,
+      items: [
+        'management/study-lifecycle',
+        'management/revisit-modes',
+        'management/stage-management',
+        'management/data-management',
+        'management/user-management',
       ],
     },
     {
@@ -148,15 +158,6 @@ const sidebars: SidebarsConfig = {
         'analysis/coding',
         'analysis/live-monitor',
         'analysis/config',
-        {
-          type: 'category',
-          label: 'Management',
-          items: [
-            'analysis/revisit-modes',
-            'analysis/stage-management',
-            'analysis/data-management',
-          ],
-        },
       ],
     },
     {

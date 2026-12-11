@@ -1,10 +1,10 @@
-# Think Aloud
+# Recording Audio
 
 ReVISit has integrated audio recording and audio playback for conducting in-person or crowdsourced think-aloud studies. Audio recording works with Firebase, Supabase, and local storage. With local storage, recordings remain in the participant's browser.
 
 ## Turning on audio recording
 
-Enable [Data Collection](../analysis/revisit-modes.md#data-collection) in the study's **Manage** tab before testing or collecting audio recordings. When Data Collection is disabled, audio recording is disabled even if `recordAudio` is `true`.
+Enable [Data Collection](../management/revisit-modes.md#data-collection) in the study's **Manage** tab before testing or collecting audio recordings. When Data Collection is disabled, audio recording is disabled even if `recordAudio` is `true`.
 
 Turning on audio recording for your entire study can be done by setting the `recordAudio` flag in the `uiConfig` section of your config file.
 
@@ -44,7 +44,7 @@ If you are using Firebase and want automatic transcripts for Think Aloud studies
 
 The `clickToRecord` option enables a click-and-hold microphone button instead of continuous recording. When enabled, audio is muted by default and is recorded only while the button is held. When disabled, audio is recorded continuously on components where audio recording is enabled. If a participant speaks while muted, the microphone icon blinks red and gives a notification to unmute. You can set `"clickToRecord": true` in `uiConfig` for the whole study or at the individual component level.
 
-![Click to record](./img/think-aloud/click-to-record.png)
+![Click to record](./img/recording-audio/click-to-record.png)
 
 ## Downloading audio
 

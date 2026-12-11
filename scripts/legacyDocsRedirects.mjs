@@ -25,7 +25,17 @@ const retiredVersions = {
   'v2.4.3': ['v2.4.0', 'v2.4.1', 'v2.4.2'],
 };
 
-const versionRoots = Object.entries(retiredVersions).flatMap(([archive, versions]) =>
+// Pages moved within the maintained docs, as [old path, new path]. Each redirects in Current and Next.
+export const movedDocs = [
+  ['analysis/revisit-modes', 'management/revisit-modes'],
+  ['analysis/stage-management', 'management/stage-management'],
+  ['analysis/data-management', 'management/data-management'],
+  ['data-and-deployment/user-management', 'management/user-management'],
+  ['data-and-deployment/lifecycle-of-revisit', 'management/study-lifecycle'],
+  ['designing-studies/think-aloud', 'designing-studies/recording-audio'],
+];
+
+const versionRoots =Object.entries(retiredVersions).flatMap(([archive, versions]) =>
   versions.map(version => [version, archive]));
 
 const redirects = [
@@ -34,6 +44,7 @@ const redirects = [
     `/docs/${version}/tutorials/${topic}/`, `/docs/v1.0.6/data-and-deployment/${topic}/`,
   ])),
   ['/docs/', '/docs/introduction/'],
+  ...['', 'next/'].flatMap(tree => movedDocs.map(([from, to]) => [`/docs/${tree}${from}/`, `/docs/${tree}${to}/`])),
   ['/docs/typedoc/interfaces/MatrixResponse/', '/docs/typedoc/type-aliases/MatrixResponse/'],
   ['/docs/typedoc/interfaces/Option/', '/docs/v2.4.4/typedoc/interfaces/Option/'],
   ['/docs/typedoc/interfaces/RankingResponse/', '/docs/typedoc/type-aliases/RankingResponse/'],

@@ -3,7 +3,7 @@ import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
-import legacyDocsRedirects from './legacyDocsRedirects.mjs';
+import legacyDocsRedirects, { movedDocs } from './legacyDocsRedirects.mjs';
 
 test('retired beta tutorial URLs preserve their topic in a prefixed build', async t => {
   const outDir = await mkdtemp(path.join(os.tmpdir(), 'revisit-redirects-'));
@@ -23,8 +23,16 @@ test('retired beta tutorial URLs preserve their topic in a prefixed build', asyn
     'docs/v1.0.6/typedoc/interfaces/LongTextResponse/',
     'docs/v1.0.6/typedoc/globals/',
     'adoption/',
+    ...['', 'next/'].flatMap(tree => movedDocs.map(([, to]) => `docs/${tree}${to}/`)),
   ];
   await legacyDocsRedirects().postBuild({ baseUrl, outDir, routesPaths: routes.map(route => baseUrl + route) });
+
+  for (const tree of ['', 'next/']) {
+    for (const [from, to] of movedDocs) {
+      const file = path.join(outDir, 'docs', tree, from, 'index.html');
+      assert.ok((await readFile(file, 'utf8')).includes(`href="${baseUrl}docs/${tree}${to}/"`), file);
+    }
+  }
 
   for (const beta of [5, 6, 8, 10, 11, 12]) {
     for (const topic of ['firebase-setup', 'deploying-to-static-website']) {
