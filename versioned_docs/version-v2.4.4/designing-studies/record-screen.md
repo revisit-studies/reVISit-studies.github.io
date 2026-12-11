@@ -117,10 +117,10 @@ import StructuredLinks from '@site/src/components/StructuredLinks/StructuredLink
 
 <StructuredLinks
     demoLinks={[
-        {name: "Screen Recording Demo", url: "https://revisit.dev/study/demo-screen-recording/"}
+        {name: "Screen Recording Demo", url: "https://revisit.dev/study/demo-recording/"}
     ]}
     codeLinks={[
-        {name: "Screen Recording Code", url: "https://github.com/revisit-studies/study/tree/main/public/demo-screen-recording"}
+        {name: "Screen Recording Code", url: "https://github.com/revisit-studies/study/tree/main/public/demo-recording"}
     ]}
     referenceLinks={[
         {name: "Screen Recording Library", url: "../../libraries/screen-recording/"},
