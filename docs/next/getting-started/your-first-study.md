@@ -143,7 +143,9 @@ After this, add `basic-questionnaire-study` at the start of the existing `config
 ]
 ```
 
-To choose a different tab or change tab order, see [Configuring the Landing Page](../data-and-deployment/landing-page.md). Altogether your config will look something like
+To use a tab that is visible by default, change the tab order, or sort studies into groups, see [Configuring the Landing Page](../data-and-deployment/landing-page.md).
+
+A `global.json` with just this study looks like this:
 
 ```json title="public/global.json"
 {
@@ -157,7 +159,6 @@ To choose a different tab or change tab order, see [Configuring the Landing Page
     }
   }
 }
-
 ```
 
 :::info
@@ -167,7 +168,7 @@ Study IDs in `global.json` can include dots, spaces, and other special character
 
 ## Running the Server
 
-Now, if you start the server (using `yarn serve` as described in the [Installation](./installation.md) section), you'll be able to navigate to http://localhost:8080/ and view your study under **Tutorials**. Alternatively, you can navigate to http://localhost:8080/basic-questionnaire-study to view the study directly.
+Start the server with `yarn serve` as described in [Installation](./installation.md), then open http://localhost:8080/. The **Tutorials** tab is hidden by default. To see your study, open the settings menu (the gear icon in the top bar) and select **Show tutorials**. Your browser remembers this choice. You can also open the study directly at http://localhost:8080/basic-questionnaire-study.
 
 You should now see your study and be able to navigate quickly through it. However, your study is currently set up for development, so you won't be collecting any data yet. Go to the next getting started guide to learn how to enable data collection and download your data.
 
