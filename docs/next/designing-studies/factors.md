@@ -213,17 +213,17 @@ We demonstrate both approaches below.
 
 This version uses the `color`, `congruence`, and `stroopConditions` factors declared above, with a `website` component as the base component:
 
-```json title="public/demo-stroop-html-factors/config.json"
+```json title="public/demo-factors-html-stroop/config.json"
 "baseComponents": {
   "stroopTrial": {
     "type": "website",
-    "path": "demo-stroop-html-factors/assets/trial.html",
+    "path": "demo-factors-html-stroop/assets/trial.html",
     ...
   }
 }
 ```
 
-```html title="public/demo-stroop-html-factors/assets/trial.html"
+```html title="public/demo-factors-html-stroop/assets/trial.html"
 <!DOCTYPE html>
 <html lang="en">
   <head>
@@ -257,13 +257,13 @@ This version uses the `color`, `congruence`, and `stroopConditions` factors decl
 
 The HTML component above defines two variables `word` and `inkColor` which are then used to create the stimuli. The `word` is the text that is displayed, and `inkColor` is the color the word is displayed in. The factors declaration in the `config.json` file can remain as is.
 
-See the full implementation [here](https://revisit.dev/study/demo-stroop-html-factors/).
+See the full implementation [here](https://revisit.dev/study/demo-factors-html-stroop/).
 
 ### Stroop Color Experiment using *only* Markdown
 
 Unlike HTML, markdown does not allow us to programmatically choose the color based on whether the condition is `neutral` or `incongruent`. Thus, we instead declare a factor which directly provides `word` and `inkColor`, by crossing `color` with itself and naming the two outputs with `as`. This version also uses `fontSize` as a between-subjects factor.
 
-```json title="public/demo-stroop-factors/config.json"
+```json title="public/demo-factors-markdown-stroop/config.json"
 "factors": {
   "color": ["RED", "YELLOW", "GREEN", "BLUE", "BLACK"],
   "fontSize": ["24px", "48px"],
@@ -277,7 +277,7 @@ Unlike HTML, markdown does not allow us to programmatically choose the color bas
 "baseComponents": {
   "stroopTrial": {
     "type": "markdown",
-    "path": "demo-stroop-factors/assets/trial.md",
+    "path": "demo-factors-markdown-stroop/assets/trial.md",
     ...
   }
 },
@@ -298,13 +298,13 @@ Unlike HTML, markdown does not allow us to programmatically choose the color bas
 
 This creates 5 x 5 = 25 trials: 5 congruent ones, where `word` and `inkColor` match, and 20 incongruent ones. The Markdown file uses the parameters as templates:
 
-```md title="public/demo-stroop-factors/assets/trial.md"
+```md title="public/demo-factors-markdown-stroop/assets/trial.md"
 <p style="font-size: {{fontSize}}; color: {{inkColor}}; line-height: 64px; margin: auto"><b>{{word}}</b></p>
 ```
 
 To use only some of the incongruent conditions, combine `remove` (shown in [Actions](#actions)) to drop the congruent pairs with `sample` to select a subset of the rest.
 
-See the full implementation [here](https://revisit.dev/study/demo-stroop-factors/).
+See the full implementation [here](https://revisit.dev/study/demo-factors-markdown-stroop/).
 
 ### Incentivized Perception of Correlation
 
@@ -453,13 +453,13 @@ import StructuredLinks from '@site/src/components/StructuredLinks/StructuredLink
 
 <StructuredLinks
   demoLinks={[
-    {name: "Stroop Factors using only Markdown", url: "https://revisit.dev/study/demo-stroop-factors/"},
-    {name: "Stroop Factors using HTML", url: "https://revisit.dev/study/demo-stroop-html-factors/"},
+    {name: "Stroop Factors using only Markdown", url: "https://revisit.dev/study/demo-factors-markdown-stroop/"},
+    {name: "Stroop Factors using HTML", url: "https://revisit.dev/study/demo-factors-html-stroop/"},
     {name: "Correlation", url: "https://revisit.dev/study/incentives-corr"}
   ]}
   codeLinks={[
-    {name: "Stroop Factors using only Markdown", url: "https://github.com/revisit-studies/study/tree/dev/public/demo-stroop-factors"},
-    {name: "Stroop Factors using HTML", url: "https://github.com/revisit-studies/study/tree/dev/public/demo-stroop-html-factors"},
+    {name: "Stroop Factors using only Markdown", url: "https://github.com/revisit-studies/study/tree/main/public/demo-factors-markdown-stroop"},
+    {name: "Stroop Factors using HTML", url: "https://github.com/revisit-studies/study/tree/main/public/demo-factors-html-stroop"},
     {name: "Correlation", url: "https://github.com/revisit-studies/study/tree/dev/public/incentives-corr"}
   ]}
   referenceLinks={[
