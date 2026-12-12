@@ -66,6 +66,7 @@ const sidebars: SidebarsConfig = {
       collapsed: false,
       items: [
         'designing-studies/forms',
+        'designing-studies/custom-form-elements',
         'designing-studies/templating',
         'designing-studies/image-video-stimulus',
         'designing-studies/html-stimulus',
