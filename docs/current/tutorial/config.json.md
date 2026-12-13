@@ -1,12 +1,16 @@
 # Building a Basic Study Config
 
-In this part of the tutorial, you will build the [Study Config](../typedoc/interfaces/StudyConfig.md), [`public/tutorial/config.json`](https://github.com/revisit-studies/template/blob/main/public/tutorial/config.json). The completed version is [`public/tutorial/_answers/config.json`](https://github.com/revisit-studies/template/blob/main/public/tutorial/_answers/config.json). Use the completed version to check the step you just finished, not as something to copy all at once.
+By the end of this tutorial, you will have a complete study that takes participants through a welcome page and consent form, a demographics questionnaire, and training with feedback, followed by tasks that use images, Vega charts, websites, and React components. Along the way, you will add attention checks, skip logic, and audio recording.
+
+In this part of the tutorial, you will build out a [Study Config](../typedoc/interfaces/StudyConfig.md), [`public/tutorial/config.json`](https://github.com/revisit-studies/template/blob/main/public/tutorial/config.json) that ships with the template repository.
+
+The completed version is [`public/tutorial/_answers/config.json`](https://github.com/revisit-studies/template/blob/main/public/tutorial/_answers/config.json). Use the completed version to check the step you just finished, not as something to copy all at once.
 
 :::info
 Before you start editing tutorial files, complete the [Installation guide](../getting-started/installation.md) using the **Starting from the Template Repository** workflow.
 :::
 
-## Step 1: Run the local server
+## Step 1: Run the Local Server and Register the Study
 
 Start the local server from the root of your template repository:
 
@@ -40,7 +44,7 @@ Open [http://localhost:8080](http://localhost:8080). You should see the tutorial
 At this point, the tutorial config should show a warning that the sequence is empty. You can ignore this warning for now. It is intentional because `public/tutorial/config.json` currently has an empty [`sequence.components`](../typedoc/interfaces/ComponentBlock.md#components) array. If you enter the study now, reVISit may go directly to the study end page because no components have been added to the sequence yet.
 :::
 
-## Step 2: Add the welcome component
+## Step 2: Show a Welcome Page with a Markdown Component
 
 If you open the tutorial study right now, you will be directed straight to the end page, which should look like this.
 
@@ -79,7 +83,7 @@ Refresh the local study or click "Next participant" to reload the Study Config a
 A common mistake is to add the component but forget the sequence entry. If the component exists in `components` but is not listed in `sequence.components`, the component will not show up.
 :::
 
-## Step 3: Add the consent component
+## Step 3: Add a Consent Page
 
 Next, let’s add a consent page for participants to review before starting the study. Add a comma after the `welcome` component, then add a second Markdown component named `consent`. We have already written the consent markdown in [`public/tutorial/assets/consent.md`](https://github.com/revisit-studies/template/blob/main/public/tutorial/assets/consent.md), so let’s use that as the `path`.
 
@@ -113,7 +117,7 @@ Refresh the study or click "Next participant". You should see the welcome page f
 
 ![The tutorial study with the consent page with I agree button](./img/config.json/step3.png)
 
-## Step 4: Add demographics with several form elements
+## Step 4: Collect Demographics with Form Elements
 
 Add a questionnaire component named `demographics`. A [`questionnaire`](../typedoc/interfaces/QuestionnaireComponent.md) component is used to collect form-based answers from the participant, such as demographic information, survey responses, or post-task feedback.
 
@@ -203,7 +207,7 @@ Click "Next participant" and confirm that the demographics page appears after co
 
 ![The tutorial study with demographics](./img/config.json/step4.png)
 
-## Step 5: Add training with feedback
+## Step 5: Train Participants with Correct Answers and Feedback
 
 Now, let’s learn how to add a correct answer and provide feedback with reVISit.
 Add a questionnaire component named `trainingWithFeedback`.
@@ -261,7 +265,7 @@ When you preview this page, the next button becomes a **Check answer** button. I
 
 ![The tutorial study with the training with feedback page](./img/config.json/step5.png)
 
-## Step 6: Add the coin image component
+## Step 6: Ask Questions about an Image
 
 In this step, we will add an [image component](../typedoc/interfaces/ImageComponent.md) named `coinImage`.
 
@@ -316,13 +320,13 @@ Add `coinImage` to the sequence after `trainingWithFeedback`.
 
 ![The tutorial study with the coin image and sidebar questions](./img/config.json/step6.png)
 
-## Step 7: Add Vega components
+## Step 7: Show Vega Charts
 
 Now, let’s try adding a [Vega](https://vega.github.io/vega/) stimulus, which is one of the most popular visualization tools.
 
 There are two ways to add a Vega component in reVISit: you can link to a separate Vega spec file from the Study Config or you can define the Vega spec directly in the Study Config.
 
-### Linking Vega specs in the Study Config
+### Linking Vega Specs in the Study Config
 
 Add [`vegaPath`](../typedoc/interfaces/VegaComponentPath.md), which loads a Vega chart from a separate file. In this tutorial, we will use [`public/tutorial/assets/simpleChart.json`](https://github.com/revisit-studies/template/blob/main/public/tutorial/assets/simpleChart.json).
 
@@ -365,7 +369,7 @@ Add `vegaPath` to the sequence.
 
 ![The tutorial study with the Vega chart components](./img/config.json/step7-1.png)
 
-### Adding Vega specs directly to the Study Config
+### Adding Vega Specs Directly to the Study Config
 
 Then add [`vegaConfig`](../typedoc/interfaces/VegaComponentConfig.md), which puts the [Vega-Lite](https://vega.github.io/vega-lite/) chart definition directly in the Study Config.
 
@@ -435,7 +439,7 @@ Add `vegaConfig` to the sequence.
 To learn more about Vega components, see the [Vega stimulus docs](../designing-studies/vega-stimulus.md). Use `path` when the visualization specification is easier to maintain in its own file. Use `config` when the chart is small enough to keep directly inside the Study Config.
 :::
 
-## Step 8: Add reactive Vega
+## Step 8: Record Answers from Chart Interactions
 
 Now that we have learned how to add a Vega component to the config, let’s try something a little more interactive.
 
@@ -482,7 +486,7 @@ Add `reactiveVega` to the sequence.
 
 ![The tutorial study with the reactive Vega chart](./img/config.json/step8.png)
 
-## Step 9: Add website components
+## Step 9: Embed Websites
 
 We can also embed a website in reVISit by adding a [website component](../typedoc/interfaces/WebsiteComponent.md). This displays the web page inside the study as an iframe.
 
@@ -567,7 +571,7 @@ Add `reactiveWebsite` to the sequence after `website`.
 
 ![The tutorial study with the reactive website bar chart](./img/config.json/step9-2.png)
 
-## Step 10: Add reactExampleCars
+## Step 10: Add a React Component
 
 Now, let’s try using a [React component](../typedoc/interfaces/ReactComponent.md). React components are useful when you want to build custom interactive stimuli that go beyond the built-in image, website, Markdown, or Vega components. They can also integrate with reVISit features such as [provenance tracking](../../designing-studies/provenance-tracking/), so participant interactions can be recorded and replayed later.
 
@@ -638,7 +642,7 @@ Try dragging a selection around points in the scatterplot; the selected points w
 
 ![The tutorial study with the reactExampleCars trial](./img/config.json/step10.png)
 
-## Step 11: Add reactExamplePenguins
+## Step 11: Reuse a React Component with Different Parameters
 
 Next, let’s reuse the same React component for a different dataset and interaction style. This trial still renders [`ReactExample.tsx`](https://github.com/revisit-studies/template/blob/main/src/public/tutorial/assets/ReactExample.tsx), but the `parameters` object tells it to load the penguin dataset instead of the car dataset.
 
@@ -703,7 +707,7 @@ Try moving the slider handles to filter the scatterplot. The selected points wil
 
 ![The tutorial study with the reactExamplePenguins trial](./img/config.json/step11.png)
 
-## Step 12: Add questionnaire examples: example1 and example2
+## Step 12: Create Components to Use as Interruptions
 
 Next, let's add two simple questionnaire components.
 
@@ -743,7 +747,7 @@ These components are intentionally simple. You will reuse them in the interrupti
 You do not need to add `example1` and `example2` to the sequence yet. We will use them in the next step.
 :::
 
-## Step 13: Add attention checks and interruptions
+## Step 13: Insert Attention Checks at Fixed and Random Intervals
 
 [Attention checks and interruptions](../designing-studies/sequences/study-sequences.md#attention-checks-and-breaks) help you add quality-control moments without rewriting the main study flow. An attention check can catch participants who are not reading carefully, while an interruption can insert a check, break, or reminder between normal tasks.
 
@@ -863,7 +867,7 @@ Now add a [random interruption](../typedoc/interfaces/RandomInterruption.md) blo
 
 ![The tutorial study showing the second interruption example](./img/config.json/step13-2.png)
 
-## Step 14: Add skip logic
+## Step 14: Branch the Sequence with Skip Logic
 
 [Skip logic](../designing-studies/sequences/study-sequences.md#skip-logic) lets a study respond to a participant's answer. You can use it to branch around questions that do not apply, end a block when someone fails an attention check, or send participants to a follow-up task. The exact skip condition shapes are listed in [`SkipConditions`](../typedoc/type-aliases/SkipConditions.md).
 
@@ -925,7 +929,7 @@ The `responseId` must match the response `id` inside `exampleWithAnswer`.
 
 ![The tutorial study showing the skip logic example](./img/config.json/step14.png)
 
-## Step 15: Add the microphone library and audio settings
+## Step 15: Record Audio with a Microphone Check
 
 Finally, add the [microphone check library](../designing-studies/plugin-libraries.md) and turn on audio recording for the study. This is useful for running Think Aloud studies, where participants speak their thoughts while completing tasks. To learn more, see the [Recording Audio documentation](../designing-studies/recording-audio.md).
 
