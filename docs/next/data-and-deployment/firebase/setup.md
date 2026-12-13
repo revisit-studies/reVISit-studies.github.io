@@ -26,15 +26,15 @@ Name your project accordingly.
 
 ## Adding a Firestore Database
 
-With your project created, we are now going to add a Firestore database to it. On the left-hand side, you should see a "Databases & Storage" dropdown menu. From that, select "Firestore".
+With your project created, we are now going to add a Firestore database to it. On the left-hand side, you should see a “Databases & Storage” dropdown menu. From that, select “Firestore”.
 
 ![Firebase sidebar with Firestore selected under Databases and Storage](./img/enabling-authentication/step7.png)
 
-Click "Create Database" in the center of the screen.
+Click “Create Database” in the center of the screen.
 
 ![Firestore Database page with the Create database button](./img/enabling-authentication/step8.png)
 
-For the next two steps, there is no need to change the defaults. Simply click "Next" and then "Create".
+For the next two steps, there is no need to change the defaults. Simply click “Next” and then “Create”.
 
 ![Firestore database creation dialog showing the database ID and location settings](./img/enabling-authentication/step9.png)
 
@@ -42,7 +42,7 @@ For the next two steps, there is no need to change the defaults. Simply click "N
 
 ![Firestore database page after the database is created](./img/enabling-authentication/step11.png)
 
-With the new database created, we'll want to change the read/write rules to only allow authenticated users to write to the database. Go to the "Rules" tab (second tab) and copy and paste the following code. Then click "Publish".
+With the new database created, we'll want to change the read/write rules to only allow authenticated users to write to the database. Go to the “Rules” tab (second tab) and copy and paste the following code. Then click “Publish”.
 
 ![Firestore Rules tab with custom read and write rules entered](./img/enabling-authentication/step12.png)
 
@@ -75,10 +75,10 @@ If an index is missing, ReVISit blocks study startup. In development mode, its e
 
 ## Adding Firebase Storage
 
-Once that is finished, we will enable standard Firebase storage. Click the "Databases & Storage" dropdown menu again and navigate to "Storage".
+Once that is finished, we will enable standard Firebase storage. Click the “Databases & Storage” dropdown menu again and navigate to “Storage”.
 
 :::warning
-As of October 1st, 2024, Firebase has changed its requirements for newly created projects. You will now be prompted to add a payment method when creating a new Firebase project. You will _only_ be charged if you exceed the limits of the "Always Free Tier". We suggest reading over the Firebase tier limits [here](https://cloud.google.com/storage/pricing#cloud-storage-always-free). We have conducted several studies using reVISit without going over the "Always Free Tier" limits, such as [this recent study](https://vdl.sci.utah.edu/publications/2024_preprint_guardrails/), but please be proactive and set up billing alerts to ensure you do not exceed the free tier limits.
+As of October 1st, 2024, Firebase has changed its requirements for newly created projects. You will now be prompted to add a payment method when creating a new Firebase project. You will _only_ be charged if you exceed the limits of the “Always Free Tier”. We suggest reading over the Firebase tier limits [here](https://cloud.google.com/storage/pricing#cloud-storage-always-free). We have conducted several studies using reVISit without going over the “Always Free Tier” limits, such as [this recent study](https://vdl.sci.utah.edu/publications/2024_preprint_guardrails/), but please be proactive and set up billing alerts to ensure you do not exceed the free tier limits.
 :::
 
 ![Firebase sidebar with Storage selected under Databases and Storage](./img/enabling-authentication/step13.png)
@@ -91,7 +91,7 @@ We can leave the options as their defaults.
 
 ![Firebase Storage setup dialog showing storage location settings](./img/enabling-authentication/step16.png)
 
-Once the storage product is enabled, navigate to the "Rules" tab. 
+Once the storage product is enabled, navigate to the “Rules” tab. 
 
 Replace the existing rule with the following code and then publish:
 
@@ -143,7 +143,7 @@ We are now going to set up the authentication so that your browser is authorized
 ![Firebase anonymous sign-in provider setup page](./img/enabling-authentication/step24.png)
 
 :::info
-In addition to what is shown above, you will want to enable "Google Authentication" in the same section of Firebase. You can do this by choosing the "Google" sign in method under the "Additional Providers" section. The anonymous sign-in is used for participants taking the study. It allows them to access and send data to the Firestore without external authentication. The Google sign-in method is used to authenticate administrators for managing studies and data. Please see [here](../enabling-authentication) for more detailed authentication information and set up instructions.
+In addition to what is shown above, you will want to enable “Google Authentication” in the same section of Firebase. You can do this by choosing the “Google” sign in method under the “Additional Providers” section. The anonymous sign-in is used for participants taking the study. It allows them to access and send data to the Firestore without external authentication. The Google sign-in method is used to authenticate administrators for managing studies and data. Please see [here](../enabling-authentication) for more detailed authentication information and set up instructions.
 :::
 
 ### App Check
@@ -238,7 +238,7 @@ Keep debug tokens private and out of source control. Debug mode does not verify 
 
 Once that is finished, we'll have to use Google's `gsutil` function in the terminal to set up a CORS policy so that the application can communicate with Firebase storage. Follow <a href="https://cloud.google.com/storage/docs/gsutil_install" target="_blank">these steps on how to install gsutil on your local machine</a>.
 
-After installing gsutil, you need to navigate to the `google-cloud-sdk/bin` folder on your local machine. Create a new file called "cors.json" with the following contents:
+After installing gsutil, you need to navigate to the `google-cloud-sdk/bin` folder on your local machine. Create a new file called “cors.json” with the following contents:
 
 ```json
 [
@@ -256,11 +256,11 @@ Lastly, while still inside this same directory, call the following function:
 gsutil cors set cors.json gs://<your-cloud-storage-bucket>
 ```
 
-You can find the link for the storage bucket by navigating to the "Storage" product in Firebase.
+You can find the link for the storage bucket by navigating to the “Storage” product in Firebase.
 
 ![Firebase Storage files page showing the storage bucket URL](./img/enabling-authentication/step31.png)
 
-Assuming that you have already changed the `VITE_STORAGE_ENGINE` variable in the `.env` file to "firebase", you can now call `yarn serve` to launch the server and navigate to http://localhost:8080 to launch any demo study. All data from any participant session will automatically be uploaded to Firebase.
+Assuming that you have already changed the `VITE_STORAGE_ENGINE` variable in the `.env` file to “firebase”, you can now call `yarn serve` to launch the server and navigate to http://localhost:8080 to launch any demo study. All data from any participant session will automatically be uploaded to Firebase.
 
 :::note
 The build must also use `VITE_STORAGE_ENGINE="firebase"`. A deployment workflow can override your local `.env` settings, so check its build environment before publishing.

@@ -13,7 +13,7 @@ This is powered by a templating library **Handlebars**. You don't need to know a
 - option labels and option `infoText` in radio, checkbox, button, dropdown, ranking, and matrix responses; slider labels and radio and matrix endpoint labels
 - the text inside a markdown component's `.md` file
 - a markdown component's `path` (so you can pick _which_ `.md` file to load per trial)
-- `helpTextPath` and the markdown file it loads (the text shown when a participant clicks "Help")
+- `helpTextPath` and the markdown file it loads (the text shown when a participant clicks “Help”)
 - the `path` of `image`, `video`, `website`, `vega`, and `react-component` components
 
 All these fields support the answer-lookup and conditional helpers described below, including paths.
@@ -85,7 +85,7 @@ Note that `path` can be templated too — here, each trial loads a different hin
 
 ## Referencing Answers from Other Trials
 
-Sometimes you want to show a participant something based on how they answered an _earlier_ trial — for example, "you said Paris last time" or "here's a summary of everything you've answered so far." Two helpers do this: `lookupAnswersRel` and `lookupAnswers`. Both take the same two things:
+Sometimes you want to show a participant something based on how they answered an _earlier_ trial — for example, “you said Paris last time” or “here's a summary of everything you've answered so far.” Two helpers do this: `lookupAnswersRel` and `lookupAnswers`. Both take the same two things:
 
 1. Which trial to look at (explained below — this is the part that differs between them)
 2. The `id` of the response you want (the `id` field you gave that response in the config)
@@ -98,7 +98,7 @@ Sometimes you want to show a participant something based on how they answered an
 {{lookupAnswersRel -1 "capital-answer"}}
 ```
 
-This means: "the value the participant entered for the response named `capital-answer`, on the trial **1 step before this one**."
+This means: “the value the participant entered for the response named `capital-answer`, on the trial **1 step before this one**.”
 
 - `-1` = the previous trial
 - `-2` = two trials before this one
@@ -112,7 +112,7 @@ This means: "the value the participant entered for the response named `capital-a
 {{lookupAnswers 1 "capital-answer"}}
 ```
 
-This means: "the value entered for `capital-answer` on the 2nd recorded trial" (counting starts at 0, so `1` is the second recorded trial).
+This means: “the value entered for `capital-answer` on the 2nd recorded trial” (counting starts at 0, so `1` is the second recorded trial).
 
 - `0`, `1`, `2`, ... = counting from the first recorded trial
 - `-1` = the most recently recorded trial, `-2` = the one before it, and so on
@@ -132,7 +132,7 @@ As with answers, a missing trial or value renders as blank text.
 
 You cannot look up the answer on the **same trial the participant is currently filling out** — it doesn't exist yet until they submit it and move on. Both helpers can only see already-submitted trials.
 
-### Handling "There's Nothing to Look Up Yet"
+### Handling “There's Nothing to Look Up Yet”
 
 On the very first trial, there's no previous answer — a lookup like `{{lookupAnswersRel -1 "capital-answer"}}` on trial 1 will just be empty. Wrap it in an `{{#if ...}}` block to only show a sentence when there actually was a previous answer:
 
@@ -160,7 +160,7 @@ A plain `{{variable}}` can only insert a value exactly as it is — it can't swa
 {{/ifEquals}}
 ```
 
-Read this as a normal "if / else if / else" chain: if `hintLevel` equals `"direct"`, show the first sentence; otherwise if it equals `"misleading"`, show the second; otherwise if it equals `"obscure"`, show the third; otherwise (nothing matched) show the fallback.
+Read this as a normal “if / else if / else” chain: if `hintLevel` equals `"direct"`, show the first sentence; otherwise if it equals `"misleading"`, show the second; otherwise if it equals `"obscure"`, show the third; otherwise (nothing matched) show the fallback.
 
 You can also combine `ifEquals` with an answer lookup — for example, to congratulate a participant only if they gave a specific answer on the previous trial:
 
@@ -172,7 +172,7 @@ You can also combine `ifEquals` with an answer lookup — for example, to congra
 
 ## A Worked Example
 
-The reVISit repository includes a full runnable example, `demo-templating`, which combines everything above in a six-trial "guess the capital city" quiz: each trial reuses one shared component, loads a per-continent hint file whose wording changes based on `hintLevel` (via `ifEquals`), and references the previous trial's answer (via `lookupAnswersRel`) in the instructions, hints, and help text.
+The reVISit repository includes a full runnable example, `demo-templating`, which combines everything above in a six-trial “guess the capital city” quiz: each trial reuses one shared component, loads a per-continent hint file whose wording changes based on `hintLevel` (via `ifEquals`), and references the previous trial's answer (via `lookupAnswersRel`) in the instructions, hints, and help text.
 
 ## Common Mistakes
 

@@ -57,7 +57,7 @@ The following snippet shows how to configure device restrictions:
 When a participant starts the study, reVISit validates the participant environment against `studyRules`.
 If any browser, device, input, or display requirement is not met, a blocking screen lists every rule that failed alongside the participant's currently detected browser, device, input, and display values.
 
-When [Development Mode](../../management/revisit-modes.md#development-mode) is enabled, the blocking screen and the display-size countdown are suppressed and replaced with a "Device Requirement Not Met" badge in the header. This lets study designers explore the study on devices that don't meet the configured rules without being blocked or rejected.
+When [Development Mode](../../management/revisit-modes.md#development-mode) is enabled, the blocking screen and the display-size countdown are suppressed and replaced with a “Device Requirement Not Met” badge in the header. This lets study designers explore the study on devices that don't meet the configured rules without being blocked or rejected.
 
 ## Setting Display Requirements
 
@@ -83,7 +83,7 @@ The participant has one minute to resize their browser window. During this time,
 
 If the timer runs out and the screen is still too small, the participant will see a training failed page and will not be able to continue the study.
 
-In the participant table, the participant will be listed as rejected with the reason "Screen resolution requirements not met."
+In the participant table, the participant will be listed as rejected with the reason “Screen resolution requirements not met.”
 
 ![Device Size Check Rejected Participant](./img/device-check/screen-resolution-not-met.png)
 

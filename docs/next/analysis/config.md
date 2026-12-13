@@ -54,7 +54,7 @@ The Config tab syncs with filters in other tabs. Config names are displayed as `
 
 ![Filter Config](./img/config/filter-config.png)
 
-Select "ALL" to see everyone, or choose specific versions to analyze just those participants. This is useful when you want to analyze only your final version, compare responses across versions, exclude pilot data, or analyze different study runs separately.
+Select “ALL” to see everyone, or choose specific versions to analyze just those participants. This is useful when you want to analyze only your final version, compare responses across versions, exclude pilot data, or analyze different study runs separately.
 
 ## Empty Results and Loading Errors
 

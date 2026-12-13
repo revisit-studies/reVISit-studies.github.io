@@ -14,7 +14,7 @@ We currently provide libraries for:
 You can find details [below](#available-libraries).
 
 :::info
-When we mention "library" here, we are not referring to external libraries like NPM packages. If you'd like to use an NPM package in your study, you will need to create a React component that incorporates the package and reference that component in your study configuration.
+When we mention “library” here, we are not referring to external libraries like NPM packages. If you'd like to use an NPM package in your study, you will need to create a React component that incorporates the package and reference that component in your study configuration.
 :::
 
 ## Using Libraries in Your Study
@@ -40,7 +40,7 @@ To import a library, add its name to the `importedLibraries` top-level field of 
 
 ### Step 2: Use Components and Sequences
 
-Libraries expose one or multiple "components" and possibly also "sequences" – predefined collections of components. You can use its components and sequences in the `sequence` section of your study configuration. The format for referencing components and sequences is:
+Libraries expose one or multiple “components” and possibly also “sequences” – predefined collections of components. You can use its components and sequences in the `sequence` section of your study configuration. The format for referencing components and sequences is:
 
 - **Components**: `$libraryName.components.componentName`
 - **Sequences**: `$libraryName.sequences.sequenceName`
@@ -176,7 +176,7 @@ When using these libraries, please ensure that you properly cite the original so
 [`virtual-chinrest`](../../../libraries/virtual-chinrest) – Controls participants' viewing distance using a Virtual Chinrest
 
 :::note[Reference]
-Q. Li, S. J. Joo, J. D. Yeatman, and K. Reinecke, "Controlling for participants' viewing distance in large-scale, psychophysical online experiments using a virtual chinrest," _Scientific Reports_, vol. 10, no. 1, pp. 1–11, 2020, doi: 10.1038/s41598-019-57204-1.
+Q. Li, S. J. Joo, J. D. Yeatman, and K. Reinecke, “Controlling for participants' viewing distance in large-scale, psychophysical online experiments using a virtual chinrest,” _Scientific Reports_, vol. 10, no. 1, pp. 1–11, 2020, doi: 10.1038/s41598-019-57204-1.
 :::
 
 #### Drawing
@@ -206,7 +206,7 @@ Images from [Ishihara Color Test](https://www.colour-blindness.com/colour-blindn
 [`nasa-tlx`](../../../libraries/nasa-tlx) – NASA-TLX: The NASA Task Load Index (TLX) questionnaire for measuring perceived workload
 
 :::note[Reference]
-S. G. Hart and L. E. Staveland, "Development of NASA-TLX (Task Load Index): Results of empirical and theoretical research," in _Advances in Psychology_, vol. 52, Amsterdam, The Netherlands: North-Holland, 1988, pp. 139–183, doi: 10.1016/S0166-4115(08)62386-9.
+S. G. Hart and L. E. Staveland, “Development of NASA-TLX (Task Load Index): Results of empirical and theoretical research,” in _Advances in Psychology_, vol. 52, Amsterdam, The Netherlands: North-Holland, 1988, pp. 139–183, doi: 10.1016/S0166-4115(08)62386-9.
 :::
 
 ##### QUIS
@@ -214,15 +214,15 @@ S. G. Hart and L. E. Staveland, "Development of NASA-TLX (Task Load Index): Resu
 [`quis`](../../../libraries/quis) – QUIS: The Questionnaire for User Interaction Satisfaction
 
 :::note[Reference]
-J. P. Chin, V. A. Diehl, and K. L. Norman, "Development of an instrument measuring user satisfaction of the human-computer interface," in _Proceedings of the SIGCHI Conference on Human Factors in Computing Systems_, New York, NY, USA: Association for Computing Machinery, 1988, pp. 213–218, doi: 10.1145/57167.57203.
+J. P. Chin, V. A. Diehl, and K. L. Norman, “Development of an instrument measuring user satisfaction of the human-computer interface,” in _Proceedings of the SIGCHI Conference on Human Factors in Computing Systems_, New York, NY, USA: Association for Computing Machinery, 1988, pp. 213–218, doi: 10.1145/57167.57203.
 :::
 
 :::note[Reference]
-J. P. Chin, K. L. Norman, and B. Shneiderman, "Subjective user evaluation of CF PASCAL programming tools," _Technical Report CAR-TR-304_, Human-Computer Interaction Laboratory, Center for Automation Research, University of Maryland, College Park, MD, USA, 1987.
+J. P. Chin, K. L. Norman, and B. Shneiderman, “Subjective user evaluation of CF PASCAL programming tools,” _Technical Report CAR-TR-304_, Human-Computer Interaction Laboratory, Center for Automation Research, University of Maryland, College Park, MD, USA, 1987.
 :::
 
 :::note[Reference]
-B. D. Harper and K. L. Norman, "Improving user satisfaction: The Questionnaire for User Interaction Satisfaction Version 5.5," in _Proceedings of the First Annual Mid-Atlantic Human Factors Conference_, Virginia Beach, VA, USA, 1993, pp. 224–228.
+B. D. Harper and K. L. Norman, “Improving user satisfaction: The Questionnaire for User Interaction Satisfaction Version 5.5,” in _Proceedings of the First Annual Mid-Atlantic Human Factors Conference_, Virginia Beach, VA, USA, 1993, pp. 224–228.
 :::
 
 ##### SAM
@@ -230,7 +230,7 @@ B. D. Harper and K. L. Norman, "Improving user satisfaction: The Questionnaire f
 [`sam`](../../../libraries/sam) – SAM: The Self-Assessment Manikin for measuring the affective reaction
 
 :::note[Reference]
-M. M. Bradley and P. J. Lang, "Measuring emotion: The Self-Assessment Manikin and the semantic differential," _Journal of Behavior Therapy and Experimental Psychiatry_, vol. 25, no. 1, pp. 49–59, 1994, doi: 10.1016/0005-7916(94)90063-9.
+M. M. Bradley and P. J. Lang, “Measuring emotion: The Self-Assessment Manikin and the semantic differential,” _Journal of Behavior Therapy and Experimental Psychiatry_, vol. 25, no. 1, pp. 49–59, 1994, doi: 10.1016/0005-7916(94)90063-9.
 :::
 
 ##### SMEQ
@@ -238,7 +238,7 @@ M. M. Bradley and P. J. Lang, "Measuring emotion: The Self-Assessment Manikin an
 [`smeq`](../../../libraries/smeq) – SMEQ: The Subjective Mental Effort Questionnaire
 
 :::note[Reference]
-F. R. H. Zijlstra and L. Van Doorn, "The construction of a scale to measure perceived effort," Delft University of Technology, Delft, The Netherlands, 1985.
+F. R. H. Zijlstra and L. Van Doorn, “The construction of a scale to measure perceived effort,” Delft University of Technology, Delft, The Netherlands, 1985.
 :::
 
 ##### SUS
@@ -246,7 +246,7 @@ F. R. H. Zijlstra and L. Van Doorn, "The construction of a scale to measure perc
 [`sus`](../../../libraries/sus) – SUS: The System Usability Scale
 
 :::note[Reference]
-J. Brooke, "SUS: A 'quick and dirty' usability scale," in _Usability Evaluation in Industry_, P. W. Jordan et al., Eds. London, U.K.: Taylor & Francis, 1996, pp. 207–212, doi: 10.1201/9781498710411-35.
+J. Brooke, “SUS: A 'quick and dirty' usability scale,” in _Usability Evaluation in Industry_, P. W. Jordan et al., Eds. London, U.K.: Taylor & Francis, 1996, pp. 207–212, doi: 10.1201/9781498710411-35.
 :::
 
 ##### UEQ
@@ -254,7 +254,7 @@ J. Brooke, "SUS: A 'quick and dirty' usability scale," in _Usability Evaluation 
 [`ueq`](../../../libraries/ueq) – UEQ: The User Experience Questionnaire. The full questionnaire has 26 bipolar 1–7 matrix rows.
 
 :::note[Reference]
-B. Laugwitz, T. Held, and M. Schrepp, "Construction and evaluation of a user experience questionnaire," in _USAB 2008_, LNCS 5298, pp. 63–76, 2008, doi: 10.1007/978-3-540-89350-9_6.
+B. Laugwitz, T. Held, and M. Schrepp, “Construction and evaluation of a user experience questionnaire,” in _USAB 2008_, LNCS 5298, pp. 63–76, 2008, doi: 10.1007/978-3-540-89350-9_6.
 :::
 
 ##### UEQ-S
@@ -262,7 +262,7 @@ B. Laugwitz, T. Held, and M. Schrepp, "Construction and evaluation of a user exp
 [`ueq-s`](../../../libraries/ueq-s) – UEQ-S: The Short User Experience Questionnaire. The short questionnaire has 8 bipolar 1–7 matrix rows.
 
 :::note[Reference]
-M. Schrepp, A. Hinderks, and J. Thomaschewski, "Design and evaluation of a short version of the User Experience Questionnaire (UEQ-S)," _International Journal of Interactive Multimedia and Artificial Intelligence_, vol. 4, no. 6, pp. 103–108, Sep. 2017, doi: 10.9781/ijimai.2017.09.001.
+M. Schrepp, A. Hinderks, and J. Thomaschewski, “Design and evaluation of a short version of the User Experience Questionnaire (UEQ-S),” _International Journal of Interactive Multimedia and Artificial Intelligence_, vol. 4, no. 6, pp. 103–108, Sep. 2017, doi: 10.9781/ijimai.2017.09.001.
 :::
 
 ##### UMUX
@@ -270,7 +270,7 @@ M. Schrepp, A. Hinderks, and J. Thomaschewski, "Design and evaluation of a short
 [`umux`](../../../libraries/umux) – UMUX: The Usability Metric for User Experience
 
 :::note[Reference]
-K. Finstad, "The usability metric for user experience," _Interacting with Computers_, vol. 22, no. 5, pp. 323–327, Sep. 2010, doi: 10.1016/j.intcom.2010.04.004.
+K. Finstad, “The usability metric for user experience,” _Interacting with Computers_, vol. 22, no. 5, pp. 323–327, Sep. 2010, doi: 10.1016/j.intcom.2010.04.004.
 :::
 
 ##### UMUX-Lite
@@ -278,7 +278,7 @@ K. Finstad, "The usability metric for user experience," _Interacting with Comput
 [`umux-lite`](../../../libraries/umux-lite) – UMUX-Lite: A shorter version of the Usability Metric for User Experience
 
 :::note[Reference]
-J. R. Lewis, B. S. Utesch, and D. E. Maher, "UMUX-LITE: When there's no time for the SUS," in _Proceedings of the SIGCHI Conference on Human Factors in Computing Systems_, Paris, France, 2013, pp. 2099–2102, doi: 10.1145/2470654.2481287.
+J. R. Lewis, B. S. Utesch, and D. E. Maher, “UMUX-LITE: When there's no time for the SUS,” in _Proceedings of the SIGCHI Conference on Human Factors in Computing Systems_, Paris, France, 2013, pp. 2099–2102, doi: 10.1145/2470654.2481287.
 :::
 
 #### Visual Literacy
@@ -288,7 +288,7 @@ J. R. Lewis, B. S. Utesch, and D. E. Maher, "UMUX-LITE: When there's no time for
 [`adaptive-vlat`](../../../libraries/adaptive-vlat) – A-VLAT: A short, adaptive visualization literacy test
 
 :::note[Reference]
-Y. Cui, L. W. Ge, Y. Ding, F. Yang, L. Harrison, and M. Kay, "Adaptive assessment of visualization literacy," _IEEE Transactions on Visualization and Computer Graphics_, vol. 30, no. 1, pp. 628–637, Jan. 2024, doi: 10.1109/TVCG.2023.3327165.
+Y. Cui, L. W. Ge, Y. Ding, F. Yang, L. Harrison, and M. Kay, “Adaptive assessment of visualization literacy,” _IEEE Transactions on Visualization and Computer Graphics_, vol. 30, no. 1, pp. 628–637, Jan. 2024, doi: 10.1109/TVCG.2023.3327165.
 :::
 
 ##### Berlin Numeracy
@@ -296,7 +296,7 @@ Y. Cui, L. W. Ge, Y. Ding, F. Yang, L. Harrison, and M. Kay, "Adaptive assessmen
 [`berlin-num`](../../../libraries/berlin-num) – The Berlin Numeracy Test
 
 :::note[Reference]
-E. T. Cokely, M. Galesic, E. Schulz, S. Ghazal, and R. Garcia-Retamero, "Measuring risk literacy: The Berlin Numeracy Test," _Judgment and Decision Making_, vol. 7, no. 1, pp. 25–47, Jan. 2012, doi: 10.1017/S1930297500001819.
+E. T. Cokely, M. Galesic, E. Schulz, S. Ghazal, and R. Garcia-Retamero, “Measuring risk literacy: The Berlin Numeracy Test,” _Judgment and Decision Making_, vol. 7, no. 1, pp. 25–47, Jan. 2012, doi: 10.1017/S1930297500001819.
 :::
 
 ##### CALVI
@@ -304,7 +304,7 @@ E. T. Cokely, M. Galesic, E. Schulz, S. Ghazal, and R. Garcia-Retamero, "Measuri
 [`calvi`](../../../libraries/calvi) – CALVI: The Critical Thinking Assessment for Literacy in Visualizations
 
 :::note[Reference]
-L. W. Ge, Y. Cui, and M. Kay, "CALVI: Critical thinking assessment for literacy in visualizations," in _Proceedings of the 2023 CHI Conference on Human Factors in Computing Systems_, Hamburg, Germany, 2023, Art. no. 815, pp. 1–18, doi: 10.1145/3544548.3581406.
+L. W. Ge, Y. Cui, and M. Kay, “CALVI: Critical thinking assessment for literacy in visualizations,” in _Proceedings of the 2023 CHI Conference on Human Factors in Computing Systems_, Hamburg, Germany, 2023, Art. no. 815, pp. 1–18, doi: 10.1145/3544548.3581406.
 :::
 
 ##### Graph Literacy
@@ -312,7 +312,7 @@ L. W. Ge, Y. Cui, and M. Kay, "CALVI: Critical thinking assessment for literacy 
 [`graph-literacy-scale`](../../../libraries/graph-literacy-scale) – The Graph Literacy Scale
 
 :::note[Reference]
-M. Galesic and R. Garcia-Retamero, "Graph literacy: A cross-cultural comparison," _Medical Decision Making_, vol. 31, no. 3, pp. 444–457, May–Jun. 2011, doi: 10.1177/0272989X10373805.
+M. Galesic and R. Garcia-Retamero, “Graph literacy: A cross-cultural comparison,” _Medical Decision Making_, vol. 31, no. 3, pp. 444–457, May–Jun. 2011, doi: 10.1177/0272989X10373805.
 :::
 
 ##### Mini-VLAT
@@ -320,7 +320,7 @@ M. Galesic and R. Garcia-Retamero, "Graph literacy: A cross-cultural comparison,
 [`mini-vlat`](../../../libraries/mini-vlat) – Mini-VLAT: A shorter version of VLAT designed for efficient assessment of visualization literacy
 
 :::note[Reference]
-S. Pandey and A. Ottley, "Mini-VLAT: A short and effective measure of visualization literacy," _Computer Graphics Forum_, vol. 42, no. 3, pp. 1–11, Jun. 2023, doi: 10.1111/cgf.14809.
+S. Pandey and A. Ottley, “Mini-VLAT: A short and effective measure of visualization literacy,” _Computer Graphics Forum_, vol. 42, no. 3, pp. 1–11, Jun. 2023, doi: 10.1111/cgf.14809.
 :::
 
 ##### VLAT
@@ -328,7 +328,7 @@ S. Pandey and A. Ottley, "Mini-VLAT: A short and effective measure of visualizat
 [`vlat`](../../../libraries/vlat) – VLAT: The Visualization Literacy Assessment Test
 
 :::note[Reference]
-S. Lee, S.-H. Kim, and B. C. Kwon, "VLAT: Development of a visualization literacy assessment test," _IEEE Transactions on Visualization and Computer Graphics_, vol. 23, no. 1, pp. 551–560, Jan. 2017, doi: 10.1109/TVCG.2016.2598920.
+S. Lee, S.-H. Kim, and B. C. Kwon, “VLAT: Development of a visualization literacy assessment test,” _IEEE Transactions on Visualization and Computer Graphics_, vol. 23, no. 1, pp. 551–560, Jan. 2017, doi: 10.1109/TVCG.2016.2598920.
 :::
 
 #### Visualization Quality Metrics
@@ -338,7 +338,7 @@ S. Lee, S.-H. Kim, and B. C. Kwon, "VLAT: Development of a visualization literac
 [`beauvis`](../../../libraries/beauvis) – BeauVis: A scale for assessing the aesthetic pleasure of visualizations
 
 :::note[Reference]
-T. He, P. Isenberg, R. Dachselt, and T. Isenberg, "BeauVis: A validated scale for measuring the aesthetic pleasure of visual representations," _IEEE Transactions on Visualization and Computer Graphics_, pp. 1–11, 2022, doi: 10.1109/TVCG.2022.3209390.
+T. He, P. Isenberg, R. Dachselt, and T. Isenberg, “BeauVis: A validated scale for measuring the aesthetic pleasure of visual representations,” _IEEE Transactions on Visualization and Computer Graphics_, pp. 1–11, 2022, doi: 10.1109/TVCG.2022.3209390.
 :::
 
 ##### PREVis
@@ -346,7 +346,7 @@ T. He, P. Isenberg, R. Dachselt, and T. Isenberg, "BeauVis: A validated scale fo
 [`previs`](../../../libraries/previs) – PREVis: A questionnaire for evaluating the perceived readability of visualizations
 
 :::note[Reference]
-A.-F. Cabouat, T. He, P. Isenberg, and T. Isenberg, "PREVis: Perceived readability evaluation for visualizations," _IEEE Transactions on Visualization and Computer Graphics_, vol. 31, no. 1, pp. 1083–1093, Jan. 2025, doi: 10.1109/TVCG.2024.3456318.
+A.-F. Cabouat, T. He, P. Isenberg, and T. Isenberg, “PREVis: Perceived readability evaluation for visualizations,” _IEEE Transactions on Visualization and Computer Graphics_, vol. 31, no. 1, pp. 1083–1093, Jan. 2025, doi: 10.1109/TVCG.2024.3456318.
 :::
 
 import StructuredLinks from '@site/src/components/StructuredLinks/StructuredLinks.tsx';

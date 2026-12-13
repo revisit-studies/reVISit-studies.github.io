@@ -55,7 +55,7 @@ For participants still in progress, question blocks show task status: green for 
 
 ![Live monitor](./img/live-monitor/live-monitor-in-progress.png)
 
-If your study uses a [dynamic block](../../typedoc/interfaces/DynamicBlock/), you’ll see a "?" instead of a percentage in the progress indicator. This happens because the total number of tasks in a dynamic study isn’t fixed and can’t be calculated ahead of time.
+If your study uses a [dynamic block](../../typedoc/interfaces/DynamicBlock/), you’ll see a “?” instead of a percentage in the progress indicator. This happens because the total number of tasks in a dynamic study isn’t fixed and can’t be calculated ahead of time.
 
 ![Live monitor dynamic block](./img/live-monitor/live-monitor-in-progress-dynamic.png)
 

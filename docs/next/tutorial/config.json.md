@@ -75,7 +75,7 @@ Now add `welcome` to the sequence:
 }
 ```
 
-Refresh the local study or click "Next participant" to reload the Study Config and start a fresh preview. You should now see the welcome page.
+Refresh the local study or click “Next participant” to reload the Study Config and start a fresh preview. You should now see the welcome page.
 
 ![The tutorial study with the welcome page](./img/config.json/step2-2.png)
 
@@ -113,7 +113,7 @@ Add `consent` after `welcome` in the sequence:
 }
 ```
 
-Refresh the study or click "Next participant". You should see the welcome page first, then the consent page with an "I agree" button.
+Refresh the study or click “Next participant”. You should see the welcome page first, then the consent page with an “I agree” button.
 
 ![The tutorial study with the consent page with I agree button](./img/config.json/step3.png)
 
@@ -203,7 +203,7 @@ Add `demographics` to the sequence:
 }
 ```
 
-Click "Next participant" and confirm that the demographics page appears after consent.
+Click “Next participant” and confirm that the demographics page appears after consent.
 
 ![The tutorial study with demographics](./img/config.json/step4.png)
 

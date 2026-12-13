@@ -41,7 +41,7 @@ In this example, the drop-down is rendered in the main window, as indicated by t
 
 Form elements can be placed either in a sidebar, or as the main content of a study page. The sidebar version is useful if you're showing another kind of stimulus in the main part of the window. The main page location is useful for stand-alone survey questions, or if you want to integrate your response with your stimulus.
 
-Because form elements are so commonly combined with other stimuli, a standalone questionnaire component as shown above is just a stripped down component with "only" a response.
+Because form elements are so commonly combined with other stimuli, a standalone questionnaire component as shown above is just a stripped down component with “only” a response.
 
 You can also add form-based responses to all other stimuli using exactly the same syntax.
 
@@ -231,15 +231,15 @@ You can control the label location in Likert responses to better fit your layout
 
 Radio buttons and checkboxes have some shared noteworthy features. Here is an example showing different configurations of radio buttons:
 
-![Two radio button questions, one horizontal, one vertical. One of them has an "other" option.](./img/designing-forms/radio.png)
+![Two radio button questions, one horizontal, one vertical. One of them has an “other” option.](./img/designing-forms/radio.png)
 
 #### Vertical and Horizontal Layouts
 
 Radios and checkboxes can be rendered either vertically (the default) or horizontally. The above figure shows radios for both. Set `"horizontal": true` to get the horizontal version.
 
-#### "Other" Option
+#### “Other” Option
 
-You can allow an "other" option for radios and checkboxes, as shown for the first radio group above. To enable that, set `"withOther": true`.
+You can allow an “other” option for radios and checkboxes, as shown for the first radio group above. To enable that, set `"withOther": true`.
 
 When a Participant selects **Other** in a required response, they must complete its text field before continuing. If they select **Next** without entering text, ReVISit highlights the incomplete field.
 
@@ -392,11 +392,11 @@ For `matrix-radio` and `matrix-checkbox`, each `questionOptions` item can be a s
 
 Matrix row randomization and saved answers continue to use `value`, so adding left and right display labels does not change existing response keys.
 
-If a Participant selects **Next** with a matrix question unanswered, they will see a validation message: "Please answer all questions in the matrix to continue."
+If a Participant selects **Next** with a matrix question unanswered, they will see a validation message: “Please answer all questions in the matrix to continue.”
 
 ![Matrix Radio with warning](./img/designing-forms/matrix-warning.png)
 
-For `matrix-radio` and `matrix-checkbox`, setting `"withDontKnow": true` adds an "I don't know" column on the right side of the matrix, separated from the other answer options by a vertical line. In `matrix-checkbox`, selecting "I don't know" deselects any other answers in that row, and selecting any other option deselects "I don't know".
+For `matrix-radio` and `matrix-checkbox`, setting `"withDontKnow": true` adds an “I don't know” column on the right side of the matrix, separated from the other answer options by a vertical line. In `matrix-checkbox`, selecting “I don't know” deselects any other answers in that row, and selecting any other option deselects “I don't know”.
 
 ### Ranking
 
@@ -573,7 +573,7 @@ Clearing a required response does not make it optional: the Participant must ans
 
 ![A Likert scale with 6 selected and a Clear selection button beside the question prompt.](./img/forms/clear-selection.png)
 
-### "Don't Know" Option
+### “Don't Know” Option
 
 You can explicitly allow participants to state that they don't know the response with a dedicated checkbox:
 ![A numerical input example with a don't know option.](./img/designing-forms/dont-know.png)

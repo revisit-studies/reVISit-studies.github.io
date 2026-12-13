@@ -13,19 +13,21 @@ In this getting-started guide, we will **only cover local storage**. For setting
 
 ## Recording Data
 
-Take the survey that you have created earlier! After you are done, use the menu on the top right, select "Next Participant" and take the survey again (using different values). Now you have recorded data for two participants.
+Take the survey that you have created earlier! After you are done, use the menu on the top right, select “Next Participant” and take the survey again (using different values). Now you have recorded data for two participants.
 
 ![Next Participant](img/next-participant.png)
 
 ## Accessing Data
 
-To access the data, open the analysis interface at http://localhost:8080/analysis and choose `basic-questionnaire-study` from **Select Study**. You can also click **Analyze & Manage Study** on its landing-page card when data sharing is enabled. If the card or button is hidden, use the direct analysis URL; you do not need to make your data public to access it.
+To access the data, open the analysis interface at http://localhost:8080/analysis and choose your study from **Select Study**, for example the `basic-questionnaire-study` from [Setting Up Your First Study](./your-first-study.md). You can also click **Analyze & Manage** on its landing-page card when data sharing is enabled. If the card or button is hidden, use the direct analysis URL; you do not need to make your data public to access it.
 
-![Analyze and Manage Study shortcut on a study card with data sharing enabled](img/analyze-manage-study.png)
+If you have not set up a study yet, you can explore the analysis interface on our [demo server](https://revisit.dev/study/): click **Analyze & Manage** on any of the demo studies, such as the Form Elements Demo below.
 
-You can now download your data either "flattened" in tabular data format (as ["tidy data"](https://r4ds.hadley.nz/data-tidy.html#sec-tidy-data)), or you can download the full nested JSON file. For more information on downloading data, refer to [Data Export](../../analysis/data-export/).
+<img src={require('./img/study-card.png').default} alt="Study card for the Form Elements Demo with the Analyze & Manage and Go to Study buttons" width="500" />
 
-![Download Data](img/download-data.png)
+You can now download your data with the buttons next to the study name: as the full nested JSON file, “flattened” in tabular data format (as [“tidy data”](https://r4ds.hadley.nz/data-tidy.html#sec-tidy-data)), or as a ZIP of the provenance data. Studies that record audio, the screen, or the webcam show additional download buttons for those recordings. For more information on downloading data, refer to [Data Export](../../analysis/data-export/).
+
+![Download buttons for JSON, tidy CSV, and provenance data next to the study name in the analysis interface](img/download-data.png)
 
 :::info
 Note that the JSON data contains much more detailed data, including logs about mouse movements and browser fingerprints of participants.
@@ -38,8 +40,8 @@ You can also preview your data in the [Participant View](../analysis/participant
 The data collected locally is stored in your browser and associated with the page. If you want to clear the data, e.g., because you have completed your pilots and are ready to start a study, you will need to reset the local storage of your browser associated with reVISit. How this works varies between browsers. For Chrome:
 
 - Click the Tune Icon for reVISit or the Info Icon for localhost in the URL bar
-- Select "Site Settings"
-- Click "Delete Data"
+- Select “Site Settings”
+- Click “Delete Data”
 - Reload the page
 
 ![Delete Local Database](img/delete-local-database.png)

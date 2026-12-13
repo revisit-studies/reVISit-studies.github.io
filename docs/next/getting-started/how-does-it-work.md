@@ -93,15 +93,17 @@ For examples of how to write a base component, refer to the [documentation](../.
 The sequence object of the study configuration defines (a) the order participants see your components and (b) determines which components they see. ReVISit supports sophisticated ordering strategies, interruptions and skip logic. Specifically, reVISit supports:
 
 - **Ordering Strategies:**
-    - **Fixed** order: participants see the components the way they are defined in the sequence
-    - **Random** order: the order of the components are randomized
-    - **[Latin square](https://en.wikipedia.org/wiki/Latin_square)** order: permute the order of stimuli but ensure that for a set of participants, each component occurs at each index an equal amount of times throughout the sequence (e.g. if there are 100 participants and 10 components, each component is seen at each index 10 times)
-- **Sampling:** `numSamples` draws a given number of items from a block. `numSamples` can be used in combination with each ordering strategy (while preserving ordering guarantees)
-- **Interruptions** can be used to insert breaks and attention checks into a block
-- **Skips** can be used to control flow based on the response to a question or a component block
-- **Study Conditions** can be used to run different versions of your study using URL parameters
+    - **Fixed** order: participants see the components the way they are defined in the sequence.
+    - **Random** order: the order of the components are randomized.
+    - **[Latin square](https://en.wikipedia.org/wiki/Latin_square)** order: permute the order of stimuli but ensure that for a set of participants, each component occurs at each index an equal amount of times throughout the sequence (e.g. if there are 100 participants and 10 components, each component is seen at each index 10 times).
+- **Sampling:** `numSamples` draws a given number of items from a block. `numSamples` can be used in combination with each ordering strategy (while preserving ordering guarantees).
+- **[Factors](../designing-studies/sequences/factors.md)** generate blocks from the variables of your experiment, for example crossing visualization type × dataset × task, instead of listing every trial by hand. Factors can vary within subjects (each participant sees every level) or between subjects (each participant is assigned one level).
+- **[Dynamic Blocks](../designing-studies/sequences/dynamic-blocks.md)** choose the next component while the study runs, based on earlier answers, for example to show an easier task after a wrong answer.
+- **Interruptions** can be used to insert breaks and attention checks into a block.
+- **Skips** can be used to control flow based on the response to a question or a component block.
+- **[Study Conditions](../designing-studies/sequences/url-conditions.md)** select a version of your study through URL parameters, for example for separate recruitment links. To assign participants to conditions automatically, use [between-subject factors](../designing-studies/sequences/factors.md#between-subject-factors).
 
-All of these can be applied on arbitrarily nested "blocks": an entry in the `components` list can either be the name of a component or another component block. For example, the overall structure of a study can be linear (introduction, consent, tutorial, trials, survey), but within trials we can use random order.
+All of these can be applied on arbitrarily nested “blocks”: an entry in the `components` list can either be the name of a component or another component block. For example, the overall structure of a study can be linear (introduction, consent, tutorial, trials, survey), but within trials we can use random order.
 
 ```json title="public/example-brush-interactions/config.json"
 "sequence": {
@@ -139,6 +141,7 @@ Each participant's data includes:
 - **Study Config**: Which version of your study configuration the participant received
 - **Sequence**: The order in which components were shown to the participant
 - **Responses**: All answers provided by the participant across all components
+- **Recordings**: Optional [audio](../designing-studies/recording/recording-audio.md) and [screen and webcam](../designing-studies/recording/record-screen.md) recordings, if your study records them
 
 ### Stored Answer
 
@@ -146,7 +149,7 @@ For each component a participant interacts with, reVISit stores a [StoredAnswer]
 
 - **Responses**: The responses the participant provided
 - **Interaction Data**: Timing information (start and end times) and a log of interactions including mouse movements, keyboard input, scrolling, and visibility events
-- **Provenance Graphs**: A graph structure that tracks the sequence of meaningful state changes in the component.
+- **Provenance Graphs**: A graph structure that tracks the sequence of meaningful state changes in the component
 
 import StructuredLinks from '@site/src/components/StructuredLinks/StructuredLinks.tsx';
 

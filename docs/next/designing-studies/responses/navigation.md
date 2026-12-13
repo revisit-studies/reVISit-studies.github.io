@@ -29,7 +29,7 @@ To see a left-aligned **Next** button, open the [Form Elements Demo](https://rev
 
 ## Next
 
-The next button offers several customization options. You can change the button text using `nextButtonText` (e.g., "Continue", "Next Question") and control its location with `nextButtonLocation`.
+The next button offers several customization options. You can change the button text using `nextButtonText` (e.g., “Continue”, “Next Question”) and control its location with `nextButtonLocation`.
 
 ReVISit automatically disables **Next** while the current stimulus asset is loading or has a detected loading failure. This also blocks forward navigation with Enter, automatic advancement, and the timeout **Proceed** action. **Previous** remains available when configured. Once the asset loads successfully, the component's response validation and timing settings apply. See [When a Stimulus Cannot Load](#when-a-stimulus-cannot-load) for supported stimuli and recovery steps.
 

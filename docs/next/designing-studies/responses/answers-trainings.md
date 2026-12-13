@@ -98,7 +98,7 @@ Feedback can use a string or an array of messages for `correctText`, `incorrectT
 
 The last three lines specify that this is used for training:
 
-The `provideFeedback` field adds a "Check Answer" button to the UI, which checks the configured answer or response scorer.
+The `provideFeedback` field adds a “Check Answer” button to the UI, which checks the configured answer or response scorer.
 
 ![Screenshot of the drop-down box asking about the most efficient visual mark, with an incorrect answer (Bubble). A warning is displayed that the answer is incorrect and the participant has three more attempts.](./img/training-incorrect-answer.png)
 
@@ -107,7 +107,7 @@ The above screenshot shows an example for when the response was incorrect.
 Optionally, you can specify that trainings have to be successfully completed with the `allowFailedTraining` flag. You can specify the number of attempts with the `trainingAttempts` field. When failing is not allowed and the participant exceeds the number of failed attempts, **the study will terminate**.
 
 ![Training failed](./img/training-failed.png)
-If a user fails the training and `allowFailedTraining` is set to `false`, they’ll automatically be marked as rejected. After a 5-second delay, they’ll be taken to a "Training Failed" page that informs them that they didn’t meet the training requirements and cannot continue with the study.
+If a user fails the training and `allowFailedTraining` is set to `false`, they’ll automatically be marked as rejected. After a 5-second delay, they’ll be taken to a “Training Failed” page that informs them that they didn’t meet the training requirements and cannot continue with the study.
 
 ## Custom Scoring
 
@@ -159,7 +159,7 @@ The Analyst timeline and sidebar correctness status use the checked result; the 
 
 ## Check Answer
 
-When you set `provideFeedback` to `true` on a component with a `correctAnswer` or response scoring module, a "Check Answer" button appears next to the Next button. Participants can click this button to see if their answer meets the correctness threshold before moving on.
+When you set `provideFeedback` to `true` on a component with a `correctAnswer` or response scoring module, a “Check Answer” button appears next to the Next button. Participants can click this button to see if their answer meets the correctness threshold before moving on.
 
 Answer-level `feedback` also enables answer checking when the component does not set `provideFeedback`. An explicit component value of `provideFeedback: false` disables it, even when an answer has feedback. If neither answer-level feedback nor a component setting enables feedback, ReVISit uses `uiConfig.provideFeedback`.
 

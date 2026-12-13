@@ -101,7 +101,7 @@ To disable recording for a component, set its `recordScreen` and/or `recordWebca
 
 When Data Collection is enabled, participants receive browser permission requests for the devices the study records. The screen permission page includes screen and webcam previews when both are enabled. The webcam-only permission page includes a live webcam preview. If participants do not grant the required permissions, they will be stopped from continuing the study. You can find more information in the [reVISit libraries](../components/libraries.md).
 
-Participants are asked to share the study tab. In Chromium-based browsers, the study tab is usually pre-selected by default. In other browsers, participants must manually select the correct tab, which is labeled _"RECORD THIS TAB."_
+Participants are asked to share the study tab. In Chromium-based browsers, the study tab is usually pre-selected by default. In other browsers, participants must manually select the correct tab, which is labeled _“RECORD THIS TAB.”_
 
 Keep the recording streams active until the study is completed. Reloading the page ends the screen share: outside Development Mode, a participant who reloads during a screen-recorded task must share again before continuing.
 Recording files are saved as separate screen and webcam assets by the selected storage engine.

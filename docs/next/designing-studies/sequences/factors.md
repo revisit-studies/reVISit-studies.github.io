@@ -26,7 +26,7 @@ In ReVISit, factors are declared in the top-level `factors` object of the Study 
 }
 ```
 
-Which creates a `factor` with 10 levels: "RED", "ORANGE", "YELLOW", "GREEN", "BLUE","PURPLE", "PINK", "BROWN", "GRAY", "BLACK". Levels can be strings, numbers, or booleans.
+Which creates a `factor` with 10 levels: “RED”, “ORANGE”, “YELLOW”, “GREEN”, “BLUE”,“PURPLE”, “PINK”, “BROWN”, “GRAY”, “BLACK”. Levels can be strings, numbers, or booleans.
 
 A second factor in the Stroop test is whether the font color is *neutral* or *incongruent*. This factor *combines* with `color` to determine the stimuli that is presented to participants. For instance, if `"color": "RED"` and `"congruence": "neutral"` then the font color will also be red; however if `"color": "RED"` and `"congruence": "incongruent"`, then the font color would be any of the other colors besides red.
 
@@ -142,7 +142,7 @@ A factor can also be an object with a `values` list and an optional `order` (for
 
 ## Binding Factors to Components
 
-In order to actually create experiment designs with different combinations of factors, they need to be "bound" to a component. A sequence block with `"type": "factor"` creates one copy of the listed component(s) for each condition of a factor. Going back to the Stroop test, let's assume that we have a base component `stroopTrial` which renders the stimuli.
+In order to actually create experiment designs with different combinations of factors, they need to be “bound” to a component. A sequence block with `"type": "factor"` creates one copy of the listed component(s) for each condition of a factor. Going back to the Stroop test, let's assume that we have a base component `stroopTrial` which renders the stimuli.
 
 ```json title="public/study-name/config.json"
 "baseComponents": {
@@ -310,7 +310,7 @@ See the full implementation [here](https://revisit.dev/study/demo-factors-markdo
 
 Next, we demonstrate how to declare an experiment with mixed between and within subjects factor in a Perception of Correlation study. In this [study](https://arxiv.org/pdf/2607.07463), participants are shown two scatterplots next to each other, and have to select the one with the greater correlation. There were four factors in this study: incentives (whether participants were given performance based incentives or just a flat payment structure) and the visual representation shown to participants were between-subject factors; the correlations of the two plots (`r1` and `r1 + delta`) were within-subject factors.
 
-This experiment design only investigated a subspace of the correlation stimuli of prior work (see [Harrison et al.](https://www.cs.tufts.edu/~remco/publications/2014/InfoVis2014-JND.pdf) and [Cutler et al.](https://arxiv.org/abs/2508.03876)). Specifically, this study investigated fewer visualizations and only examined the "approach from above" i.e., where the stimuli of the baseline plot (`r = r1`) was always lower than the stimuli of the other plot (`r = r1 + delta` where `delta > 0`). In addition, unlike other studies in this area, this study did not use a staircase procedure.
+This experiment design only investigated a subspace of the correlation stimuli of prior work (see [Harrison et al.](https://www.cs.tufts.edu/~remco/publications/2014/InfoVis2014-JND.pdf) and [Cutler et al.](https://arxiv.org/abs/2508.03876)). Specifically, this study investigated fewer visualizations and only examined the “approach from above” i.e., where the stimuli of the baseline plot (`r = r1`) was always lower than the stimuli of the other plot (`r = r1 + delta` where `delta > 0`). In addition, unlike other studies in this area, this study did not use a staircase procedure.
 
 ```json title="public/incentives-corr/config.json"
 "factors": {

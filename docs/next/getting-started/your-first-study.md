@@ -119,7 +119,7 @@ Create a new file called `config.json` in `basic-questionnaire-study`. Then, cop
 }
 ```
 
-The above code uses a [long text input](../../typedoc/interfaces/LongTextResponse), a [drop-down input](../../typedoc/interfaces/DropdownResponse), and a [likert scale input](../../typedoc/interfaces/LikertResponse/). The questions are split up into two "pages", the `first-question-set` and the `second-question-set`. The sequence is a simple linear sequence showing intro, first question and then second question set.
+The above code uses a [long text input](../../typedoc/interfaces/LongTextResponse), a [drop-down input](../../typedoc/interfaces/DropdownResponse), and a [likert scale input](../../typedoc/interfaces/LikertResponse/). The questions are split up into two “pages”, the `first-question-set` and the `second-question-set`. The sequence is a simple linear sequence showing intro, first question and then second question set.
 
 ## Registering the Study
 
@@ -127,14 +127,11 @@ Now, our study is almost set up to view. The last step is to make sure that reVI
 
 ```json title="public/global.json"
 "basic-questionnaire-study": {
-	"path": "basic-questionnaire-study/config.json",
-	"tab": "Tutorials"
+	"path": "basic-questionnaire-study/config.json"
 }
 ```
 
-The `tab` value must match a label in the top-level `tabs` array. The repository includes a **Tutorials** tab; if your file does not have it, add `{ "label": "Tutorials" }` to `tabs`, keeping any existing tabs.
-
-After this, add `basic-questionnaire-study` at the start of the existing `configsList` array in the same file, keeping the other study IDs. This puts it first within the **Tutorials** tab. For example, if your list currently contains only `demo-html`, the updated property is:
+After this, add `basic-questionnaire-study` to the `configsList` array in the same file. If the list already contains other study IDs, keep them and add yours at the start, so that it appears first. For example, if your list currently contains only `demo-html`, the updated property is:
 
 ```json title="public/global.json"
 "configsList": [
@@ -143,21 +140,18 @@ After this, add `basic-questionnaire-study` at the start of the existing `config
 ]
 ```
 
-To choose a different tab or change tab order, see [Configuring the Landing Page](../data-and-deployment/landing-page.md). Altogether your config will look something like
+Studies without a section assignment appear in the **Studies** section of the landing page. To add an introduction or arrange studies into sections and groups, see [Configuring the Landing Page](../data-and-deployment/landing-page.md). Altogether your config will look something like
 
 ```json title="public/global.json"
 {
   "$schema": "https://raw.githubusercontent.com/revisit-studies/study/dev/src/parser/GlobalConfigSchema.json",
   "configsList": ["basic-questionnaire-study"],
-  "tabs": [{ "label": "Tutorials" }],
   "configs": {
     "basic-questionnaire-study": {
-      "path": "basic-questionnaire-study/config.json",
-      "tab": "Tutorials"
+      "path": "basic-questionnaire-study/config.json"
     }
   }
 }
-
 ```
 
 :::info
@@ -167,7 +161,7 @@ Study IDs in `global.json` can include dots, spaces, and other special character
 
 ## Running the Server
 
-Now, if you start the server (using `yarn serve` as described in the [Installation](./installation.md) section), you'll be able to navigate to http://localhost:8080/ and view your study under **Tutorials**. Alternatively, you can navigate to http://localhost:8080/basic-questionnaire-study to view the study directly.
+Now, if you start the server (using `yarn serve` as described in the [Installation](./installation.md) section), you'll be able to navigate to http://localhost:8080/ and view your study under **Studies**. Alternatively, you can navigate to http://localhost:8080/basic-questionnaire-study to view the study directly.
 
 You should now see your study and be able to navigate quickly through it. However, your study is currently set up for development, so you won't be collecting any data yet. Go to the next getting started guide to learn how to enable data collection and download your data.
 

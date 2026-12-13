@@ -42,7 +42,7 @@ This section shows each part of the study in a table you can sort, filter, and s
 
 Components are grouped by `component.id` (the key under `components` in your config), so the same component across multiple deployed configs is aggregated into a single row. Renaming a component therefore creates a new row rather than continuing the previous one.
 
-Components that exist only in older configs — and not in the active one — are marked with an "Outdated" badge. These rows are grouped below current ones so they don't interfere with sorting.
+Components that exist only in older configs — and not in the active one — are marked with an “Outdated” badge. These rows are grouped below current ones so they don't interfere with sorting.
 
 ## Response Statistics
 
