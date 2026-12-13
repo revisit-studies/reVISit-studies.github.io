@@ -210,7 +210,7 @@ Add the third practice trial to the sequence:
   }
 ```
 
-All three practice trials use [`provideFeedback`](../designing-studies/answers-trainings.md), so participants can learn what the task is asking before the study moves on to the next section.
+All three practice trials use [`provideFeedback`](../designing-studies/responses/answers-trainings.md), so participants can learn what the task is asking before the study moves on to the next section.
 
 ![The replication study with all three practice trials](./img/replication-config.json/step5.png)
 

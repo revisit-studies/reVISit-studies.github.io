@@ -65,7 +65,7 @@ export async function createDocsVersion({ siteDir, tag, docsRef, studyCommit, st
     execFileSync('tar', ['-xf', '-', '-C', staging], { input: archive });
     const promotedDocs = path.join(staging, 'docs/next');
     await pinPromotedSchemaLinks(promotedDocs, tag);
-    if (studyDir) await syncStudyDocs(studyDir, promotedDocs);
+    if (studyDir) await syncStudyDocs(studyDir, promotedDocs, promotedDocs);
 
     await cp(path.join(staging, `versioned_docs/version-${current.version}`), path.join(siteDir, `versioned_docs/version-${current.version}`), { recursive: true });
     await cp(path.join(staging, `versioned_sidebars/version-${current.version}-sidebars.json`), path.join(siteDir, `versioned_sidebars/version-${current.version}-sidebars.json`));

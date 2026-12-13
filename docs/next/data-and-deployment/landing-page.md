@@ -80,7 +80,7 @@ For Firebase or Supabase, make this change while the study's cloud datastore is 
 
 The study card remains visible with its description, status, activity dates when available, mode icons, and **Go to Study** button. Participant-count badges, configuration warnings and errors, and the **Analyze & Manage Study** button are hidden. These landing-page display rules also apply to administrators.
 
-![Study card with data sharing off and Go to Study still available](../analysis/img/study-card/data-sharing-off.jpg)
+<img src={require('../analysis/img/study-card/data-sharing-off.png').default} alt="Study card with data sharing off: no Participant counts or Analyze & Manage button, and Go to Study still available" width="420" />
 
 import StructuredLinks from '@site/src/components/StructuredLinks/StructuredLinks.tsx';
 

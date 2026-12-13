@@ -4,7 +4,7 @@
 
 Stage Management helps you organize participants into different parts of your study. It’s useful for studies that have multiple sections or happen over time. Using stages makes it easier to track, filter, and analyze participants based on when they took part in the study, either as a pilot participant or during different phases of data collection. Stage names are included in the participant data export, so you can use them to group participants in your analysis.
 
-You can also [limit how many participants](#controlling-recruitment) a stage admits. If your study uses [between-subject factors](../designing-studies/factors.md#between-subject-factors), you can set these limits for each condition.
+You can also [limit how many participants](#controlling-recruitment) a stage admits. If your study uses [between-subject factors](../designing-studies/sequences/factors.md#between-subject-factors), you can set these limits for each condition.
 
 ## Getting Started
 
@@ -33,7 +33,7 @@ The active stage determines where new participants will be added. Click **Inacti
 
 The stage table shows, for each stage, how many participants are in progress (**Current**), have finished (**Completed**), and the sum of both against the stage's maximum (**Total / Maximum**). Rejected participants are not counted.
 
-If your study uses [between-subject factors](../designing-studies/factors.md#between-subject-factors), the **participant limits** panel shows the same counts for each condition in the active stage. Each stage counts only its own participants.
+If your study uses [between-subject factors](../designing-studies/sequences/factors.md#between-subject-factors), the **participant limits** panel shows the same counts for each condition in the active stage. Each stage counts only its own participants.
 
 ## Controlling Recruitment
 

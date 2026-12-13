@@ -10,12 +10,12 @@ When **Share Data and Make Analytics Interface Public** is enabled, the card als
 
 The activity time range shows the start date of the study and the date the last participant finished.
 
-With data sharing enabled, click **Analyze & Manage Study** to open the study summary in the analysis platform.
+With data sharing enabled, click **Analyze & Manage** to open the study summary in the analysis platform.
 
-![Study card with data sharing enabled, showing Participant status counts and the Analyze & Manage Study button](./img/study-card.png)
+<img src={require('./img/study-card.png').default} alt="Study card with data sharing enabled, with the reVISit mode icons and the Participant status counts highlighted" width="600" />
 
 When data sharing is off, the card remains visible, but Participant counts, configuration warnings and errors, and **Analyze & Manage Study** are hidden. The study description, status, activity dates when available, and **Go to Study** remain available.
 
-![Study card with data sharing off and Go to Study still available](./img/study-card/data-sharing-off.jpg)
+<img src={require('./img/study-card/data-sharing-off.png').default} alt="Study card with data sharing off: no Participant counts or Analyze & Manage button, and Go to Study still available" width="420" />
 
 To organize the cards into tabs or hide an entire card, see [Configuring the Landing Page](../data-and-deployment/landing-page.md).

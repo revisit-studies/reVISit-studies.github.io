@@ -30,7 +30,7 @@ Use the analysis status filters to include or exclude these groups before downlo
 
 ### Include Global Variables
 
-For studies using [Global Variables](../designing-studies/global-variables.md), the **CSV Exporter** offers three optional fields for active submissions:
+For studies using [Global Variables](../designing-studies/sequences/global-variables.md), the **CSV Exporter** offers three optional fields for active submissions:
 
 - `globalStoreBefore`: the values at trial entry, serialized as JSON.
 - `globalStoreAfter`: the trial's accepted resulting values, serialized as JSON.
@@ -77,7 +77,7 @@ You may check more details [here](https://cran.r-project.org/web/packages/tidyr/
 :::
 
 ### Including Transcripts in Tidy CSV Export
-If your study includes [audio recording](../designing-studies/recording-audio.md), you can optionally include a transcript column in your tidy CSV export. This column contains the transcribed text from each trial, making it easy to analyze what participants said alongside their responses. You must be using Firebase as your storage engine and have the [Google Cloud Speech-to-Text extension](https://extensions.dev/extensions/googlecloud/speech-to-text) configured for your project.
+If your study includes [audio recording](../designing-studies/recording/recording-audio.md), you can optionally include a transcript column in your tidy CSV export. This column contains the transcribed text from each trial, making it easy to analyze what participants said alongside their responses. You must be using Firebase as your storage engine and have the [Google Cloud Speech-to-Text extension](https://extensions.dev/extensions/googlecloud/speech-to-text) configured for your project.
 
 Downloading transcripts for large datasets can take significant time. If you're downloading data for **50 or more participants** with transcripts, you'll see a warning about potential delays. The system fetches transcripts with concurrency limits to avoid overwhelming the browser.
 
@@ -118,7 +118,7 @@ To analyze provenance, use the provenance ZIP download button next to the other 
 
 ## Download Audio
 
-You can download audio files if you have enabled `recordAudio: true` in your study. To learn how to enable audio recording in your study, please visit [Recording Audio](../designing-studies/recording-audio.md).
+You can download audio files if you have enabled `recordAudio: true` in your study. To learn how to enable audio recording in your study, please visit [Recording Audio](../designing-studies/recording/recording-audio.md).
 
 ### Bulk-Download Participants' Audio
 
@@ -151,7 +151,7 @@ If you are using Firebase with the [Google Cloud Speech-to-Text extension](https
 
 ## Download Screen and Webcam Recordings
 
-You can download recording video files if you have enabled `recordScreen: true` and/or `recordWebcam: true` in your study. To learn how to enable recording, please visit [Record Screen and Webcam](../designing-studies/record-screen.md).
+You can download recording video files if you have enabled `recordScreen: true` and/or `recordWebcam: true` in your study. To learn how to enable recording, please visit [Record Screen and Webcam](../designing-studies/recording/record-screen.md).
 
 ### Bulk-Download Participants' Recordings
 
@@ -223,6 +223,6 @@ import StructuredLinks from '@site/src/components/StructuredLinks/StructuredLink
         {name: "Tidy Data", url: "https://cran.r-project.org/web/packages/tidyr/vignettes/tidy-data.html"},
         {name: "R", url: "https://www.r-project.org/other-docs.html"},
         {name: "Jupyter", url: "https://docs.jupyter.org/en/latest/"},
-        {name: "Recording Audio", url: "../../designing-studies/recording-audio/"}
+        {name: "Recording Audio", url: "../../designing-studies/recording/recording-audio/"}
     ]}
 />

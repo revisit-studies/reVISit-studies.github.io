@@ -151,19 +151,19 @@ try {
     }
   }
   async function verifyLinks(prefix = '') {
-    const stable = await page('docs/designing-studies/vega-stimulus');
-    const next = await page('docs/next/designing-studies/vega-stimulus');
-    assert(stable.includes('https://revisit.dev/study/demo-vega/'));
-    assert(stable.includes('https://github.com/revisit-studies/study/tree/main/public/demo-vega'));
-    assert(next.includes('https://revisit.dev/study/dev/demo-vega/'));
-    assert(next.includes('https://github.com/revisit-studies/study/tree/dev/public/demo-vega'));
+    const stable = await page('docs/designing-studies/sequences/dynamic-blocks');
+    const next = await page('docs/next/designing-studies/sequences/dynamic-blocks');
+    assert(stable.includes('https://revisit.dev/study/demo-dynamic/'));
+    assert(stable.includes('https://github.com/revisit-studies/study/tree/main/public/demo-dynamic'));
+    assert(next.includes('https://revisit.dev/study/dev/demo-dynamic/'));
+    assert(next.includes('https://github.com/revisit-studies/study/tree/dev/public/demo-dynamic'));
     assert(stable.includes('docs-default-current'));
     assert(next.includes('docs-next-current'));
     for (const html of [stable, next]) {
-      assert(html.includes(`${prefix}/docs/designing-studies/vega-stimulus/`));
-      assert(html.includes(`${prefix}/docs/next/designing-studies/vega-stimulus/`));
+      assert(html.includes(`${prefix}/docs/designing-studies/sequences/dynamic-blocks/`));
+      assert(html.includes(`${prefix}/docs/next/designing-studies/sequences/dynamic-blocks/`));
     }
-    for (const route of ['analysis/data-analysis', 'designing-studies/study-browser']) {
+    for (const route of ['analysis/data-analysis', 'designing-studies/sequences/study-sequences']) {
       assert((await page(`docs/${route}`)).length > 0);
     }
   }

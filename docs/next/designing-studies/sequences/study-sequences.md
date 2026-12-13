@@ -2,9 +2,11 @@
 
 Once you have defined the components you want to be part of your study, you need to tell reVISit what order to show the components in. This is done by defining a sequence object in the reVISit Spec, which has a variety of powerful options for different randomization types, as well as attention checks, breaks, and advanced skip logic for more complex studies.
 
+This page shows how to list and order components by hand, which works well for small studies. For experiments that combine several conditions with many stimuli, you can instead declare the variables of your design and let reVISit generate the sequence with [Factors](./factors.md). To assign each participant to one condition in a between-subject design, use [between-subject factors](./factors.md#between-subject-factors) or [URL conditions](./url-conditions.md).
+
 ReVISit also always injects a special `end` component at the very end of the study, at which point the data is uploaded and the participant is instructed that they can safely close the window. Other blocks can also optionally be given `id`, which can then be used to jump to them.
 
-:::info Closing or refreshing the study tab
+:::info[Closing or refreshing the study tab]
 
 During in-progress study steps, Participants may see a browser confirmation when closing or refreshing the tab. The browser controls whether the prompt appears and its wording; Study Designers cannot customize the message or disable it through the Study Config.
 
@@ -85,6 +87,10 @@ Studies can be nested to arbitrary depths. A frequent use case is a within subje
 }
 ```
 
+:::tip[Generating conditions and trials]
+Listing every condition and trial by hand gets long quickly: three visualization types with four datasets and five difficulty levels already means 60 components. [Factors](./factors.md) let you declare these variables once and generate the combinations, for example with [`cross`](./factors.md#action-cross) or [`sample`](./factors.md#action-sample).
+:::
+
 ## Latin Square
 
 Studies frequently want portions of their trials to be random, but also want to ensure that their trials are not susceptible to ordering effects due to bad luck in the randomization process. A [latin square study design](https://en.wikipedia.org/wiki/Latin_square) is commonly used to combat this, and we have latin squares as a built-in option for randomization. Just change the order to `latinSquare`.
@@ -114,7 +120,7 @@ The latin square theoretically ensures proper balance between conditions, howeve
 
 In practice, it is useful to recruit participants in batches and reject incomplete participants before starting a new batch, to ensure that the latin square remains balanced.
 
-For other ways to ensure balance in your study design, please review this [FAQ item](../../../faq/#q-how-can-i-ensure-balanced-numbers-of-participants-between-conditions-in-my-between-subjects-study-design) and consider using [URL-based conditions](../url-conditions/).
+For other ways to ensure balance in your study design, use [between-subject factors](./factors.md#between-subject-factors) together with [participant limits per condition](../../management/stage-management.md#controlling-recruitment), or [URL conditions](./url-conditions.md). See also this [FAQ item](../../../faq/#q-how-can-i-ensure-balanced-numbers-of-participants-between-conditions-in-my-between-subjects-study-design).
 :::
 
 ## Showing a Subset of All Trials
@@ -237,7 +243,7 @@ Components that auto-advance after a timeout are ignored during skip-condition e
 }
 ```
 
-When reviewing a participant in the [Study Browser](../study-browser.md), blocks with skip logic have a purple arrow icon. It marks tasks or blocks bypassed by the condition as **Skipped**, and items omitted by randomization or condition filtering as **Excluded**.
+When reviewing a participant in the [Study Browser](../testing/study-browser.md), blocks with skip logic have a purple arrow icon. It marks tasks or blocks bypassed by the condition as **Skipped**, and items omitted by randomization or condition filtering as **Excluded**.
 
 To check if multiple components are correct, for example that all attention checks were correct, you can do the following:
 

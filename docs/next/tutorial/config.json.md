@@ -121,7 +121,7 @@ Refresh the study or click "Next participant". You should see the welcome page f
 
 Add a questionnaire component named `demographics`. A [`questionnaire`](../typedoc/interfaces/QuestionnaireComponent.md) component is used to collect form-based answers from the participant, such as demographic information, survey responses, or post-task feedback.
 
-ReVISit supports many [form response types](../designing-studies/forms.md) inside a questionnaire, including numerical inputs, Likert scales, dropdowns, checkboxes, sliders, dividers, and matrix questions. For the full list of available response types, see the [Response reference](../typedoc/type-aliases/Response.md).
+ReVISit supports many [form response types](../designing-studies/responses/forms.md) inside a questionnaire, including numerical inputs, Likert scales, dropdowns, checkboxes, sliders, dividers, and matrix questions. For the full list of available response types, see the [Response reference](../typedoc/type-aliases/Response.md).
 
 ```json title="public/tutorial/config.json"
 "components": {
@@ -436,7 +436,7 @@ Add `vegaConfig` to the sequence.
 ![The tutorial study with the Vega-Lite chart components](./img/config.json/step7-2.png)
 
 :::info
-To learn more about Vega components, see the [Vega stimulus docs](../designing-studies/vega-stimulus.md). Use `path` when the visualization specification is easier to maintain in its own file. Use `config` when the chart is small enough to keep directly inside the Study Config.
+To learn more about Vega components, see the [Vega stimulus docs](../designing-studies/components/vega.md). Use `path` when the visualization specification is easier to maintain in its own file. Use `config` when the chart is small enough to keep directly inside the Study Config.
 :::
 
 ## Step 8: Record Answers from Chart Interactions
@@ -446,7 +446,7 @@ Now that we have learned how to add a Vega component to the config, let’s try 
 We will add a reactive Vega stimulus using [`reactive.json`](https://github.com/revisit-studies/template/blob/main/public/tutorial/assets/reactive.json). A [reactive response](../typedoc/interfaces/ReactiveResponse.md) records an interaction from the visualization itself. In this example, the participant clicks a mark in the Vega chart, and that interaction becomes the response.
 
 :::info
-This works through the reserved Vega signal name `revisitAnswer`. When the participant clicks a bar in the chart, Vega updates the `revisitAnswer` signal, and reVISit records that interaction as a response. To learn more about handling user interactions in Vega components, see the [Vega stimulus docs](../../designing-studies/vega-stimulus/).
+This works through the reserved Vega signal name `revisitAnswer`. When the participant clicks a bar in the chart, Vega updates the `revisitAnswer` signal, and reVISit records that interaction as a response. To learn more about handling user interactions in Vega components, see the [Vega stimulus docs](../../designing-studies/components/vega/).
 :::
 
 Add `reactiveVega` to the `components`.
@@ -553,7 +553,7 @@ Like we did for Vega, we can also add a reactive website component. Next, add a 
 :::info
 This component loads a local HTML page and passes `barData` into it through [`parameters`](../typedoc/interfaces/WebsiteComponent.md#parameters). The page uses those values to render the chart. Because the response is `reactive`, the HTML page can send the participant’s selection back to reVISit with `Revisit.postAnswers`.
 
-To learn more about designing an HTML stimulus like this, see the [HTML stimulus documentation](../designing-studies/html-stimulus.md).
+To learn more about designing an HTML stimulus like this, see the [HTML stimulus documentation](../designing-studies/components/html.md).
 :::
 
 Add `reactiveWebsite` to the sequence after `website`.
@@ -573,7 +573,7 @@ Add `reactiveWebsite` to the sequence after `website`.
 
 ## Step 10: Add a React Component
 
-Now, let’s try using a [React component](../typedoc/interfaces/ReactComponent.md). React components are useful when you want to build custom interactive stimuli that go beyond the built-in image, website, Markdown, or Vega components. They can also integrate with reVISit features such as [provenance tracking](../../designing-studies/provenance-tracking/), so participant interactions can be recorded and replayed later.
+Now, let’s try using a [React component](../typedoc/interfaces/ReactComponent.md). React components are useful when you want to build custom interactive stimuli that go beyond the built-in image, website, Markdown, or Vega components. They can also integrate with reVISit features such as [provenance tracking](../../designing-studies/recording/provenance-tracking/), so participant interactions can be recorded and replayed later.
 
 We have already written [`ReactExample.tsx`](https://github.com/revisit-studies/template/blob/main/src/public/tutorial/assets/ReactExample.tsx), which renders an interactive brushing visualization and saves the brush interaction history with provenance tracking.
 
@@ -622,7 +622,7 @@ Add the first React component trial.
 
 For this trial, the component loads [`cars.csv`](https://github.com/revisit-studies/template/blob/main/public/tutorial/data/cars.csv), a dataset about car models, fuel efficiency, weight, year, and origin. The [`parameters`](../typedoc/interfaces/ReactComponent.md#parameters) object tells the React component which dataset to load and which fields to use for the visualization. In this example, the scatterplot uses `Miles per Gallon` on the x-axis, `Weight (lbs)` on the y-axis, and `Origin` as the category.
 
-To learn more, see the [React stimulus documentation](../../designing-studies/react-stimulus/).
+To learn more, see the [React stimulus documentation](../../designing-studies/components/react/).
 :::
 
 Add `reactExampleCars` to the sequence.
@@ -931,7 +931,7 @@ The `responseId` must match the response `id` inside `exampleWithAnswer`.
 
 ## Step 15: Record Audio with a Microphone Check
 
-Finally, add the [microphone check library](../designing-studies/plugin-libraries.md) and turn on audio recording for the study. This is useful for running Think Aloud studies, where participants speak their thoughts while completing tasks. To learn more, see the [Recording Audio documentation](../designing-studies/recording-audio.md).
+Finally, add the [microphone check library](../designing-studies/components/libraries.md) and turn on audio recording for the study. This is useful for running Think Aloud studies, where participants speak their thoughts while completing tasks. To learn more, see the [Recording Audio documentation](../designing-studies/recording/recording-audio.md).
 
 Add [`importedLibraries`](../typedoc/interfaces/StudyConfig.md#importedlibraries) after `studyMetadata`:
 
