@@ -7,10 +7,11 @@ import { movedDocRoutes } from './legacyDocsRedirects.mjs';
 const movedRoutes = new Map(movedDocRoutes);
 const docsLink = /((?:https:\/\/revisit\.dev)?)(\/docs\/[A-Za-z0-9/_.-]*)/g;
 
-// Generated pages link to the published (Current) docs, but the study repo may already use the
-// locations of an unreleased restructure, or still use old ones. Point each link to a moved page
-// at whichever of its old or new locations the published docs have, so the build's broken-link
-// check passes before redirects exist. `isPublished` reports whether a /docs/ route exists there.
+// Unversioned /docs/ links in a generated page resolve against the docs tree that page is in
+// (src/utils/versionedLinks.mjs sends them to /docs/next/ on Next pages). The study repo may
+// already use the locations of an unreleased restructure, or still use old ones. Point each link
+// to a moved page at whichever of its old or new locations that tree has, so the build's
+// broken-link check passes before redirects exist. `isPublished` reports whether a route exists there.
 const previousRoutes = new Map(movedDocRoutes.map(([from, to]) => [to, from]));
 
 export function rewriteMovedLinks(text, isPublished = route => !movedRoutes.has(route)) {
@@ -28,17 +29,17 @@ export function rewriteMovedLinks(text, isPublished = route => !movedRoutes.has(
   });
 }
 
-function publishedPages(publishedDir) {
+export function publishedPages(linkTree) {
   return route => {
     if (!route.startsWith('/docs/') || route.startsWith('/docs/next/')) return false;
-    const page = path.join(publishedDir, route.slice('/docs/'.length, -1));
+    const page = path.join(linkTree, route.slice('/docs/'.length, -1));
     return ['.md', '.mdx', '/index.md', '/index.mdx'].some(ending => existsSync(page + ending));
   };
 }
 
-export async function rewriteMovedLinksIn(directory, isPublished) {
+export async function rewriteMovedLinksIn(directory, isPublished, files = /\.mdx?$/) {
   for (const entry of await readdir(directory, { recursive: true, withFileTypes: true })) {
-    if (!entry.isFile() || !/\.mdx?$/.test(entry.name)) continue;
+    if (!entry.isFile() || !files.test(entry.name)) continue;
     const file = path.join(entry.parentPath, entry.name);
     const text = await readFile(file, 'utf8');
     const updated = rewriteMovedLinks(text, isPublished);
@@ -46,8 +47,8 @@ export async function rewriteMovedLinksIn(directory, isPublished) {
   }
 }
 
-// publishedDir is the docs tree that /docs/ links resolve to: docs/current, or the promoted tree during a release.
-export async function syncStudyDocs(studyDir, docsDir, publishedDir = path.join(path.dirname(docsDir), 'current')) {
+// linkTree is the docs tree that the generated pages' /docs/ links resolve to: the tree they are copied into.
+export async function syncStudyDocs(studyDir, docsDir, linkTree = docsDir) {
   const directories = [['docs', 'typedoc'], ['docsLibraries', 'libraries']];
   // Validate both inputs before replacing either generated directory.
   for (const [source] of directories) {
@@ -59,7 +60,7 @@ export async function syncStudyDocs(studyDir, docsDir, publishedDir = path.join(
     const target = path.join(docsDir, destination);
     await rm(target, { recursive: true, force: true });
     await cp(path.join(studyDir, source), target, { recursive: true });
-    await rewriteMovedLinksIn(target, publishedPages(publishedDir));
+    await rewriteMovedLinksIn(target, publishedPages(linkTree));
   }
 }
 
