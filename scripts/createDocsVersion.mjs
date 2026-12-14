@@ -1,10 +1,11 @@
 import { execFileSync, spawnSync } from 'node:child_process';
+import { existsSync } from 'node:fs';
 import { cp, mkdtemp, readFile, rm, symlink, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { pinPromotedSchemaLinks } from './docsSchemaLinks.mjs';
-import { syncStudyDocs } from './syncStudyDocs.mjs';
+import { publishedPages, rewriteMovedLinksIn, syncStudyDocs } from './syncStudyDocs.mjs';
 import { verifyStudyRelease } from './resolveStudyRelease.mjs';
 
 const git = (directory, ...args) => execFileSync('git', args, { cwd: directory, encoding: 'utf8' }).trim();
@@ -72,6 +73,11 @@ export async function createDocsVersion({ siteDir, tag, docsRef, studyCommit, st
     await rm(path.join(siteDir, 'docs/current'), { recursive: true });
     await cp(promotedDocs, path.join(siteDir, 'docs/current'), { recursive: true });
     await cp(path.join(staging, 'sidebars.next.ts'), path.join(siteDir, 'sidebars.current.ts'));
+    // The blog and site pages link to Current, so point links to pages this release moved at their new location.
+    const isPublished = publishedPages(path.join(siteDir, 'docs/current'));
+    for (const directory of ['blog', 'src'].map(name => path.join(siteDir, name)).filter(existsSync)) {
+      await rewriteMovedLinksIn(directory, isPublished, /\.(mdx?|[jt]sx?)$/);
+    }
     await writeFile(path.join(siteDir, 'versions.json'), `${JSON.stringify([current.version, ...versions], null, 2)}\n`);
     await writeFile(statePath, `${JSON.stringify(source, null, 2)}\n`);
     return true;

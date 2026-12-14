@@ -25,6 +25,42 @@ const retiredVersions = {
   'v2.4.3': ['v2.4.0', 'v2.4.1', 'v2.4.2'],
 };
 
+// Pages moved within the maintained docs, as [old path, new path]. Each redirects in Current and
+// Next once its old page no longer exists there, so a move made in Next only takes effect in
+// Current when that Next is released. A new path may itself have moved; redirects follow the chain.
+export const movedDocs = [
+  ['analysis/revisit-modes', 'management/revisit-modes'],
+  ['analysis/stage-management', 'management/stage-management'],
+  ['analysis/data-management', 'management/data-management'],
+  ['data-and-deployment/user-management', 'management/user-management'],
+  ['data-and-deployment/lifecycle-of-revisit', 'management/study-lifecycle'],
+  ['designing-studies/think-aloud', 'designing-studies/recording-audio'],
+  // Designing Studies is grouped into subfolders (Next, from the release after v3.0.0).
+  ['designing-studies/image-video-stimulus', 'designing-studies/components/image-video'],
+  ['designing-studies/html-stimulus', 'designing-studies/components/html'],
+  ['designing-studies/react-stimulus', 'designing-studies/components/react'],
+  ['designing-studies/vega-stimulus', 'designing-studies/components/vega'],
+  ['designing-studies/templating', 'designing-studies/components/templating'],
+  ['designing-studies/plugin-libraries', 'designing-studies/components/libraries'],
+  ['designing-studies/forms', 'designing-studies/responses/forms'],
+  ['designing-studies/custom-form-elements', 'designing-studies/responses/custom-form-elements'],
+  ['designing-studies/answers-trainings', 'designing-studies/responses/answers-trainings'],
+  ['designing-studies/input-devices', 'designing-studies/responses/gamepad-input'],
+  ['designing-studies/factors', 'designing-studies/sequences/factors'],
+  ['designing-studies/global-variables', 'designing-studies/sequences/global-variables'],
+  ['designing-studies/provenance-tracking', 'designing-studies/recording/provenance-tracking'],
+  ['designing-studies/recording-audio', 'designing-studies/recording/recording-audio'],
+  ['designing-studies/record-screen', 'designing-studies/recording/record-screen'],
+  ['designing-studies/applying-style', 'designing-studies/appearance/applying-style'],
+  ['designing-studies/device-restrictions', 'designing-studies/appearance/device-restrictions'],
+  ['designing-studies/parser-errors', 'designing-studies/testing/parser-errors'],
+  ['designing-studies/study-browser', 'designing-studies/testing/study-browser'],
+  ['designing-studies/previewing-studies', 'designing-studies/testing/previewing-studies'],
+];
+
+export const movedDocRoutes = ['', 'next/'].flatMap(tree =>
+  movedDocs.map(([from, to]) => [`/docs/${tree}${from}/`, `/docs/${tree}${to}/`]));
+
 const versionRoots = Object.entries(retiredVersions).flatMap(([archive, versions]) =>
   versions.map(version => [version, archive]));
 
@@ -34,6 +70,7 @@ const redirects = [
     `/docs/${version}/tutorials/${topic}/`, `/docs/v1.0.6/data-and-deployment/${topic}/`,
   ])),
   ['/docs/', '/docs/introduction/'],
+  ...movedDocRoutes,
   ['/docs/typedoc/interfaces/MatrixResponse/', '/docs/typedoc/type-aliases/MatrixResponse/'],
   ['/docs/typedoc/interfaces/Option/', '/docs/v2.4.4/typedoc/interfaces/Option/'],
   ['/docs/typedoc/interfaces/RankingResponse/', '/docs/typedoc/type-aliases/RankingResponse/'],
@@ -107,7 +144,15 @@ export default function legacyDocsRedirects() {
       await Promise.all([...allRedirects].map(async ([from, to]) => {
         if (routes.has(baseUrl + from.slice(1))) return;
 
-        const target = baseUrl + to.slice(1);
+        // Follow a chain of moves to the page that exists in this build.
+        let destination = to;
+        const visited = new Set([from]);
+        while (!routes.has(baseUrl + destination.slice(1)) && allRedirects.has(destination)
+          && !visited.has(destination)) {
+          visited.add(destination);
+          destination = allRedirects.get(destination);
+        }
+        const target = baseUrl + destination.slice(1);
         if (!routes.has(target)) {
           throw new Error(`Legacy redirect ${from} targets a missing page: ${target}`);
         }

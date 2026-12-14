@@ -40,7 +40,7 @@ If your Supabase database was initialized with an older reVISit `revisit.sql`, a
 Timed-out participants no longer count toward stage or condition limits. Their data is retained, and they can continue and finish normally. They appear as **Timed Out** until they finish, then as **Completed Late**. A late completion does not occupy a slot again, so the number of people who eventually finish can exceed the recruitment limit. Disabling auto-timeout does not restore slots already released.
 
 :::info[Existing studies]
-If enabling auto-timeout reports that the stage contains legacy assignments without saved order information, create and activate a new stage in [Stage Management](./stage-management.md) before enabling it.
+If enabling auto-timeout reports that the stage contains legacy assignments without saved order information, create and activate a new stage in [Stage Management](../management/stage-management.md) before enabling it.
 :::
 
 ### Automatic Timeout and Manual Time Out
@@ -55,7 +55,7 @@ For participants still in progress, question blocks show task status: green for 
 
 ![Live monitor](./img/live-monitor/live-monitor-in-progress.png)
 
-If your study uses a [dynamic block](../../typedoc/interfaces/DynamicBlock/), you’ll see a "?" instead of a percentage in the progress indicator. This happens because the total number of tasks in a dynamic study isn’t fixed and can’t be calculated ahead of time.
+If your study uses a [dynamic block](../../typedoc/interfaces/DynamicBlock/), you’ll see a “?” instead of a percentage in the progress indicator. This happens because the total number of tasks in a dynamic study isn’t fixed and can’t be calculated ahead of time.
 
 ![Live monitor dynamic block](./img/live-monitor/live-monitor-in-progress-dynamic.png)
 

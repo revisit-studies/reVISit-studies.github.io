@@ -190,7 +190,7 @@ For example, consider an alternate version of the Stroop test where a participan
 
 Each participant is assigned one level of each between-subjects factor, which is passed to every component as a parameter (here, `{{fontSize}}`).
 
-Use [Stage Management](../analysis/stage-management.md#controlling-recruitment) to monitor counts for each combination of between-subject factor levels, enable or disable recruitment, and set allocation targets for each stage.
+Use [Stage Management](../management/stage-management.md#controlling-recruitment) to monitor counts for each combination of between-subject factor levels, enable or disable recruitment, and set allocation targets for each stage.
 
 You can also use multiple factors as between-subjects factors, for example if you wanted to test the Stroop effect with different font sizes and different congruence conditions:
 

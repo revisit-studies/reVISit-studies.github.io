@@ -57,7 +57,7 @@ If you rename a tab, update every matching `configs` entry's `tab` value. Blank 
 
 ## Show or hide a study
 
-Use the analysis interface to change study visibility. This setting is separate from tab assignments and the [ReVISit Modes](../analysis/revisit-modes.md).
+Use the analysis interface to change study visibility. This setting is separate from tab assignments and the [ReVISit Modes](../management/revisit-modes.md).
 
 1. Open the analysis interface. If authentication is enabled, sign in as an administrator.
 2. Choose your study from **Select Study**, then open **Manage**.
@@ -68,7 +68,7 @@ Use the analysis interface to change study visibility. This setting is separate 
 
 Studies are shown by default. Turning this setting off hides the entire card for everyone, including signed-in administrators. If it was the last visible study in a tab, that tab disappears too.
 
-Hiding a study only removes it from the landing page. Participants can still open its direct study link, and existing permissions still control access to analysis and management. Keep using [authentication](./user-management.md) to control access to study data.
+Hiding a study only removes it from the landing page. Participants can still open its direct study link, and existing permissions still control access to analysis and management. Keep using [authentication](../management/user-management.md) to control access to study data.
 
 With Firebase or Supabase configured, the visibility setting is saved in that backend. With local storage alone, it applies only in the browser where you changed it; it does not hide the study in other browsers.
 

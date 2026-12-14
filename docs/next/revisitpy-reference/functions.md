@@ -9,7 +9,7 @@ Instantiates a Component class with the given input parameters.
 |-----------|--------|---------------------------------|---------------|
 | `component_name__`  | `str` | Names the component for use in the final configuration file.   | _None_     |
 | `base__`  | `Optional[component]` | When a base component is passed, all properties of the base are inherited by the component. Any other specified property during input will override base properties. | _None_        |
-| `**kwargs` | `dict` | The component function requires any property that the component already requires, such as "type". Refer to the configuration documentation for required properties. | _None_ |
+| `**kwargs` | `dict` | The component function requires any property that the component already requires, such as “type”. Refer to the configuration documentation for required properties. | _None_ |
 
 ### **Returns**:
 - `Component`: Returns an instantiation of the Component class.
@@ -46,7 +46,7 @@ Instantiates a Response class with the given input parameters.
 ### **Parameters**:
 | Parameter | Type   | Description                     | Default Value |
 |-----------|--------|---------------------------------|---------------|
-| `**kwargs` | `dict` | The component function requires any property that the component already requires, such as "type". Refer to the configuration documentation for required properties. | _None_ |
+| `**kwargs` | `dict` | The component function requires any property that the component already requires, such as “type”. Refer to the configuration documentation for required properties. | _None_ |
 
 ### **Returns**:
 - `Response`: Returns an instantiation of the Response class.
@@ -104,7 +104,7 @@ Instantiates a UIConfig class with the given parameters.
 ### **Parameters**:
 | Parameter | Type   | Description                     | Default Value |
 |-----------|--------|---------------------------------|---------------|
-| `**kwargs` | `dict` | The component function requires any property that the component already requires, such as "type". Refer to the configuration documentation for required properties. | _None_ |
+| `**kwargs` | `dict` | The component function requires any property that the component already requires, such as “type”. Refer to the configuration documentation for required properties. | _None_ |
 
 ### **Returns**:
 - `Response`: Returns an instantiation of the Response class.

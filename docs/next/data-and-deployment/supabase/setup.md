@@ -4,7 +4,7 @@
 
 reVISit uses a pinned upstream Supabase deployment. The application repository's [`supabase/README.md`][supabase-setup] contains the supported release and complete setup commands. Supabase supplies the deployment configuration; reVISit's `supabase/` directory contains initialization, GitHub authentication, and migration support.
 
-:::warning Existing installations
+:::warning[Existing installations]
 If you already run the previous bundled MinIO or pgsty stack, follow the [migration guide][supabase-migration] before starting the new configuration. Back up the database, object data, encryption volume, and configuration together. Storage applies one-way database migrations; changing image tags alone cannot undo them. The same guide contains the [exact rollback procedure][supabase-rollback].
 :::
 
