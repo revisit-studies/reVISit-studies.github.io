@@ -21,10 +21,10 @@ Verbiage
 - "Study Designer": The individual who creates and configures the user study.
 - "Participant": The user who takes part in the study.
 - "Analyst": The individual who reviews and analyzes the data collected from the study, both in the platform and externally.
-- "Study Config": The configuration file that defines the parameters and settings of a user study.
+- "reVISit Spec": The configuration file that defines the parameters and settings of a user study. Use this name in the docs. "Study Config" is an accepted synonym, but prefer "reVISit Spec".
 
-Study Configs
-The study configurations are defined in JSON files with schemas. These configs specify various aspects of the study, including the visualization tools to be used, the tasks participants need to complete, and the data sources involved. You can find the full definition of the study config typescript at https://raw.githubusercontent.com/revisit-studies/study/dev/src/parser/parser.ts. Check the schema at the ref for the docs you are editing.
+reVISit Specs
+reVISit Specs are defined in JSON (or YAML) files with schemas. They specify various aspects of the study, including the visualization tools to be used, the tasks participants need to complete, and the data sources involved. You can find the full TypeScript definition of the reVISit Spec (`StudyConfig`) at https://raw.githubusercontent.com/revisit-studies/study/dev/src/parser/types.ts. Check the schema at the ref for the docs you are editing.
 
 - Use the study release tag from `current-release.json` in ReVISit config schema URLs under `docs/current`. Use `dev` under `docs/next`. The release script pins promoted Next examples to the new release tag.
 - Keep the existing historical schema pins in the reVISitPy examples. Run `yarn check:schemas` to verify the maintained examples.
