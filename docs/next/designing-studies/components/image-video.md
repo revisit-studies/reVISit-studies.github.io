@@ -57,7 +57,7 @@ Video stimuli are components of type `video`. Here is a simple example with a vi
 
 This renders as so:
 
-![A video stimulus](./img/video-stimulus.png)
+![The Video as a Stimulus demo showing the UpSet clip with video controls and the Next button](./img/video-stimulus.png)
 
 In this example, the video is rendered in the main window. The video is given an optional parameter `forceCompletion` to specify whether the video must be watched in full before the Participant can proceed. This is useful for ensuring that Participants watch the entire video before answering questions.
 
