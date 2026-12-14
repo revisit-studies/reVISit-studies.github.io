@@ -399,8 +399,9 @@ The HTML component used here receives the factors data, randomizes the order (i.
         corrLeft = randomize ? r1 : r2;
         corrRight = randomize ? r2 : r1;
 
-        const imgLeftURL = `./img/stimuli/${data.vis}-${order[0]}-${r1}_${r2}-size_100.jpg`;
-        const imgRightURL = `./img/stimuli/${data.vis}-${order[1]}-${r1}_${r2}-size_100.jpg`;
+        const stimuliBaseURL = "https://raw.githubusercontent.com/revisit-studies/library-assets/v2/studies/incentives-corr/img/stimuli";
+        const imgLeftURL = `${stimuliBaseURL}/${data.vis}-${order[0]}-${r1}_${r2}-size_100.jpg`;
+        const imgRightURL = `${stimuliBaseURL}/${data.vis}-${order[1]}-${r1}_${r2}-size_100.jpg`;
 
         document.getElementById("stimuli-left").src = imgLeftURL; // set left image
         document.getElementById("stimuli-right").src = imgRightURL; // set right image
