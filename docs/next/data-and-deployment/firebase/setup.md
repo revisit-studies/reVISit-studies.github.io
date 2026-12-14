@@ -2,6 +2,10 @@
 
 <a href="https://firebase.google.com/" target="_blank" >Firebase</a> is an app development platform that has extremely useful tools such as storage and real-time synchronization. With Firebase alone, a study creator can capture all data from participants and then export that data for further analysis. In what follows, there are two main products we will be using: the Firestore database and Firebase's storage product.
 
+:::note[Firebase changes often]
+Firebase and Google Cloud update their consoles, product names, and requirements frequently. These steps were last checked in December 2026. If something no longer matches what you see, please [let us know on GitHub](https://github.com/revisit-studies/reVISit-studies.github.io/issues).
+:::
+
 ## Create a Firebase Project
 
 Navigate to <a href="https://firebase.google.com/" target="_blank">Firebase</a> and go to your console.
