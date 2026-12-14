@@ -48,7 +48,7 @@ Video stimuli are components of type `video`. Here is a simple example with a vi
 "components": {
   "internal": {
     "type": "video",
-    "path": "demo-video/assets/venice.mp4",
+    "path": "demo-video/assets/upset-clip.mp4",
     "forceCompletion": true,
     "response": []
   },
