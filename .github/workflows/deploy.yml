@@ -40,6 +40,7 @@ jobs:
 
       - name: Validate documentation
         run: |
+          yarn check:schemas
           yarn test
           yarn typecheck
 

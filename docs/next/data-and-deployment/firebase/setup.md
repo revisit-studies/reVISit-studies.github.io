@@ -26,15 +26,15 @@ Name your project accordingly.
 
 ## Adding a Firestore Database
 
-With your project created, we are now going to add a Firestore database to it. On the left-hand side, you should see a "Databases & Storage" dropdown menu. From that, select "Firestore".
+With your project created, we are now going to add a Firestore database to it. On the left-hand side, you should see a “Databases & Storage” dropdown menu. From that, select “Firestore”.
 
 ![Firebase sidebar with Firestore selected under Databases and Storage](./img/enabling-authentication/step7.png)
 
-Click "Create Database" in the center of the screen.
+Click “Create Database” in the center of the screen.
 
 ![Firestore Database page with the Create database button](./img/enabling-authentication/step8.png)
 
-For the next two steps, there is no need to change the defaults. Simply click "Next" and then "Create".
+For the next two steps, there is no need to change the defaults. Simply click “Next” and then “Create”.
 
 ![Firestore database creation dialog showing the database ID and location settings](./img/enabling-authentication/step9.png)
 
@@ -42,7 +42,7 @@ For the next two steps, there is no need to change the defaults. Simply click "N
 
 ![Firestore database page after the database is created](./img/enabling-authentication/step11.png)
 
-With the new database created, we'll want to change the read/write rules to only allow authenticated users to write to the database. Go to the "Rules" tab (second tab) and copy and paste the following code. Then click "Publish".
+With the new database created, we'll want to change the read/write rules to only allow authenticated users to write to the database. Go to the “Rules” tab (second tab) and copy and paste the following code. Then click “Publish”.
 
 ![Firestore Rules tab with custom read and write rules entered](./img/enabling-authentication/step12.png)
 
@@ -75,7 +75,7 @@ If an index is missing, ReVISit blocks study startup. In development mode, its e
 
 ## Adding Firebase Storage
 
-Once that is finished, we will enable standard Firebase storage. Click the "Databases & Storage" dropdown menu again and navigate to "Storage".
+Once that is finished, we will enable standard Firebase storage. Click the “Databases & Storage” dropdown menu again and navigate to “Storage”.
 
 :::warning
 Cloud Storage for Firebase requires the pay-as-you-go **Blaze** plan; Spark-plan projects cannot access Storage (since February 3, 2026, existing Spark projects also lose Storage access until upgraded). See [Firebase's billing requirements](https://firebase.google.com/docs/storage/faqs-storage-changes-announced-sept-2024). On Blaze, default buckets in eligible no-cost regions (`us-central1`, `us-east1`, or `us-west1`) still include [Always Free limits](https://cloud.google.com/storage/pricing#cloud-storage-always-free). We have run several reVISit studies within those limits (such as [this study](https://vdl.sci.utah.edu/publications/2024_preprint_guardrails/)), but set up billing alerts to avoid unexpected charges.
@@ -91,9 +91,9 @@ Upgrade to the Blaze plan, then leave the default bucket options selected.
 
 ![Firebase Storage default bucket dialog showing security rules options](./img/enabling-authentication/step16.png)
 
-Once the storage product is enabled, navigate to the "Rules" tab. 
+Once the storage product is enabled, navigate to the “Rules” tab. 
 
-Replace the existing rule with the following code (matching the Firestore rule above) and click "Publish":
+Replace the existing rule with the following code (matching the Firestore rule above) and click “Publish”:
 
 ```
 rules_version = '2';
@@ -114,7 +114,7 @@ These rules allow public reads and writes from any authenticated session (includ
 
 ## Adding automatic transcription for Think Aloud studies
 
-If you plan to use [Think Aloud](../../designing-studies/think-aloud.md) studies with Firebase and want transcripts, install the [Google Cloud Speech-to-Text extension](https://extensions.dev/extensions/googlecloud/speech-to-text) from the Firebase Extensions marketplace.
+If you plan to use [Think Aloud](../../designing-studies/recording/recording-audio.md) studies with Firebase and want transcripts, install the [Google Cloud Speech-to-Text extension](https://extensions.dev/extensions/googlecloud/speech-to-text) from the Firebase Extensions marketplace.
 
 Once the extension is configured for your project, it will automatically transcribe uploaded audio files. This is the setup reVISit expects when you want transcripts to appear in analysis and export workflows.
 
@@ -150,7 +150,7 @@ We are now going to set up the authentication so that your browser is authorized
 ![Firebase anonymous sign-in provider setup page](./img/enabling-authentication/step24.png)
 
 :::info
-In addition to what is shown above, you will want to enable "Google Authentication" in the same section of Firebase. You can do this by choosing the "Google" sign in method under the "Additional Providers" section. The anonymous sign-in is used for participants taking the study. It allows them to access and send data to the Firestore without external authentication. The Google sign-in method is used to authenticate administrators for managing studies and data. Please see [here](../enabling-authentication) for more detailed authentication information and set up instructions.
+In addition to what is shown above, you will want to enable “Google Authentication” in the same section of Firebase. You can do this by choosing the “Google” sign in method under the “Additional Providers” section. The anonymous sign-in is used for participants taking the study. It allows them to access and send data to the Firestore without external authentication. The Google sign-in method is used to authenticate administrators for managing studies and data. Please see [here](../enabling-authentication) for more detailed authentication information and set up instructions.
 :::
 
 ### App Check
@@ -269,11 +269,11 @@ Then apply the policy to your bucket:
 gcloud storage buckets update gs://<your-cloud-storage-bucket> --cors-file=cors.json
 ```
 
-You can find the link for the storage bucket by navigating to the "Storage" product in Firebase.
+You can find the link for the storage bucket by navigating to the “Storage” product in Firebase.
 
 ![Firebase Storage files page showing the storage bucket URL](./img/enabling-authentication/step31.png)
 
-Assuming that you have already changed the `VITE_STORAGE_ENGINE` variable in the `.env` file to "firebase", you can now call `yarn serve` to launch the server and navigate to http://localhost:8080 to launch any demo study. All data from any participant session will automatically be uploaded to Firebase.
+Assuming that you have already changed the `VITE_STORAGE_ENGINE` variable in the `.env` file to “firebase”, you can now call `yarn serve` to launch the server and navigate to http://localhost:8080 to launch any demo study. All data from any participant session will automatically be uploaded to Firebase.
 
 :::note
 The build must also use `VITE_STORAGE_ENGINE="firebase"`. A deployment workflow can override your local `.env` settings, so check its build environment before publishing.

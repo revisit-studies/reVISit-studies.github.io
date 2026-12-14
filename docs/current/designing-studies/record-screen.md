@@ -4,7 +4,7 @@ ReVISit provides built-in support for screen and webcam recording and playback, 
 
 ## Turning on screen and webcam recording
 
-Enable [Data Collection](../analysis/revisit-modes.md#data-collection) in the study's **Manage** tab before testing or collecting screen recordings. When Data Collection is disabled, screen recording is disabled even if `recordScreen` is `true`.
+Enable [Data Collection](../management/revisit-modes.md#data-collection) in the study's **Manage** tab before testing or collecting screen recordings. When Data Collection is disabled, screen recording is disabled even if `recordScreen` is `true`.
 
 You can enable recording by setting `recordScreen` and/or `recordWebcam` in your study config. Screen recording uses the [`screen-recording`](../libraries/screen-recording.md) library. Webcam-only studies use the `webcam-recording` library and its `webcamRecordingPermission` component.
 
@@ -131,7 +131,7 @@ In analysis, screen and webcam recordings are loaded separately and played toget
 
 ## Screen recording with Think Aloud (audio recording)
 
-ReVISit also supports [Think Aloud](../think-aloud) protocols alongside screen recording. To enable this, set `recordAudio` in the `uiConfig`:
+ReVISit also supports [Think Aloud](./recording-audio.md) protocols alongside screen recording. To enable this, set `recordAudio` in the `uiConfig`:
 
 ```json title="public/study-name/config.json"
 "uiConfig": {
@@ -157,6 +157,6 @@ import StructuredLinks from '@site/src/components/StructuredLinks/StructuredLink
         {name: "Screen Recording Library", url: "../../libraries/screen-recording/"},
         {name: "ReVISit Libraries", url: "../plugin-libraries"},
         {name: "Downloading recordings", url: "../../analysis/data-export/#download-screen-and-webcam-recordings"},
-        {name: "ThinkAloud", url: "../think-aloud"}
+        {name: "Recording Audio", url: "../recording-audio"}
     ]}
 />

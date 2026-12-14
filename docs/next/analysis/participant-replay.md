@@ -54,7 +54,7 @@ When both screen and webcam recordings are available for a task, use **Replay la
 - **Picture in picture** overlays the webcam recording on the screen recording.
 - **Webcam on top** places the webcam recording above the screen recording. Choose **Small**, **Medium**, or **Large** to adjust its size.
 
-The recordings share the replay controls, so seeking or changing playback speed keeps them synchronized. See [Record a Participant's webcam](../designing-studies/record-screen.md#turning-on-screen-and-webcam-recording) for setup instructions.
+The recordings share the replay controls, so seeking or changing playback speed keeps them synchronized. See [Record a Participant's webcam](../designing-studies/recording/record-screen.md#turning-on-screen-and-webcam-recording) for setup instructions.
 
 ![Participant replay with synchronized screen and webcam videos, Webcam on top selected, and Medium webcam size selected](./img/participant-replay/screen-webcam-layout.png)
 
@@ -74,7 +74,7 @@ When a screen or webcam recording was captured in a different browser, a warning
 
 ## Inspect Global Variable History
 
-For studies using [Global Variables](../designing-studies/global-variables.md), use the **Submission history** selector to choose an original or revised submission. Replay restores the selected path's accepted answers and entry values, including the recording assets associated with that visit. It displays the recorded result without rerunning submission actions or stimulus updaters and does not change the Participant's saved data.
+For studies using [Global Variables](../designing-studies/sequences/global-variables.md), use the **Submission history** selector to choose an original or revised submission. Replay restores the selected path's accepted answers and entry values, including the recording assets associated with that visit. It displays the recorded result without rerunning submission actions or stimulus updaters and does not change the Participant's saved data.
 
 ## Link to a Timestamp
 

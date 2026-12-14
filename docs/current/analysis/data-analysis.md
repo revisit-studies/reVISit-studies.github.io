@@ -42,10 +42,9 @@ Now, we want to only look at data for task `q2` and check if the participant's a
 
 ```r
 q2 <- subset(df, grepl("_q2", trialId) & status == "completed")
+```
 
-
-
- We can create a new column `isCorrect` that indicates whether the answer matches the correct answer.
+We can create a new column `isCorrect` that indicates whether the answer matches the correct answer.
 
 ```r
 q2 <- subset(df, grepl("_q2", trialId) & status == "completed")

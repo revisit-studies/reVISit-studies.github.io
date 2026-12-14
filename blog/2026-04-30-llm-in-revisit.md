@@ -4,6 +4,7 @@ title: "Integrating an LLM-Based Chatbot into a reVISit Study"
 authors:
   - he
   - lex
+image: /img/blog_posts/2026-04-30-llm/llm-chatbot-study.png
 ---
  
 Studying how people interact with AI is increasingly relevant, and when that AI is embedded in an interactive system, such as a data visualization, the questions get even more interesting. With reVISit, you can now integrate an LLM-based chatbot directly into your study workflow. In this post, we walk through a working demo and show you how to adapt it for your own research.
@@ -76,7 +77,7 @@ You can review participants’ interactions in the replay interface. The chat hi
 
 Of course, you can also build wildly different intelligent interfaces to study, using our simple example here as a launching point!
 
-This setup can also be combined with [audio recording](https://revisit.dev/docs/designing-studies/think-aloud/) or [screen recording](https://revisit.dev/docs/designing-studies/record-screen/) for remote unmoderated studies.
+This setup can also be combined with [audio recording](https://revisit.dev/docs/designing-studies/recording-audio/) or [screen recording](https://revisit.dev/docs/designing-studies/record-screen/) for remote unmoderated studies.
 
 If you have questions or want to share what you build, come find us in the [reVISit Slack](https://revisit-nsf.slack.com/join/shared_invite/zt-25mrh5ppi-6sDAL6HqcWJh_uvt2~~DMQ). We’d be excited to see how you apply these ideas in your own prototypes.
 

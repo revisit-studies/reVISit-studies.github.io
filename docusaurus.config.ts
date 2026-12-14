@@ -10,6 +10,14 @@ const config: Config = {
   title: "Home | ReVISit",
   tagline: "reVISit: Reproducible and Powerful Visualization User Studies",
   favicon: "img/logos/favicon.svg",
+  // Fallbacks for the SVG favicon: favicon.ico for browsers without SVG favicon
+  // support (e.g. Safari), apple-touch-icon for iOS home screens, and a web
+  // manifest with 192/512 icons for Android and installed web apps.
+  headTags: [
+    { tagName: "link", attributes: { rel: "icon", href: `${baseUrl}favicon.ico`, sizes: "32x32" } },
+    { tagName: "link", attributes: { rel: "apple-touch-icon", href: `${baseUrl}apple-touch-icon.png` } },
+    { tagName: "link", attributes: { rel: "manifest", href: `${baseUrl}site.webmanifest` } },
+  ],
 
   url: "https://revisit.dev",
   baseUrl,
@@ -83,6 +91,7 @@ const config: Config = {
   ],
 
   plugins: [
+    "./scripts/legacyDocsRedirects.mjs",
     ["@docusaurus/plugin-content-docs", {
       id: "next",
       path: "docs/next",
@@ -97,9 +106,9 @@ const config: Config = {
   themeConfig: {
     announcementBar: {
       // Update the id and content for each new announcement to ensure it is shown to users who have dismissed previous announcements
-      id: "version_2.4",
+      id: "version_3.0",
       content:
-        'We released a new version of reVISit! <a href="/blog/2026/02/23/release-2.4/">Read all about reVISit v2.4!</a> &#127881; ',
+        'We released a new version of reVISit! <a href="/blog/2026/12/10/release-3.0/">Read all about reVISit v3.0!</a> &#127881; ',
       backgroundColor: "#f05a30",
       textColor: "#ffffff",
       isCloseable: true,
@@ -136,8 +145,10 @@ const config: Config = {
 
       // ... other Algolia params
     },
-    // Let unfurlers use the raster favicon instead of publishing a large,
-    // generic Open Graph image for every page.
+    // Small square logo as the default link preview (summary card). Blog posts
+    // that set `image:` in their front matter get a large card instead; see
+    // src/theme/BlogPostPage/Metadata.
+    image: "img/logos/social-card.png",
     metadata: [{ name: "twitter:card", content: "summary" }],
     colorMode: {
       respectPrefersColorScheme: true,

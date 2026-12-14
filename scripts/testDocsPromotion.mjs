@@ -150,20 +150,24 @@ try {
       }
     }
   }
+  // The Vega page links to its demo inline. It moved in Next, so use its path in each tree.
+  const vegaRoute = tree => existsSync(path.join(sandbox, 'docs', tree, 'designing-studies/components/vega.md'))
+    ? 'designing-studies/components/vega' : 'designing-studies/vega-stimulus';
   async function verifyLinks(prefix = '') {
-    const stable = await page('docs/designing-studies/vega-stimulus');
-    const next = await page('docs/next/designing-studies/vega-stimulus');
+    const stable = await page(`docs/${vegaRoute('current')}`);
+    const next = await page(`docs/next/${vegaRoute('next')}`);
     assert(stable.includes('https://revisit.dev/study/demo-vega/'));
     assert(stable.includes('https://github.com/revisit-studies/study/tree/main/public/demo-vega'));
     assert(next.includes('https://revisit.dev/study/dev/demo-vega/'));
     assert(next.includes('https://github.com/revisit-studies/study/tree/dev/public/demo-vega'));
     assert(stable.includes('docs-default-current'));
     assert(next.includes('docs-next-current'));
-    for (const html of [stable, next]) {
-      assert(html.includes(`${prefix}/docs/designing-studies/vega-stimulus/`));
-      assert(html.includes(`${prefix}/docs/next/designing-studies/vega-stimulus/`));
+    // The version menu links to the same page in the other tree.
+    for (const html of [await page('docs/analysis/data-analysis'), await page('docs/next/analysis/data-analysis')]) {
+      assert(html.includes(`${prefix}/docs/analysis/data-analysis/`));
+      assert(html.includes(`${prefix}/docs/next/analysis/data-analysis/`));
     }
-    for (const route of ['analysis/data-analysis', 'designing-studies/study-browser']) {
+    for (const route of ['analysis/data-analysis', 'designing-studies/sequences/study-sequences']) {
       assert((await page(`docs/${route}`)).length > 0);
     }
   }
