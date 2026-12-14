@@ -14,7 +14,7 @@ You configure the landing page in `public/global.json` in your study repository.
 
 Each study appears as a card. The card shows:
 
-- a preview image, if you set `thumbnail` in the study's `studyMetadata`, as a path relative to `public/` or an absolute URL
+- a preview image, if you set a [thumbnail](#adding-a-thumbnail), as a path relative to `public/` or an absolute URL
 - the study's `title` and `description` from its `studyMetadata`; the description supports Markdown, including links
 - a link to the study's source code, built from `VITE_REPO_URL` in your `.env` file
 - icons for the study's [ReVISit modes](../management/revisit-modes.md), storage, and any audio, screen, or webcam recording
@@ -22,6 +22,24 @@ Each study appears as a card. The card shows:
 - the study's status and participant counts
 
 The [Study Card](../analysis/study-card.md) page describes the card in detail.
+
+### Adding a Thumbnail
+
+By default, the card shows the reVISit logo. To show your own image, set `thumbnail` in the `studyMetadata` of the study's reVISit Spec, not in `global.json`:
+
+```json title="public/my-study/config.json"
+"studyMetadata": {
+  "title": "My Study",
+  "version": "pilot",
+  "authors": ["The reVISit Team"],
+  "date": "2026-01-01",
+  "description": "A short description of the study.",
+  "organizations": ["University of Utah"],
+  "thumbnail": "my-study/assets/thumbnail.png"
+}
+```
+
+The image is scaled to fit a short, wide area at the top of the card without cropping, so a small landscape image, such as a screenshot of your stimulus, works best.
 
 ## Adding an Introduction
 
@@ -45,7 +63,9 @@ Studies are shown in sections, one below the other. Each section has a heading t
 
 To divide a section further, add a `groups` array to its entry in `tabs`. Each group has a unique, non-blank `label` within its section and an optional Markdown `description`. Then add a `group` property to each study entry in `configs`, matching the group's `label` exactly. Groups appear in the order of the `groups` array, and the **Contents** list shows them indented below their section.
 
-In a section with groups, studies without a `group` appear in a final group called **Other**.
+- In a section with groups, studies without a `group` appear in a final group called **Other**. To set the position or description of that group, define a group labeled `Other` yourself.
+- Groups with no visible studies are hidden. Sections without `groups` show their studies without group headings.
+- A study without a `tab` belongs to the **Studies** section, so its `group` must match a group defined on a section labeled `Studies`.
 
 ### Example
 
