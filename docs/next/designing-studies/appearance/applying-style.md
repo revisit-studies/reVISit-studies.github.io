@@ -144,6 +144,14 @@ When updating an older study to Mantine 9, see the [Mantine 7 to 8](https://mant
 
 ## UIConfig Styling
 
+### Study Logo
+
+`logoPath` sets the logo shown in the study header and on the study's start page. The same logo appears in the preview card when someone shares a link to your study, for example on Slack, LinkedIn, or in a messenger.
+
+These preview cards can't show SVG images. If your logo is an SVG, also add a PNG version with the same name in the same folder, for example `study-name/assets/logo.png` next to `study-name/assets/logo.svg`. The study keeps using the SVG, and the preview card uses the PNG. Without a PNG, the preview shows the reVISit logo instead. JPG, GIF, and WebP files work too.
+
+The preview card shows the image as a small square, so a square PNG of at least 144×144 pixels works best. Give it a solid background, because a transparent logo can be hard to see in apps with a dark theme.
+
 ### Using External CSS Files
 
 Apply global styles that affect the entire study interface:
