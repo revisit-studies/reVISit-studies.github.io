@@ -60,7 +60,7 @@ service cloud.firestore {
 
 ### Create indexes for participant sequence assignment
 
-Before the first Participant starts, open the Firestore **Indexes** tab and create these two **composite indexes**. Use **Collection** scope and enter `sequenceAssignment` as the collection ID for both:
+Before the first participant starts, open the Firestore **Indexes** tab and create these two **composite indexes**. Use **Collection** scope and enter `sequenceAssignment` as the collection ID for both:
 
 | Index | Fields in order |
 | --- | --- |
@@ -69,7 +69,7 @@ Before the first Participant starts, open the Firestore **Indexes** tab and crea
 
 Wait until both indexes are enabled before opening the study. Add them to existing Firebase deployments when upgrading as well. These indexes are created once per Firebase project/database, not once per study.
 
-If an index is missing, ReVISit blocks study startup. In development mode, its error includes a Firebase link that opens the index creation form with the required fields filled in. Follow that link as the Study Designer who administers the Firebase project, then wait for Firebase to finish building the index. You can also create both indexes in the console ahead of time using the table above.
+If an index is missing, ReVISit blocks study startup. In development mode, its error includes a Firebase link that opens the index creation form with the required fields filled in. Follow that link as the study designer who administers the Firebase project, then wait for Firebase to finish building the index. You can also create both indexes in the console ahead of time using the table above.
 
 ![Enabled Firestore composite indexes for sequenceAssignment: rejected and timestamp, plus claimed, rejected, and timestamp, all ascending with Collection scope](./img/setup/sequence-assignment-indexes.png)
 
@@ -93,7 +93,7 @@ Upgrade to the Blaze plan, then leave the default bucket options selected.
 
 Once the storage product is enabled, navigate to the "Rules" tab. 
 
-Replace the existing rule with the following code (matching the Firestore rule above) and click "Publish":
+Replace the existing rule with the following code (matching the Firestore rule above) and click “Publish”:
 
 ```
 rules_version = '2';
@@ -109,7 +109,7 @@ service firebase.storage {
 ```
 
 :::warning
-These rules allow public reads and writes from any authenticated session (including anonymous Participant sessions), which ReVISit's browser-based flow requires. They do not provide per-participant isolation or admin-only writes at the Firebase layer. Enable [App Check enforcement](#verify-the-deployed-setup) for Firestore and Storage, enable [ReVISit Authentication](./enabling-authentication.md) for analysis pages, and avoid storing directly identifying personal data in unencrypted study records.
+These rules allow public reads and writes from any authenticated session (including anonymous participant sessions), which ReVISit's browser-based flow requires. They do not provide per-participant isolation or admin-only writes at the Firebase layer. Enable [App Check enforcement](#verify-the-deployed-setup) for Firestore and Storage, enable [ReVISit Authentication](./enabling-authentication.md) for analysis pages, and avoid storing directly identifying personal data in unencrypted study records.
 :::
 
 ## Adding automatic transcription for Think Aloud studies
@@ -159,7 +159,7 @@ App Check verifies that requests to Firebase come from your app. For a new setup
 
 :::note[Version compatibility]
 
-These instructions require a reVISit version that supports `VITE_RECAPTCHA_ENTERPRISE_SITE_KEY`. Older versions use the v3 provider. Update reVISit before configuring an Enterprise key; replacing the value of `VITE_RECAPTCHAV3TOKEN` alone does not switch providers.
+These instructions require reVISit 3.0 or later, which supports `VITE_RECAPTCHA_ENTERPRISE_SITE_KEY`. Older versions use the v3 provider. Update reVISit before configuring an Enterprise key; replacing the value of `VITE_RECAPTCHAV3TOKEN` alone does not switch providers.
 
 :::
 
@@ -219,7 +219,7 @@ A page loading or an upload succeeding does not by itself prove App Check is wor
 Keep your existing v3 key and registration while adding Fraud Defense to the **same Firebase Web app**. Both providers can remain registered at the same time. New and existing sessions built with v3 can continue using v3 while a newer deployment uses Enterprise.
 
 1. Create and register the Enterprise key as described above, without removing v3 or changing enforcement settings.
-2. Set `VITE_RECAPTCHA_ENTERPRISE_SITE_KEY` in `.env` on your development branch and deploy a preview or `dev` first. The existing `main` branch keeps using v3 until you release the change. Previews and development builds may share the production database, so use an example study rather than an active study collecting Participant data.
+2. Set `VITE_RECAPTCHA_ENTERPRISE_SITE_KEY` in `.env` on your development branch and deploy a preview or `dev` first. The existing `main` branch keeps using v3 until you release the change. Previews and development builds may share the production database, so use an example study rather than an active study collecting participant data.
 3. Verify token exchange, response saving, uploads, and refresh before merging the development branch into `main`. The release carries the `.env` setting into production, so new clients will then use Enterprise.
 4. Preserve both registrations for older deployments and open browser sessions. To return new clients to v3, clear the Enterprise setting used by that build and rebuild/redeploy. Leave the legacy v3 key configured for this rollback, and keep Enterprise registered for sessions already using it.
 
@@ -235,7 +235,7 @@ When you run `yarn serve`, reVISit enables Firebase App Check debug mode for loc
 
    ![Browser developer console showing the Firebase App Check debug token](./img/enabling-authentication/console.png)
 
-4. In **Firebase Console → App Check → Apps**, open your Web app's menu, select **Manage debug tokens**, and register the token.
+4. In **Firebase Console → Security → App Check → Apps**, open your Web app's menu, select **Manage debug tokens**, and register the token.
 
    ![Firebase App Check debug tokens page](./img/enabling-authentication/step28.png)
 
@@ -249,7 +249,7 @@ Keep debug tokens private and out of source control. Debug mode does not verify 
 
 ## Allowing for CORS requests
 
-Once that is finished, configure a CORS policy on your Storage bucket using the [Google Cloud CLI](https://cloud.google.com/sdk/docs/install) (`gcloud storage`, replacing deprecated `gsutil`, which will be removed from the Google Cloud CLI package after March 2027 — see [Cloud Storage CLI guidance](https://cloud.google.com/storage/docs/gsutil)).
+Once that is finished, configure a CORS policy on your Storage bucket using the [Google Cloud CLI](https://cloud.google.com/sdk/docs/install) (`gcloud storage`).
 
 Create a file named `cors.json` with the following contents:
 
@@ -293,6 +293,6 @@ import StructuredLinks from '@site/src/components/StructuredLinks/StructuredLink
         {name: "Firebase Tier Limits", url: "https://cloud.google.com/storage/pricing#cloud-storage-always-free"},
         {name: "Firebase Enterprise App Check", url: "https://firebase.google.com/docs/app-check/web/recaptcha-enterprise-provider"},
         {name: "Google Cloud Fraud Defense", url: "https://console.cloud.google.com/security/recaptcha"},
-        {name: "Deploying to GitHub", url: "../../deploying-to-static-website"}
+        {name: "Deploying to GitHub", url: "../deploying-to-static-website.md"}
     ]}
 />
