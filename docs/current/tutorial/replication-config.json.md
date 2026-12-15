@@ -1,6 +1,6 @@
-# Building a Complex Config for a Replication
+# Building a Complex reVISit Spec for a Replication
 
-In this part of the tutorial, you will build a [Study Config](../typedoc/interfaces/StudyConfig.md) for a replication study, [`public/tutorial/replication-config.json`](https://github.com/revisit-studies/template/blob/main/public/tutorial/replication-config.json). The completed version is [`public/tutorial/_answers/replication-config.json`](https://github.com/revisit-studies/template/blob/main/public/tutorial/_answers/replication-config.json). Use the completed version to check the step you just finished, not as something to copy all at once.
+In this part of the tutorial, you will build a [reVISit Spec](../typedoc/interfaces/StudyConfig.md) for a replication study, [`public/tutorial/replication-config.json`](https://github.com/revisit-studies/template/blob/main/public/tutorial/replication-config.json). The completed version is [`public/tutorial/_answers/replication-config.json`](https://github.com/revisit-studies/template/blob/main/public/tutorial/_answers/replication-config.json). Use the completed version to check the step you just finished, not as something to copy all at once.
 
 :::info
 Before you start editing tutorial files, complete the [Installation guide](../getting-started/installation.md) using the **Starting from the Template Repository** workflow. If you have not done so already, finish the [`config.json` tutorial](./config.json.md) first, then come back to this page.
@@ -18,7 +18,7 @@ Start the local server from the root of your template repository:
 yarn serve
 ```
 
-Before editing the replication Study Config, open [`public/global.json`](https://github.com/revisit-studies/template/blob/main/public/global.json). Add `tutorial-replication` to `configsList` and `configs`.
+Before editing the replication reVISit Spec, open [`public/global.json`](https://github.com/revisit-studies/template/blob/main/public/global.json). Add `tutorial-replication` to `configsList` and `configs`.
 
 ```json title="public/global.json"
 {
@@ -44,7 +44,7 @@ Open [http://localhost:8080](http://localhost:8080). You should now see the repl
 
 ## Step 2: Create a Reusable Scatterplot Base Component
 
-First, navigate to [`src/public/tutorial/assets/replication/`](https://github.com/revisit-studies/template/tree/main/src/public/tutorial/assets/replication) and open [`ScatterWrapper.tsx`](https://github.com/revisit-studies/template/blob/main/src/public/tutorial/assets/replication/ScatterWrapper.tsx). The wrapper component is already provided for this tutorial. It renders two scatter plots side by side so you can focus on wiring the Study Config.
+First, navigate to [`src/public/tutorial/assets/replication/`](https://github.com/revisit-studies/template/tree/main/src/public/tutorial/assets/replication) and open [`ScatterWrapper.tsx`](https://github.com/revisit-studies/template/blob/main/src/public/tutorial/assets/replication/ScatterWrapper.tsx). The wrapper component is already provided for this tutorial. It renders two scatter plots side by side so you can focus on wiring the reVISit Spec.
 
 :::note
 The scatter plots use pre-generated datasets from [`public/tutorial/assets/datasets/size_100`](https://github.com/revisit-studies/template/tree/main/public/tutorial/assets/datasets/size_100). Each file contains 100 points with a specific correlation value, and the file names follow the pattern `dataset_{correlation}_size_100.csv`.
@@ -224,7 +224,7 @@ In this replication study, the dynamic block will adapt the scatterplot comparis
 
 Navigate to [`src/public/tutorial/assets/replication/`](https://github.com/revisit-studies/template/tree/main/src/public/tutorial/assets/replication) and open [`JNDDynamic.tsx`](https://github.com/revisit-studies/template/blob/main/src/public/tutorial/assets/replication/JNDDynamic.tsx).
 
-The dynamic function is already provided for this tutorial. You will connect it to the Study Config with a dynamic block.
+The dynamic function is already provided for this tutorial. You will connect it to the reVISit Spec with a dynamic block.
 
 :::note
 The dynamic function returns:

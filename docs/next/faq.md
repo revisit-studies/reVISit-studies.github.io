@@ -8,6 +8,10 @@ If you have a question that is not answered by this page or the rest of the [doc
 
 A: If you're debugging your study by re-taking parts of the study over and over, you might get into an awkward state with the data that's stored. This doesn't happen when participants take the study, because they'll only take it once. You can click “Next Participant” in the study browser, and/or clear your browser cache and local storage to resolve this issue.
 
+### Q: My stimulus shows a 404 error and I can't continue. What's wrong?
+
+A: ReVISit couldn't load the component's file. The most common causes are a wrong `path` (paths are relative to `public/`), capitalization that doesn't match the file name, and a file that wasn't deployed. See [Missing Stimulus Files](./designing-studies/testing/missing-stimulus-files.md).
+
 ### Q: Should I use JSON or YAML for my reVISit study configuration?
 
 A: Both JSON and YAML are fully supported for reVISit study configurations. JSON is recommended for most users, especially beginners, because it provides full schema validation support in IDEs like VSCode, giving you autocomplete and error detection.

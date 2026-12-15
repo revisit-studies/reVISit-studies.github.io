@@ -68,14 +68,18 @@ const sidebars: SidebarsConfig = {
         {
           type: 'category',
           label: 'Study Components',
+          link: {
+            type: 'doc',
+            id: 'designing-studies/components/index',
+          },
           items: [
             'designing-studies/components/markdown',
-            'designing-studies/components/help-text',
             'designing-studies/components/image-video',
             'designing-studies/components/html',
             'designing-studies/components/react',
             'designing-studies/components/vega',
             'designing-studies/components/templating',
+            'designing-studies/components/help-text',
             'designing-studies/components/libraries',
           ],
         },
@@ -128,6 +132,7 @@ const sidebars: SidebarsConfig = {
           label: 'Testing and Debugging',
           items: [
             'designing-studies/testing/parser-errors',
+            'designing-studies/testing/missing-stimulus-files',
             'designing-studies/testing/study-browser',
             'designing-studies/testing/previewing-studies',
           ],
@@ -177,6 +182,7 @@ const sidebars: SidebarsConfig = {
         'management/stage-management',
         'management/data-management',
         'management/user-management',
+        'management/sharing-in-papers',
       ],
     },
     {

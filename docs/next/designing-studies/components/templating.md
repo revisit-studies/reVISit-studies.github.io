@@ -18,7 +18,7 @@ This is powered by a templating library **Handlebars**. You don't need to know a
 
 All these fields support the answer-lookup and conditional helpers described below, including paths.
 
-For website components, the `path` is templated. Set `"templated": true` to substitute templates inside the HTML file as well.
+For website components, the `path` is templated. Set `"templated": true` to substitute templates inside the HTML file as well; see [Templating HTML Files](#templating-html-files) first.
 
 Use `{{globalVariables.budget}}` to display a Participant's current trial-entry budget in any supported template, including Markdown content. See [Global Variables](../sequences/global-variables.md) for declarations, response actions, literal operands, and transforms. Component `parameters` supply per-component values; global variables can be updated across trials.
 
@@ -82,6 +82,18 @@ This is also how you can reuse one component across several trials. Define the c
 ```
 
 Note that `path` can be templated too — here, each trial loads a different hint file just by changing one `parameters` value.
+
+## Templating HTML Files
+
+For an [HTML component](./html.md) with an HTML file in your study, `"templated": true` replaces placeholders inside the file before it's shown. It's off by default because it changes how the page is processed and loaded:
+
+- **The whole file is a template.** Every `{{…}}` in it is processed, including in scripts, styles, and libraries that use the same syntax, such as Vue templates. Write `\{{` to keep a literal `{{`.
+- **Values are HTML-escaped,** as in Markdown. Characters such as `<`, `&`, and quotes become HTML entities, which can break values inserted into a script. Use `{{{name}}}` to insert a value as it is.
+- **The page isn't loaded from its own URL.** ReVISit fetches the file and shows the result, so `window.location` doesn't point to your file. ReVISit adds a `<base>` tag so relative paths to scripts, styles, and images still work.
+- **Values are filled in once.** They don't update while the page is open, for example when a global variable changes.
+- **External websites can't be templated.** The option is ignored for full URLs.
+
+Use `templated` for simple text replacements in the markup. To pass data to your scripts, use `parameters` with `Revisit.onDataReceive` instead; see [Sending Data to and from reVISit](./html.md#sending-data-to-and-from-revisit).
 
 ## Referencing Answers from Other Trials
 

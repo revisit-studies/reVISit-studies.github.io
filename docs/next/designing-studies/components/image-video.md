@@ -1,10 +1,10 @@
 # Images and Videos
 
-Image and video stimuli are essential for most studies. They can be used to present visual information, such as charts, images, or videos, to participants. This tutorial provides an overview of how to use image and video stimuli in your study.
+Image and video components show a picture, a chart exported as an image, or a video, usually as the stimulus of a trial.
 
 ## Image Stimuli
 
-Image stimuli are components of type `image`. Here is a simple example with an image element:
+An image component has the type `image` and a `path` to the image file. Like other paths, it's relative to the `public` folder. You can also use a full URL, or a [templated path](./templating.md) to show a different image in each trial.
 
 ```json title="public/demo-image/config.json"
 "components": {
@@ -18,7 +18,7 @@ Image stimuli are components of type `image`. Here is a simple example with an i
     "nextButtonLocation": "sidebar",
     "response": [
       {
-        "id": "demo-image/assets-response",
+        "id": "answer",
         "prompt": "Answer:",
         "location": "sidebar",
         "type": "radio",
@@ -32,17 +32,15 @@ Image stimuli are components of type `image`. Here is a simple example with an i
 }
 ```
 
-This renders like that:
+![The Images as Stimuli demo with a dot plot of forecasted night-time lows and the Yes/No question in the sidebar](./img/image-stimulus.png)
 
-![An image stimulus](./img/image-stimulus.png)
-
-In this example, the image is rendered in the main window with a response in the sidebar. The image is given an optional parameter [`style`](../appearance/applying-style.md) to specify the width of the image. This object supports arbitrary CSS properties.
+The image appears in the main area, with the question in the sidebar. [`style`](../appearance/applying-style.md) sets the image's width; it accepts any CSS properties.
 
 ## Video Stimuli
 
-### Internal Videos
+### Video Files
 
-Video stimuli are components of type `video`. Here is a simple example with a video element:
+A video component has the type `video` and a `path` to the video file, relative to the `public` folder:
 
 ```json title="public/demo-video/config.json"
 "components": {
@@ -51,32 +49,25 @@ Video stimuli are components of type `video`. Here is a simple example with a vi
     "path": "demo-video/assets/upset-clip.mp4",
     "forceCompletion": true,
     "response": []
-  },
+  }
 }
 ```
 
-This renders as so:
-
 ![The Video as a Stimulus demo showing the UpSet clip with video controls and the Next button](./img/video-stimulus.png)
 
-In this example, the video is rendered in the main window. The video is given an optional parameter `forceCompletion` to specify whether the video must be watched in full before the Participant can proceed. This is useful for ensuring that Participants watch the entire video before answering questions.
+Use MP4 files. We recommend hosting video files with your study rather than on YouTube or Vimeo: participants see no ads or recommendations, no third party tracks them, and the video behaves the same during development and in the deployed study.
 
-When `forceCompletion` is `true`, a Participant who selects **Next** before playback finishes stays on the component and sees: “Please finish the video to continue.”
+If an image or video file is missing, reVISit shows a **404** message and keeps **Next** disabled. See [Missing Stimulus Files](../testing/missing-stimulus-files.md).
 
+### Requiring Participants to Watch the Video
 
-#### Troubleshoot a missing stimulus asset
+Set `forceCompletion` to `true` when participants must watch the whole video before they can continue, for example a training video or a video they answer questions about. It defaults to `false`.
 
-If a required internal stimulus asset has not loaded, ReVISit keeps **Next** unavailable until the asset is ready. If loading fails, ReVISit shows an inline **404** message with the asset path and keeps **Next** disabled, even when a video's `forceCompletion` is `false`. This shared loading check applies to image, video, website, Markdown, React component, and Vega stimuli. Check that:
+When `forceCompletion` is `true`, a participant who selects **Next** before playback finishes stays on the component and sees: “Please finish the video to continue.” The timeline is hidden unless you set `withTimeline` to `true`, so participants can't skip to the end.
 
-- the `path` is relative to the app's `public` directory;
-- the file exists at that path and was included in the deployment; and
-- the capitalization of every folder and filename matches the Study Config. Production hosts commonly use case-sensitive paths even when a local development machine does not.
+### YouTube and Vimeo
 
-After correcting the path or deployment, rebuild and redeploy the study before testing it again. See [When a Stimulus Cannot Load](../responses/navigation.md#when-a-stimulus-cannot-load) for other stimulus types and external content limitations.
-
-### External Videos
-
-You can also embed external videos, such as YouTube or Vimeo videos in your study, using the same syntax. Here is an example with a YouTube video element:
+To show a YouTube or Vimeo video, use its link as the `path`:
 
 ```json title="public/demo-video/config.json"
 "components": {
@@ -86,18 +77,16 @@ You can also embed external videos, such as YouTube or Vimeo videos in your stud
     "forceCompletion": false,
     "withTimeline": true,
     "response": []
-  },
+  }
 }
 ```
 
-This renders as so:
+![A YouTube countdown video in the Video as a Stimulus demo, with a timeline below the video](./img/youtube-stimulus.png)
 
-![A YouTube video stimulus](./img/youtube-stimulus.png)
-
-In this example, the video is rendered in the main window. The video is given an optional parameter `forceCompletion` to specify whether the video must be watched in full before the participant can proceed. In this case, the video does not need to be watched in full, so the `forceCompletion` parameter is set to `false`. The `withTimeline` parameter adds a timeline to the video, allowing participants to skip/scrub to specific parts of the video.
+In this example, the participant doesn't have to watch the whole video, and `withTimeline` adds a timeline so they can skip to any part of it.
 
 :::note[Vimeo can appear blank during local development]
-Vimeo may appear blank in local development because of a known [plyr-react 6.0.0 Strict Mode issue](https://github.com/chintan9/plyr-react/issues/1253). Production builds are not affected by the extra development-only lifecycle cycle, so test Vimeo with a production build before treating it as a Study Config error. Until the upstream issue is fixed, use an internal video or another supported provider when local testing is required.
+Because of a [known plyr-react issue](https://github.com/chintan9/plyr-react/issues/1253), Vimeo videos may stay blank when you run reVISit locally. Deployed studies aren't affected, so check Vimeo videos in a production build before looking for an error in your reVISit Spec.
 :::
 
 import StructuredLinks from '@site/src/components/StructuredLinks/StructuredLinks.tsx';

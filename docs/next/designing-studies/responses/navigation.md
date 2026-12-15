@@ -31,7 +31,7 @@ To see a left-aligned **Next** button, open the [Form Elements Demo](https://rev
 
 The next button offers several customization options. You can change the button text using `nextButtonText` (e.g., “Continue”, “Next Question”) and control its location with `nextButtonLocation`.
 
-ReVISit automatically disables **Next** while the current stimulus asset is loading or has a detected loading failure. This also blocks forward navigation with Enter, automatic advancement, and the timeout **Proceed** action. **Previous** remains available when configured. Once the asset loads successfully, the component's response validation and timing settings apply. See [When a Stimulus Cannot Load](#when-a-stimulus-cannot-load) for supported stimuli and recovery steps.
+ReVISit automatically disables **Next** while the current stimulus asset is loading or has a detected loading failure. This also blocks forward navigation with Enter, automatic advancement, and the timeout **Proceed** action. **Previous** remains available when configured. Once the asset loads successfully, the component's response validation and timing settings apply. See [Missing Stimulus Files](../testing/missing-stimulus-files.md) if a stimulus fails to load.
 
 To enable keyboard navigation, set `nextOnEnter` to `true`, which allows participants to press Enter to move to the next question. In a training component where **Check Answer** is available, Enter checks the answer first; otherwise, it moves to the next question.
 
@@ -65,21 +65,6 @@ Stimulus loading does not pause these timers, including rejection through `timeo
   }
 }
 ```
-
-### When a Stimulus Cannot Load
-
-When ReVISit detects a loading failure, it shows an inline **404** message and keeps **Next** disabled. This applies to Markdown files, images, videos, embedded HTML or websites, React stimuli, and Vega specifications loaded from a file. No additional Study Config option is needed. The check covers the stimulus ReVISit loads, not every image or data file loaded separately by your custom HTML or React code.
-
-To resolve a failure:
-
-1. Compare the path in the error message with the component's `path`. If you use [templating](../components/templating.md), check the resulting path for the affected trial.
-2. Confirm that the file exists, including matching capitalization. Local Markdown, image, video, HTML, and Vega paths are relative to `public/`; React stimulus paths are relative to `src/public/`.
-3. For a hosted study, confirm that the file was deployed. For external content, check that the URL works and the provider allows embedding.
-4. Correct the file or path, rebuild and redeploy if needed, then reload the affected page and confirm that the stimulus appears and normal navigation resumes.
-
-Browsers do not expose every loading failure for websites embedded from another domain. **Next** may become available even if an external website displays an error or a blank page, so preview it in the deployed study before collecting data. YouTube and Vimeo videos use readiness and error signals from their players.
-
-For contact guidance on error screens, see [Set a Contact Email for Error Pages](../testing/parser-errors.md#set-a-contact-email-for-error-pages).
 
 ## Automatically Advance After a Timeout
 

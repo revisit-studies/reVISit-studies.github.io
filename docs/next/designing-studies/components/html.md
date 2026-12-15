@@ -1,180 +1,192 @@
 # HTML
 
-Now, we will take the study we just created and add another component based on a user-created HTML file. This allows for some additional customization of the component.
+An HTML component shows a web page inside the study, in an iframe. Use it for stimuli you build yourself with HTML and JavaScript, for example a D3 visualization, or to embed an external website. The page can receive data from your reVISit Spec and send answers back.
 
-## HTML Stimuli
+## Adding an HTML Component
 
-For Participant values that change across trials, use `Revisit.onGlobalVariablesReceive` to read them in JavaScript and `Revisit.registerGlobalStoreUpdater` to propose updates on submission. See [Global Variables](../sequences/global-variables.md#read-and-update-values-in-html) for a complete example with restoration. With `"templated": true`, HTML markup can also display `{{globalVariables.budget}}` directly.
+An HTML component has the type `website` and a `path`. The path is either an HTML file relative to the `public` folder or the full URL of an external website:
 
-The HTML code below uses the extensive D3.js library. It renders a simple, horizontal bar chart. Copy and paste this HTML into a document called `bar-chart.html` in the `basic-questionnaire-study/assets` directory.
+```json title="public/demo-html/config.json"
+"external-website": {
+  "type": "website",
+  "path": "https://ourworldindata.org/grapher/share-elec-by-source?time=1990..latest",
+  "style": {
+    "height": "600px"
+  },
+  "response": [
+    {
+      "id": "largest-increase",
+      "prompt": "Which energy source's share of electricity has increased the most since 1990?",
+      "location": "belowStimulus",
+      "type": "dropdown",
+      "options": ["Coal", "Gas", "Hydropower", "Solar", "Wind", "Oil", "Nuclear", "Other renewables", "Bioenergy"]
+    }
+  ]
+}
+```
 
-```html title="public/basic-questionnaire-study/assets/bar-chart.html"
+Try the [external website trial](https://revisit.dev/study/demo-html/reviewer-external-website) in the HTML demo. Use [`style`](../appearance/applying-style.md) to set the iframe's size. Not every website allows embedding, and browsers can't always tell reVISit when an external page fails to load; see [Missing Stimulus Files](../testing/missing-stimulus-files.md#external-content).
+
+Two more options apply to HTML files in your study:
+
+- `templated`: set it to `true` to replace `{{placeholders}}` in the HTML file before it's shown. It's off by default because the whole file, including scripts, is processed as a template; read [Templating HTML Files](./templating.md#templating-html-files) before turning it on. To pass data to scripts, use `parameters` instead (see below).
+- `colorMode`: `light` or `dark`. It defaults to the study's color mode, and only has an effect if your page supports color schemes.
+
+## Sending Data to and from reVISit
+
+Your HTML file can exchange data with reVISit through `revisit-communicate.js`. It takes three steps:
+
+1. Include `revisit-communicate.js`. The path is relative to your HTML file and points to `public/revisitUtilities/`; from `public/your-study/assets/`, that's `../../revisitUtilities/revisit-communicate.js`.
+2. Read the component's `parameters` with `Revisit.onDataReceive`.
+3. Send answers with `Revisit.postAnswers`.
+
+This bar chart from the HTML demo draws the bars it receives and sends the value of the clicked bar back as the answer:
+
+```html title="public/demo-html/assets/bar-chart-interaction.html"
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <title>D3 Nice Axes</title>
-    <script src="https://d3js.org/d3.v7.js"></script>
-    <!-- Load revisit-communicate to be able to send data to reVISit -->
-    <script src="../../../revisitUtilities/revisit-communicate.js"></script>
-  </head>
+<head>
+  <meta charset="UTF-8" />
+  <title>Interactive Bar Chart</title>
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <!-- 1. Load revisit-communicate to exchange data with reVISit. -->
+  <script src="../../revisitUtilities/revisit-communicate.js"></script>
+</head>
 
-  <body>
-    <svg></svg>
-  </body>
+<body>
+  <svg></svg>
 
   <script>
-    // Get data from the config file
-    Revisit.onDataReceive((data) => {
-      const barData = data['barData']
-      const taskID = 'barChart';
-      const loc = 'belowStimulus';
-      height = 400;
-      width = 750;
-      padding = 25;
-      svg = d3.select('svg');
-      svg
-        .attr('width', width + 2 * padding)
-        .attr('height', height + 2 * padding);
+    const width = 750;
+    const height = 400;
+    const padding = 25;
+    // Must match the id of a response with "type": "reactive" in the reVISit Spec.
+    const responseId = 'selected-bar';
 
-      let spacing = height / barData.length;
+    const svg = d3.select('svg')
+      .attr('width', width + 2 * padding)
+      .attr('height', height + 2 * padding);
+    const chart = svg.append('g')
+      .attr('transform', `translate(${padding},${padding})`);
+    const xAxis = chart.append('g')
+      .attr('transform', `translate(0,${height})`);
 
-      let min = d3.min(barData);
-      let max = d3.max(barData);
+    function render(barData) {
+      const xScale = d3.scaleLinear()
+        .domain([Math.min(0, d3.min(barData)), Math.max(0, d3.max(barData))])
+        .range([0, width])
+        .nice();
+      const yScale = d3.scaleBand()
+        .domain(d3.range(barData.length))
+        .range([0, height])
+        .padding(0.15);
 
-      let xScale = d3.scaleLinear().domain([min, max]).range([0, width]).nice();
-
-      let color = d3
-        .scaleLinear()
-        .domain([min, 0, max])
-        .range(['darkred', 'lightgray', 'steelblue']);
-
-      let xAxis = d3.axisBottom();
-      xAxis.scale(xScale);
-
-      svg
-        .selectAll('.bar')
+      chart.selectAll('.bar')
         .data(barData)
         .join('rect')
         .classed('bar', true)
-        .attr('transform', 'translate(' + padding + ',' + padding + ')')
         .attr('x', (d) => xScale(Math.min(0, d)))
-        .attr('y', (d, i) => i * spacing + 5)
+        .attr('y', (d, i) => yScale(i))
         .attr('width', (d) => Math.abs(xScale(d) - xScale(0)))
-        .attr('height', 20)
-        .style('fill', (d) => color(d))
-
-        // Post answer from the html to reVISit platform
-        .on('click', (e, d) => {
-          Revisit.postAnswers({
-            [taskID]: d,
-          });
+        .attr('height', yScale.bandwidth())
+        .style('fill', 'steelblue')
+        .on('click', (event, d) => {
+          // 3. Send the clicked value to reVISit as the answer. The last value counts.
+          Revisit.postAnswers({ [responseId]: d });
         });
 
-      svg
-        .append('g')
-        .attr(
-          'transform',
-          'translate(' + padding + ',' + (height + padding) + ')'
-        )
-        .call(xAxis);
-    });
+      xAxis.call(d3.axisBottom(xScale));
+    }
+
+    // 2. Receive the component's "parameters" from the reVISit Spec.
+    Revisit.onDataReceive((parameters) => render(parameters.barData));
   </script>
+</body>
 </html>
 ```
 
-One of the interesting pieces of the above code is that this HTML document interacts with reVISit in a two-way fashion. Firstly, note that the script to render the bar chart is wrapped in the `Revisit.onDataReceive` function. This listens for data that is passed to the HTML document via the `parameters` key in the configuration of the component. You will see shortly how we can use this HTML document as a template for multiple components with different datasets.
+Try the [bar chart trial](https://revisit.dev/study/demo-html/reviewer-bar-chart-1) in the HTML demo. The [full demo file](https://github.com/revisit-studies/study/blob/main/public/demo-html/assets/bar-chart-interaction.html) also highlights the selected bar and adapts to dark mode.
 
-Furthermore, you’ll see that we have also created an `onClick` function and attached it to each of the bars in the bar graph. This click function uses the `Revisit.postAnswers` method to send information back to reVISit.
+`Revisit.postAnswers` only fills responses of type `reactive`. Add one whose `id` matches the key the page sends. reVISit shows the latest value below the stimulus, and because responses are required by default, **Next** stays disabled until the page has sent an answer. If participants select **Next** first, they see: “Please finish the embedded activity to continue.”
 
-### Adding provenance tracking
-
-For a website or iframe stimulus that uses Trrack, create the instance with `Revisit.createTrrack` rather than manually publishing graph snapshots:
-
-```js
-const trrack = Revisit.createTrrack({
-  initializeTrrack,
-  registry,
-  initialState,
-});
+```json title="public/demo-html/config.json"
+"bar-chart-1": {
+  "type": "website",
+  "path": "demo-html/assets/bar-chart-interaction.html",
+  "instruction": "Click on the largest bar.",
+  "instructionLocation": "aboveStimulus",
+  "parameters": {
+    "barData": [0.32, 0.01, 1.2, 1.3, 0.82, 0.4, 0.3]
+  },
+  "response": [
+    {
+      "id": "selected-bar",
+      "prompt": "Your selected answer:",
+      "location": "belowStimulus",
+      "type": "reactive"
+    }
+  ],
+  "correctAnswer": [
+    { "id": "selected-bar", "answer": 1.3 }
+  ]
+}
 ```
 
-ReVISit automatically captures the initial state plus apply, undo, redo, and other traversals. Continue to use `Revisit.postAnswers` for answers; do not repeatedly call `Revisit.postProvenance(trrack.graph.backend)` in new studies.
+A reactive response can have a [correct answer](../responses/answers-trainings.md) like any other response. To require a particular value before participants can continue, use `requiredValue`; see [Requiring a Specific Answer](../responses/validation-and-conditional-questions.md#from-a-stimulus). You can also add regular questions to the same component, as in the [second bar chart trial](https://revisit.dev/study/demo-html/reviewer-bar-chart-2), which adds a radio question below the chart.
 
-To render replayed state, register a handler:
+## Reusing the Page Across Trials
 
-```js
-Revisit.onProvenanceReceive((provenanceState) => {
-  renderState(provenanceState);
-});
-```
+Because the chart reads its data from `parameters`, one HTML file can serve many trials. Put the shared settings in a [base component](../../getting-started/how-does-it-work.md#base-components-and-inheritance) and give each trial only its own instruction and data:
 
-Manual `Revisit.postProvenance(...)` integrations remain supported for existing studies, but are deprecated for new work. See [Provenance Tracking](../recording/provenance-tracking.md) for React, website, and migration guidance.
-
-Now that we have this HTML document in our study directory, we are ready to adjust our `config.json` file to account for these new components.
-
-In your `config.json` document, create new key called `baseComponents` as a sibling to the keys `uiConfig`, `components`, `sequence`, etc. In this newly created key, paste the code below:
-
-```json title="public/basic-questionnaire-study/config.json"
+```json title="public/demo-html/config.json"
 "baseComponents": {
   "bar-chart": {
     "type": "website",
+    "path": "demo-html/assets/bar-chart-interaction.html",
+    "instructionLocation": "aboveStimulus",
     "response": [
       {
-        "id": "barChart",
+        "id": "selected-bar",
         "prompt": "Your selected answer:",
-        "required": true,
         "location": "belowStimulus",
         "type": "reactive"
       }
-    ],
-    "path": "basic-questionnaire-study/assets/bar-chart.html",
-    "instructionLocation": "aboveStimulus"
-  }
-}
-```
-This creates a component that new components can be based off of. Each component using the `bar-chart` as the value to the `baseComponent` key will now automatically have the above key-value pairs included. In other words, there is no need to specify the type, response, path, or instruction location when creating these next components.
-
-Because this `reactive` response is required, the embedded activity must report an interaction before the Participant can continue. If they select **Next** first, ReVISit shows: “Please finish the embedded activity to continue.”
-
-To require a particular answer from the stimulus, add `requiredValue` to the reactive response. Use `requiredLabel` for the readable name shown in its validation message. See [Requiring a Value from a Stimulus](../responses/validation-and-conditional-questions.md#from-a-stimulus) for an example and matching rules.
-
-In the components section, add the following objects:
-
-```json title="public/basic-questionnaire-study/config.json"
-"bar-chart-1":{
-  "baseComponent": "bar-chart",
-  "description": "A trial for the user to click the largest bar",
-  "instruction": "Click on the largest bar",
-  "parameters": {
-    "barData": [0.32, 0.01, 1.2, 1.3, 0.82, 0.4, 0.3]
+    ]
   }
 },
-"bar-chart-2":{
-  "baseComponent": "bar-chart",
-  "description": "A trial for the user to click the smallest bar",
-  "instruction": "Click on the smallest bar",
-  "parameters": {
-    "barData": [1.2, 1.2, 1.2, 1.3, 0.82, 0.4, 0.3]
+"components": {
+  "bar-chart-1": {
+    "baseComponent": "bar-chart",
+    "instruction": "Click on the largest bar.",
+    "parameters": { "barData": [0.32, 0.01, 1.2, 1.3, 0.82, 0.4, 0.3] }
+  },
+  "bar-chart-2": {
+    "baseComponent": "bar-chart",
+    "instruction": "Click on the smallest bar.",
+    "parameters": { "barData": [1.2, 1.2, 1.2, 1.3, 0.82, 0.4, -0.3, 0.3] }
   }
 }
 ```
-The `parameters` key is a dynamically valued key which is used to pass data to your components. When you add the `parameters` key, any data contained within the object will be sent via the event bus as a message to the component. Since we designed the HTML above to listen for this message, we were able to parse these parameters and use them as variables to control the sizes of the various bar charts.
 
-To finish this tutorial, add these two components (`bar-chart-1` and `bar-chart-2` to the sequence in `config.json`).
+With [factors](../sequences/factors.md), the trials and their parameters can also be generated instead of listed by hand.
+
+## More Ways to Communicate
+
+- **Global variables:** read values that change during the study with `Revisit.onGlobalVariablesReceive`, and propose updates with `Revisit.registerGlobalStoreUpdater`. See [Read and Update Values in HTML](../sequences/global-variables.md#read-and-update-values-in-html).
+- **Provenance:** to record interactions with Trrack, create the instance with `Revisit.createTrrack`, and use `Revisit.onProvenanceReceive` to show replayed states. See [Provenance Tracking](../recording/provenance-tracking.md#website-and-iframe-stimuli).
 
 import StructuredLinks from '@site/src/components/StructuredLinks/StructuredLinks.tsx';
 
 <StructuredLinks
   demoLinks={[
-    {name: "HTML Demo", url: "https://revisit.dev/study/demo-html"}
+    {name: "HTML Demo", url: "https://revisit.dev/study/demo-html/"}
   ]}
   codeLinks={[
-    {name: "HTML Code", url: "https://github.com/revisit-studies/study/blob/main/public/demo-html"}
+    {name: "HTML Demo Code", url: "https://github.com/revisit-studies/study/tree/main/public/demo-html"}
   ]}
   referenceLinks={[
-    {name: "D3.js", url: "https://d3js.org/"},
-    {name: "WebsiteComponent", url: "../../../typedoc/interfaces/WebsiteComponent"},
-    {name: "BaseComponents", url: "../../../typedoc/type-aliases/BaseComponents/"}
+    {name: "WebsiteComponent", url: "../../../typedoc/interfaces/WebsiteComponent/"},
+    {name: "BaseComponents", url: "../../../typedoc/type-aliases/BaseComponents/"},
+    {name: "D3.js", url: "https://d3js.org/"}
   ]}
 />

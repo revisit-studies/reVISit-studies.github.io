@@ -1,8 +1,8 @@
-# Building a Basic Study Config
+# Building a Basic reVISit Spec
 
 By the end of this tutorial, you will have a complete study that takes participants through a welcome page and consent form, a demographics questionnaire, and training with feedback, followed by tasks that use images, Vega charts, websites, and React components. Along the way, you will add attention checks, skip logic, and audio recording.
 
-In this part of the tutorial, you will build out a [Study Config](../typedoc/interfaces/StudyConfig.md), [`public/tutorial/config.json`](https://github.com/revisit-studies/template/blob/main/public/tutorial/config.json) that ships with the template repository.
+In this part of the tutorial, you will build out a [reVISit Spec](../typedoc/interfaces/StudyConfig.md), [`public/tutorial/config.json`](https://github.com/revisit-studies/template/blob/main/public/tutorial/config.json) that ships with the template repository.
 
 The completed version is [`public/tutorial/_answers/config.json`](https://github.com/revisit-studies/template/blob/main/public/tutorial/_answers/config.json). Use the completed version to check the step you just finished, not as something to copy all at once.
 
@@ -18,7 +18,7 @@ Start the local server from the root of your template repository:
 yarn serve
 ```
 
-Before editing the tutorial Study Config, open [`public/global.json`](https://github.com/revisit-studies/template/blob/main/public/global.json). This file follows the [Global Config](../typedoc/interfaces/GlobalConfig.md) schema. The template should be empty for now.
+Before editing the tutorial reVISit Spec, open [`public/global.json`](https://github.com/revisit-studies/template/blob/main/public/global.json). This file follows the [Global Config](../typedoc/interfaces/GlobalConfig.md) schema. The template should be empty for now.
 
 Let's add a tutorial study here.
 
@@ -75,7 +75,7 @@ Now add `welcome` to the sequence:
 }
 ```
 
-Refresh the local study or click “Next participant” to reload the Study Config and start a fresh preview. You should now see the welcome page.
+Refresh the local study or click “Next participant” to reload the reVISit Spec and start a fresh preview. You should now see the welcome page.
 
 ![The tutorial study with the welcome page](./img/config.json/step2-2.png)
 
@@ -324,9 +324,9 @@ Add `coinImage` to the sequence after `trainingWithFeedback`.
 
 Now, let’s try adding a [Vega](https://vega.github.io/vega/) stimulus, which is one of the most popular visualization tools.
 
-There are two ways to add a Vega component in reVISit: you can link to a separate Vega spec file from the Study Config or you can define the Vega spec directly in the Study Config.
+There are two ways to add a Vega component in reVISit: you can link to a separate Vega spec file from the reVISit Spec or you can define the Vega spec directly in the reVISit Spec.
 
-### Linking Vega Specs in the Study Config
+### Linking Vega Specs from the reVISit Spec
 
 Add [`vegaPath`](../typedoc/interfaces/VegaComponentPath.md), which loads a Vega chart from a separate file. In this tutorial, we will use [`public/tutorial/assets/simpleChart.json`](https://github.com/revisit-studies/template/blob/main/public/tutorial/assets/simpleChart.json).
 
@@ -369,9 +369,9 @@ Add `vegaPath` to the sequence.
 
 ![The tutorial study with the Vega chart components](./img/config.json/step7-1.png)
 
-### Adding Vega Specs Directly to the Study Config
+### Adding Vega Specs Directly to the reVISit Spec
 
-Then add [`vegaConfig`](../typedoc/interfaces/VegaComponentConfig.md), which puts the [Vega-Lite](https://vega.github.io/vega-lite/) chart definition directly in the Study Config.
+Then add [`vegaConfig`](../typedoc/interfaces/VegaComponentConfig.md), which puts the [Vega-Lite](https://vega.github.io/vega-lite/) chart definition directly in the reVISit Spec.
 
 ```json title="public/tutorial/config.json"
 "components": {
@@ -436,7 +436,7 @@ Add `vegaConfig` to the sequence.
 ![The tutorial study with the Vega-Lite chart components](./img/config.json/step7-2.png)
 
 :::info
-To learn more about Vega components, see the [Vega stimulus docs](../designing-studies/components/vega.md). Use `path` when the visualization specification is easier to maintain in its own file. Use `config` when the chart is small enough to keep directly inside the Study Config.
+To learn more about Vega components, see the [Vega stimulus docs](../designing-studies/components/vega.md). Use `path` when the visualization specification is easier to maintain in its own file. Use `config` when the chart is small enough to keep directly inside the reVISit Spec.
 :::
 
 ## Step 8: Record Answers from Chart Interactions
@@ -688,7 +688,7 @@ Add a second React component trial named `reactExamplePenguins`.
 }
 ```
 
-This step shows why `parameters` are useful. The Study Config can reuse the same React component while changing the task, dataset, fields, and interaction style.
+This step shows why `parameters` are useful. The reVISit Spec can reuse the same React component while changing the task, dataset, fields, and interaction style.
 
 Add `reactExamplePenguins` to the sequence.
 

@@ -80,7 +80,7 @@ To fix it, set up your own [Firebase](../../data-and-deployment/firebase/setup.m
 
 Parser validation checks your configuration, but it does not verify that every stimulus asset can load successfully when the study runs.
 
-If a stimulus shows **404** or **Next** stays disabled, see [When a Stimulus Cannot Load](../responses/navigation.md#when-a-stimulus-cannot-load).
+If a stimulus shows **404** or **Next** stays disabled, see [Missing Stimulus Files](./missing-stimulus-files.md).
 
 ### A Study URL Shows 404
 
