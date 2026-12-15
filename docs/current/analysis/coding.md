@@ -1,6 +1,6 @@
 # Coding - Think Aloud
 
-[Think Aloud](../../designing-studies/think-aloud) coding lets you review and code what participants said during your study. You can edit transcripts, add tags, write notes, and play the audio in sync with the text.
+[Think Aloud](../designing-studies/recording-audio.md) coding lets you review and code what participants said during your study. You can edit transcripts, add tags, write notes, and play the audio in sync with the text.
 
 ## Overview
 
@@ -30,6 +30,6 @@ import StructuredLinks from '@site/src/components/StructuredLinks/StructuredLink
         {name: "Test Audio Demo", url: "https://revisit.dev/study/analysis/stats/test-audio/tagging"}
     ]}
     referenceLinks={[
-        {name: "Think Aloud", url: "../../designing-studies/think-aloud"}
+        {name: "Recording Audio", url: "../../designing-studies/recording-audio"}
     ]}
 />

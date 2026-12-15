@@ -1,5 +1,7 @@
 # Tutorial
 
+If you want to learn more about reVISit or want a hands-on walkthrough before trying it yourself, start with the video showing a recording of a tutorial in 2026. The videos show how to set up and use reVISit - it gives you a feel for the basic workflow before you start editing reVISit project files on your own.
+
 <div style={{ position: 'relative', width: '100%', aspectRatio: '16 / 9' }}>
   <iframe
     src="https://www.youtube.com/embed/mkKVrR-GGB0?si=Wdj9d0yBFncRhrku"
@@ -17,14 +19,10 @@
     allowFullScreen
   />
 </div>
+<br />
+After watching it, follow the [Installation guide](../getting-started/installation.md) to create a study from the template repository.
 
-If you want to learn more about reVISit or want a hands-on walkthrough before trying it yourself, start with the video above, showing a recording of a tutorial in 2026. 
-
-There is also an [older tutorial video from VIS 2024](https://www.youtube.com/watch?v=BmKBDpx1q1U), which has more technical content but is based on reVISit 1.
-
-The videos show how to set up and use reVISit - it gives you a feel for the basic workflow before you start editing reVISit project files on your own.
-
-After watching it, follow the [Installation guide](../getting-started/installation.md) to create a study from the template repository. Then work through the written tutorials below, starting with `config.json` and then moving on to `replication-config.json`.
+Then you can work through the written tutorials below, starting with `config.json` and then moving on to `replication-config.json`. Compared to the [Setting Up Your First Study](../getting-started/your-first-study.md) page, these tutorials are a more detailed walkthrough, touching on all the aspects relevant for a simple study.
 
 import DocCardList from '@theme/DocCardList';
 

@@ -1,6 +1,6 @@
 # Deploying To a Static Website
 
-Publish your study as a static website so Participants can open it in their browsers. First, complete the [installation guide](../getting-started/installation.md) and check that your study builds locally with `yarn build` or `npm run build`.
+Publish your study as a static website so Participants can open it in their browsers. First, complete the [installation guide](../getting-started/installation.md) and check that your study builds locally with `yarn build`.
 
 Before collecting Participant data, configure [your own Firebase or Supabase database](./connecting-to-cloud-database.md). Hosting the website does not create a database for you.
 
@@ -84,7 +84,7 @@ Then, on the next page, select GitHub. This will require you to authorize Netlif
 
 ![Netlify Demo](./img/netlify_steps/netlify_2.png)
 
-Search for the appropriate repo and then select it. This will bring up a configuration screen for the new Netlify project. You should enter a project name, which will determine the url (e.g., YOUR_PROJECT.netlify.app if your project name is YOUR_PROJECT). Scroll to the bottom of the screen and click "Deploy YOUR PROJECT NAME".
+Search for the appropriate repo and then select it. This will bring up a configuration screen for the new Netlify project. You should enter a project name, which will determine the url (e.g., YOUR_PROJECT.netlify.app if your project name is YOUR_PROJECT). Scroll to the bottom of the screen and click “Deploy YOUR PROJECT NAME”.
 
 The first build will take a bit, but once it runs, your experiment should be ready!
 
@@ -124,7 +124,7 @@ For a Render site served at the domain root, leave `VITE_BASE_PATH` unset or set
 VITE_BASE_PATH="/"
 ```
 
-Then, navigate to render.com. This will likely require you to sign in or to make an account. From the home page, create a new project. Select "Static Site" as the type of project you want to create.
+Then, navigate to render.com. This will likely require you to sign in or to make an account. From the home page, create a new project. Select “Static Site” as the type of project you want to create.
 
 ![Clicking the render navbar to pick a new project](./img/render_steps/render_0.png)
 

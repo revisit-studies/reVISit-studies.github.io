@@ -57,10 +57,11 @@ ReVISit is a project developed at the [University of Utah](https://visdesignlab.
 [Andrew McNutt](https://www.mcnutt.in/), Co-I, University of Utah  
 [Zach Cutler](https://zach-cutler.com/), PhD Student, University of Utah  
 [Tingying He](https://tingying-he.github.io/), Postdoc, University of Utah  
-[Arthur Lippitz](https://www.visdesignlab.net/team/lippitz/), Software Engineer, Graz University of Technology.  
-[Abhraneel Sarma ](https://abhsarma.github.io/), Postdoc, Graz University of Technology  
+[Arthur Lippitz](https://www.visdesignlab.net/team/lippitz/), Software Engineer, Graz University of Technology  
+[Abhraneel Sarma](https://abhsarma.github.io/), Postdoc, Graz University of Technology  
 [Hilson Shrestha](https://hilsonshrestha.com.np/), PhD Student, WPI  
-[Jack Wilburn](https://jackwilburn.xyz/), Senior Software Engineer, University of Utah
+[Jack Wilburn](https://jackwilburn.xyz/), Senior Software Engineer, University of Utah  
+[Eden Wu](https://edenwuyifan.github.io/me/), PhD Student, Graz University of Technology
 
 ### Alumni
 

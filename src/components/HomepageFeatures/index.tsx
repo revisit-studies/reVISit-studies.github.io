@@ -60,7 +60,7 @@ const FeatureListOne: FeatureItem[] = [
     Svg: dns,
     description: (
       <>
-        With reVISit, it&apos;s simple to move from the data collection phase to widely <Link to="/docs/analysis/revisit-modes/#share-data-and-make-analytics-interface-public">sharing your studies</Link> with the public, so reviewers and readers will know exactly what you did!
+        With reVISit, it&apos;s simple to move from the data collection phase to widely <Link to="/docs/management/revisit-modes/#share-data-and-make-analytics-interface-public">sharing your studies</Link> with the public, so reviewers and readers will know exactly what you did!
       </>
     ),
   },

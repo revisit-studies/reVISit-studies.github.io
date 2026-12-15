@@ -6,7 +6,7 @@ If you have a question that is not answered by this page or the rest of the [doc
 
 ### Q: Something weird is happening while I debug my study. What should I do?
 
-A: If you're debugging your study by re-taking parts of the study over and over, you might get into an awkward state with the data that's stored. This doesn't happen when participants take the study, because they'll only take it once. You can click "Next Participant" in the study browser, and/or clear your browser cache and local storage to resolve this issue.
+A: If you're debugging your study by re-taking parts of the study over and over, you might get into an awkward state with the data that's stored. This doesn't happen when participants take the study, because they'll only take it once. You can click “Next Participant” in the study browser, and/or clear your browser cache and local storage to resolve this issue.
 
 ### Q: Should I use JSON or YAML for my reVISit study configuration?
 
@@ -25,7 +25,7 @@ However, we are considering making hosting available in a future version to furt
 A: There are a few ways you could handle that:
 
 - You could add a form element as part of the core reVISit code. If you do so, consider submitting a PR that we can integrate back into reVISit.
-- You could write a custom web page or React component that does exactly what you want. In that case be mindful that you will also have to handle data storage and provenance tracking yourself, which are "free" if you use a standard reVISit form element.
+- You could write a custom web page or React component that does exactly what you want. In that case be mindful that you will also have to handle data storage and provenance tracking yourself, which are “free” if you use a standard reVISit form element.
 
 ### Q: I already have a website where I'd like to host reVISit. How can I use reVISit in an already existing website?
 
@@ -41,7 +41,7 @@ A: We also support an open, self-hosted alternative to Firebase called [Supabase
 
 ### Q: How do I store data in other database?
 
-A: In short: we don't support databases other than Firebase / Supabase (PostgreSQL). However, reVISit is designed with "storage engines" in mind. By default, we use the local storage engine (data being stored directly on the user's computer) for development or for in-lab studies and the other storage engines for production builds. You can view the [source code](https://github.com/revisit-studies/study/tree/main/src/storage/engines) to design your own storage engine that best fits your needs. If you make a storage engine to suit your own needs, please consider making a [pull request](https://github.com/revisit-studies/study/pulls) so that we can improve reVISit for all users.
+A: In short: we don't support databases other than Firebase / Supabase (PostgreSQL). However, reVISit is designed with “storage engines” in mind. By default, we use the local storage engine (data being stored directly on the user's computer) for development or for in-lab studies and the other storage engines for production builds. You can view the [source code](https://github.com/revisit-studies/study/tree/main/src/storage/engines) to design your own storage engine that best fits your needs. If you make a storage engine to suit your own needs, please consider making a [pull request](https://github.com/revisit-studies/study/pulls) so that we can improve reVISit for all users.
 
 ### Q: I had Firebase connected but it no longer works locally. What happened?
 
@@ -51,7 +51,7 @@ A: A common issue is that the debug token changes while you are developing. When
 A common issue in Google Chrome is the debug token changing whenever the application is restarted or the page is refreshed. To solve this issue you will have to exit Chrome and re-launch it.
 :::
 
-### Q: I see two different times reported for the duration of a trial, one of them is called "clean time". What is that?
+### Q: I see two different times reported for the duration of a trial, one of them is called “clean time”. What is that?
 
 A: We report the total time it took a participant to complete a task as duration, but we also report a **clean time** duration that subtracts inactive periods from the total time. Technically, we determine that a browser window is inactive for a period of time based on the [`visibilitychange event`](https://developer.mozilla.org/en-US/docs/Web/API/Document/visibilitychange_event), which fires, e.g., when the participant switches to a different tab. We subtract that inactive time from the total duration for the clean time. It's often the case that a participant gets distracted and does something unrelated to the study, and then comes back to the study to continue. Clean time is a way to identify these situations and prevent extreme outliers from being considered in timing data. However, there are ways for participants to become distracted that are not tracked by clean time, such as when they step away from their computer and keep their browser open.
 
@@ -74,7 +74,7 @@ If the application cannot start for another reason, ReVISit shows a **ReVISit co
 
 ### Q: How does reVISit make sure a participant's final answers are saved at the end of the study?
 
-A: When a participant reaches the end of the study, reVISit runs a finalize loop to confirm that all queued writes have been successfully stored before marking the participant as completed. If a write fails — for example, due to a transient network issue — the system automatically retries with backoff, starting at 2 seconds and increasing with each failure. As a result, participants won’t see the "complete" screen until their data is safely stored.
+A: When a participant reaches the end of the study, reVISit runs a finalize loop to confirm that all queued writes have been successfully stored before marking the participant as completed. If a write fails — for example, due to a transient network issue — the system automatically retries with backoff, starting at 2 seconds and increasing with each failure. As a result, participants won’t see the “complete” screen until their data is safely stored.
 
 ### Q: When I open Replay or Coding in another tab, do my changes sync between them?
 
@@ -84,10 +84,11 @@ A: Yes — when you click **Replay** or **Coding** from an analysis tab, the new
 
 A: There are several strategies to ensure balanced participant numbers between conditions in your between subjects study design using reVISit:
 
+1. **Between-subject factors with participant limits per condition**: Declare the variable that differs between conditions as a [between-subject factor](./designing-studies/sequences/factors.md#between-subject-factors). ReVISit then assigns each participant one condition. In [Stage Management](./management/stage-management.md#controlling-recruitment), you can monitor how many participants each condition has, set a maximum number of participants per condition, and stop recruiting for conditions that are full. This is the most direct way to keep conditions balanced within one study.
 1. **Assigning participants to conditions via URL parameters**: You can assign participants to specific conditions via URL parameters using [study conditions](../designing-studies/sequences/url-conditions/). This enables you to create custom recruitment links for each condition, making it easier to control participant distribution.
 1. **Latin square design**: As described in the [Study Sequences documentation](../designing-studies/sequences/study-sequences/#latin-square), you can use Latin square sequences to systematically vary the order of conditions across participants. This helps ensure that each condition appears in each position equally often. However, be aware that if participants drop out or are rejected, this can affect the balance (see the documentation of [Latin squares](../designing-studies/sequences/study-sequences/#latin-square) for more details).
 1. **Random assignments**: If you are recruiting a large number of participants, random assignment to conditions can help achieve balance over time. While this method may not guarantee perfect balance at any given moment, it tends to even out as more participants are added. This is a viable option when strict balancing is less critical.
-1. **Setting up separate studies**: When precise control is needed, consider setting up separate studies for each condition. This allows you to monitor and control the number of participants in each condition directly. However, this comes at the cost of increased administrative overhead (e.g., separate recruitment links, separate datasets, separate specifications).
+1. **Setting up separate studies**: When your conditions differ so much that they barely share components, such as different tasks or different study flows, it can be simpler to set up a separate study for each condition. This comes at the cost of increased administrative overhead (e.g., separate recruitment links, separate datasets, separate specifications).
 
 ### Q: Why does my participant data appear on the deployed site but not in my local dashboard?
 

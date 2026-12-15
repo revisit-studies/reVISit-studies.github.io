@@ -3,6 +3,7 @@ layout: post
 title: "Remote Usability Testing of Figma Prototypes with reVISit"
 authors:
   - harrison
+image: /img/blog_posts/2026-02-21-figma-prototype-testing/figma-1.png
 ---
 
 Scheduling one-on-one usability sessions is time-consuming, expensive, and hard to scale. With reVISit's **screen recording** and **think-aloud audio** features, you can run instrumented prototype studies asynchronously — participants navigate your Figma prototype while their screen and voice are captured, and you can run multiple participants at once!
@@ -233,4 +234,4 @@ Here is a complete, ready-to-use config. The only change you need to make is swa
 
 ## Next Steps
 
-To learn more, check out the [Screen Recording setup guide](https://revisit.dev/docs/designing-studies/record-screen/) and the [Think-Aloud documentation](https://revisit.dev/docs/designing-studies/think-aloud/). If you have questions or want to share what you build, come find us in the [reVISit Slack](https://revisit-nsf.slack.com/join/shared_invite/zt-25mrh5ppi-6sDAL6HqcWJh_uvt2~~DMQ). We'd love to see what kinds of prototypes you put to the test.
+To learn more, check out the [Screen Recording setup guide](https://revisit.dev/docs/designing-studies/record-screen/) and the [Think-Aloud documentation](https://revisit.dev/docs/designing-studies/recording-audio/). If you have questions or want to share what you build, come find us in the [reVISit Slack](https://revisit-nsf.slack.com/join/shared_invite/zt-25mrh5ppi-6sDAL6HqcWJh_uvt2~~DMQ). We'd love to see what kinds of prototypes you put to the test.

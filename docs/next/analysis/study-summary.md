@@ -2,7 +2,7 @@
 
 The study summary gives users a quick overview of their study at a glance. It provides a comprehensive overview of their study data in a single, easy-to-understand dashboard.
 
-The summary is organized into three main sections: Overview Statistics, Component Statistics, and Response Statistics. At the top, participant filters allow you to filter the analysis by including or excluding **Completed**, **In Progress**, **Rejected**, **Timed Out**, or **Completed Late** participants. A stage selector is also available for filtering different study stages. For more details on stage management, see [Stage Management](./stage-management.md).
+The summary is organized into three main sections: Overview Statistics, Component Statistics, and Response Statistics. At the top, participant filters allow you to filter the analysis by including or excluding **Completed**, **In Progress**, **Rejected**, **Timed Out**, or **Completed Late** participants. A stage selector is also available for filtering different study stages. For more details on stage management, see [Stage Management](../management/stage-management.md).
 
 ![Study Summary](./img/study-summary/study-summary.png)
 
@@ -42,7 +42,7 @@ This section shows each part of the study in a table you can sort, filter, and s
 
 Components are grouped by `component.id` (the key under `components` in your config), so the same component across multiple deployed configs is aggregated into a single row. Renaming a component therefore creates a new row rather than continuing the previous one.
 
-Components that exist only in older configs — and not in the active one — are marked with an "Outdated" badge. These rows are grouped below current ones so they don't interfere with sorting.
+Components that exist only in older configs — and not in the active one — are marked with an “Outdated” badge. These rows are grouped below current ones so they don't interfere with sorting.
 
 ## Response Statistics
 

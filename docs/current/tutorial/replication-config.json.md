@@ -10,7 +10,7 @@ In this tutorial, we will build an example that looks more like a real study. Th
 
 The study starts with three practice trials so participants can learn the task before the main trials begin. After that, the study uses a [dynamic block sequence](../typedoc/interfaces/DynamicBlock.md): if a participant answers correctly, the next comparison becomes harder; if they answer incorrectly, the next comparison becomes easier. This lets the study adapt to each participant’s performance while it is running.
 
-## Step 1: Run the local server and register the config
+## Step 1: Run the Local Server and Register the Study
 
 Start the local server from the root of your template repository:
 
@@ -22,7 +22,7 @@ Before editing the replication Study Config, open [`public/global.json`](https:/
 
 ```json title="public/global.json"
 {
-  "$schema": "https://raw.githubusercontent.com/revisit-studies/study/dev/src/parser/GlobalConfigSchema.json",
+  "$schema": "https://raw.githubusercontent.com/revisit-studies/study/v3.0.0/src/parser/GlobalConfigSchema.json",
   "configsList": [
     "tutorial",
     "tutorial-replication"
@@ -42,7 +42,7 @@ Open [http://localhost:8080](http://localhost:8080). You should now see the repl
 
 ![The replication study appears on the local reVISit page](./img/replication-config.json/step1.png)
 
-## Step 2: Add the reusable scatter plot base component
+## Step 2: Create a Reusable Scatterplot Base Component
 
 First, navigate to [`src/public/tutorial/assets/replication/`](https://github.com/revisit-studies/template/tree/main/src/public/tutorial/assets/replication) and open [`ScatterWrapper.tsx`](https://github.com/revisit-studies/template/blob/main/src/public/tutorial/assets/replication/ScatterWrapper.tsx). The wrapper component is already provided for this tutorial. It renders two scatter plots side by side so you can focus on wiring the Study Config.
 
@@ -90,7 +90,7 @@ Replace the empty `baseComponents` object with `scatterBase`.
 
 `baseComponents` are templates. They are not added to the sequence directly. Other components inherit from them via `"baseComponent": "scatterBase"` and override only the fields that change, usually [`parameters`](../typedoc/interfaces/ReactComponent.md#parameters).
 
-## Step 3: Add the first component (practice T1 A:0.3 B:0.7)
+## Step 3: Add a Practice Trial That Inherits from the Base Component
 
 Let’s add the first component using `baseComponent`. Replace the empty [`components`](../typedoc/interfaces/StudyConfig.md#components) object with the first practice trial.
 
@@ -130,7 +130,7 @@ Add the component to the sequence.
 
 ![The replication study with the first practice trial](./img/replication-config.json/step3.png)
 
-## Step 4: Add the second component (practice T2 A:0.9 B:0.6)
+## Step 4: Reuse the Base Component with Different Correlations
 
 Add a comma after the first component, then add the second component. This time, use `0.9` for `r1` and `0.6` for `r2`.
 
@@ -170,7 +170,7 @@ Add the second practice trial to the same fixed sequence block:
 
 ![The replication study with the first two practice trials](./img/replication-config.json/step4.png)
 
-## Step 5: Add the third component (practice T3 A:0.6 B:0.3)
+## Step 5: Complete the Practice Block with Feedback
 
 Add the third component after the second.
 
@@ -214,7 +214,7 @@ All three practice trials use [`provideFeedback`](../designing-studies/answers-t
 
 ![The replication study with all three practice trials](./img/replication-config.json/step5.png)
 
-## Step 6: Add the Dynamic JND Block
+## Step 6: Adapt Trial Difficulty with a Dynamic Block
 
 This is the exciting part of the tutorial: using a dynamic block in the sequence.
 
