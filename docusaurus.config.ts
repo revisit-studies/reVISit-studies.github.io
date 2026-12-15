@@ -2,15 +2,9 @@ import { themes as prismThemes } from "prism-react-renderer";
 import type { Config } from "@docusaurus/types";
 import type * as Preset from "@docusaurus/preset-classic";
 import currentRelease from "./current-release.json";
-import archivedVersions from "./versions.json";
 
 const baseUrl = process.env.BASE_URL || "/";
 const isPreviewBuild = baseUrl !== "/";
-
-// Only the current release should be indexed; archived and Next docs duplicate it.
-const archivedVersionOptions = Object.fromEntries(
-  archivedVersions.map((version) => [version, { noIndex: true }]),
-);
 
 const config: Config = {
   title: "ReVISit",
@@ -78,7 +72,6 @@ const config: Config = {
           includeCurrentVersion: true,
           versions: {
             current: { label: currentRelease.version, path: "", banner: "none" },
-            ...archivedVersionOptions,
           },
         },
         blog: {
@@ -87,10 +80,6 @@ const config: Config = {
         },
         sitemap: {
           lastmod: "date",
-          ignorePatterns: [
-            "/docs/next/**",
-            ...archivedVersions.map((version) => `/docs/${version}/**`),
-          ],
         },
 
         theme: {
@@ -111,7 +100,7 @@ const config: Config = {
       path: "docs/next",
       routeBasePath: "docs/next",
       sidebarPath: "./sidebars.next.ts",
-      versions: { current: { label: "Next", path: "", banner: "unreleased", noIndex: true } },
+      versions: { current: { label: "Next", path: "", banner: "unreleased" } },
       editUrl: ({ docPath }) => docPath.startsWith("typedoc/") ? undefined
         : `https://github.com/revisit-studies/reVISit-studies.github.io/edit/main/docs/next/${docPath}`,
     }],
@@ -241,7 +230,7 @@ const config: Config = {
               </a>              
                   <a class="col " target="_blank" href="https://www.tugraz.at/">
                   <img alt="Graz University of Technology" src="/img/logos/tug_logo.svg" class='logo light-theme-display-component'/>
-                  <img alt="Graz University of Technology" src="/img/logos/tug_logo_dark_background.svg" class='logo dark-theme-display-component'/>       
+                  <img alt="Graz University of Technology" src="/img/logos/tug_logo_dark_background.svg" class='logo dark-theme-display-component'/>
               </a>
               <a class="col " target="_blank" href="http://web.cs.wpi.edu/~ltharrison/">
                 <img alt="VIEW Lab, Worcester Polytechnic Institute" src="/img/logos/view-logo-light.svg" class='logo light-theme-display-component'/>
