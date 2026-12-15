@@ -126,6 +126,8 @@ Once the extension is configured for your project, it will automatically transcr
 The Speech-to-Text extension requires the **Blaze** plan and uses billable Google Cloud services. If you use this extension, [migrate or export its configuration](https://firebase.google.com/docs/extensions/users/migrate) **before March 31, 2027**, when Firebase Extensions shuts down. Existing functions will continue running. After shutdown, Firebase will remove configuration export and extension management from its console and CLI. See the [Firebase Extensions FAQ](https://firebase.google.com/docs/extensions/faq-and-troubleshooting).
 :::
 
+Google Cloud currently lists no publisher-maintained function kit for this extension. For a replacement you can maintain after shutdown, follow [Firebase’s guide to migrating to a self-managed function kit](https://firebase.google.com/docs/extensions/users/migrate-self-created). ReVISit expects the same transcript format and filename as the extension, such as `recording.wav_transcription.txt` next to `recording.wav`. Verify that a new test recording appears in Think Aloud analysis and export before switching an active study.
+
 ## Adding an App to the Firebase Project
 
 We are now going to add an app to your Firebase project:
