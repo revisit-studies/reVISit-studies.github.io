@@ -4,7 +4,7 @@ An HTML component shows a web page inside the study, in an iframe. Use it for st
 
 ## Adding an HTML Component
 
-An HTML component has the type `website` and a `path`. The path is either an HTML file relative to the `public` folder or the full URL of an external website:
+An HTML component ([`WebsiteComponent`](../../typedoc/interfaces/WebsiteComponent.md)) has the type `website` and a `path`. The path is either an HTML file relative to the `public` folder or the full URL of an external website:
 
 ```json title="public/demo-html/config.json"
 "external-website": {
@@ -105,9 +105,9 @@ This bar chart from the HTML demo draws the bars it receives and sends the value
 </html>
 ```
 
-Try the [bar chart trial](https://revisit.dev/study/demo-html/reviewer-bar-chart-1) in the HTML demo. The [full demo file](https://github.com/revisit-studies/study/blob/main/public/demo-html/assets/bar-chart-interaction.html) also highlights the selected bar and adapts to dark mode.
+Try the [bar chart trial](https://revisit.dev/study/demo-html/reviewer-bar-chart-1) in the HTML demo. The [React demo](./react.md#sending-data-to-and-from-revisit) draws the same chart as a React component. The [full demo file](https://github.com/revisit-studies/study/blob/main/public/demo-html/assets/bar-chart-interaction.html) also highlights the selected bar and adapts to dark mode.
 
-`Revisit.postAnswers` only fills responses of type `reactive`. Add one whose `id` matches the key the page sends. reVISit shows the latest value below the stimulus, and because responses are required by default, **Next** stays disabled until the page has sent an answer. If participants select **Next** first, they see: “Please finish the embedded activity to continue.”
+`Revisit.postAnswers` only fills responses of type `reactive` ([`ReactiveResponse`](../../typedoc/interfaces/ReactiveResponse.md)). Add one whose `id` matches the key the page sends. ReVISit shows the latest value below the stimulus, and because responses are required by default, **Next** stays disabled until the page has sent an answer. If participants select **Next** first, they see: “Please finish the embedded activity to continue.”
 
 ```json title="public/demo-html/config.json"
 "bar-chart-1": {

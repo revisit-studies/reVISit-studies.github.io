@@ -1,321 +1,223 @@
 # React
 
-React is a popular JavaScript library for building user interfaces, primarily for single-page applications. You can find more details on the official [React documentation](https://react.dev/).
+A React component shows a stimulus you write in [React](https://react.dev/), for example an interactive visualization. ReVISit passes it data from your reVISit Spec, and the component can send answers back. Unlike [HTML components](./html.md), React components are built together with reVISit, so they can use the same libraries, such as Mantine and D3.
 
-Here we will introduce how to create a React stimulus for reVISit studies through two examples.
+## Adding a React Component
 
-**Example 1** is a stimulus from the [graphical perception experiment](https://doi.org/10.1080/01621459.1984.10478080). This example will demonstrate how to pass data from the config file to the stimulus.
+A React component ([`ReactComponent`](../../typedoc/interfaces/ReactComponent.md)) has the type `react-component` and a `path` to a `.tsx` file. Put the file in `src/public/your-study/assets/`; the `path` is relative to `src/public/`, not to `public/`:
 
-**Example 2** is a Stroop color experiment. This example will demonstrate how to retrieve user answers from the React component using the `reactive` response type.
+```json title="public/demo-react/config.json"
+"bar-chart-1": {
+  "type": "react-component",
+  "path": "demo-react/assets/BarChart.tsx",
+  "response": []
+}
+```
 
-For studies using React 19, choose compatible React libraries. When adapting older components, check the [React 19 upgrade guide](https://react.dev/blog/2024/04/25/react-19-upgrade-guide) and the [Mantine compatibility notes](../appearance/applying-style.md#styling-custom-react-components).
+:::note[Why `src/public/` and not `public/`?]
+Files in `public/` are served to the browser as they are, so they can't contain TypeScript or JSX. React components are code that has to be compiled with the rest of reVISit. When reVISit builds, it compiles every script in `src/public/` and loads each one only when a study needs it. That's also why your component can import React, Mantine, D3, and reVISit's types like any other part of the app. Your reVISit Spec and other files, such as images and Markdown, stay in `public/`.
+:::
 
-For values that change across trials, a React stimulus receives the `globalVariables` prop and can register an updater with `registerGlobalStoreUpdater`. See [Global Variables](../sequences/global-variables.md#read-and-update-values-in-react) for a complete example that displays and updates a budget, including Previous and reload behavior.
+If reVISit can't find the file, the parser reports an **Unresolved path** error before the study starts; see [Unresolved React Component Paths](../testing/parser-errors.md#unresolved-react-component-paths).
 
-## Example 1: Graphical Perception Experiment
+The file's default export is the component. ReVISit passes it these props, described by the [`StimulusParams`](https://github.com/revisit-studies/study/blob/main/src/store/types.ts) type:
 
-The React component stimulus should be put into the `src/public/your-exp-name/assets` folder. As stated in other tutorials, we suggest always making an `assets` directory inside your experiment directory for the best organization possible. In our example, we name the experiment “example-cleveland,” so we put this code into `src/public/example-cleveland/assets/BarChart.tsx`. Please replace it with another experiment name.
+| Prop | What it's for |
+| --- | --- |
+| `parameters` | The component's `parameters` from the reVISit Spec. |
+| `setAnswer` | Sends answers to reVISit. |
+| `answers` | The participant's answers so far. |
+| `globalVariables`, `registerGlobalStoreUpdater` | Read and update [global variables](../sequences/global-variables.md#read-and-update-values-in-react). |
+| `useTrrack`, `provenanceState` | Record interactions and show replayed states; see [Provenance Tracking](../recording/provenance-tracking.md#react-stimuli). |
+| `factorDefinitions` | The study's [factors](../sequences/factors.md), by name. |
 
-The Study Config `path` is relative to `src/public/`, so the path for that example would be `example-cleveland/assets/BarChart.tsx`. ReVISit verifies this path while parsing the Study Config and reports an **Unresolved path** error if the file is missing or was placed under `public/` instead. See [Parser Errors and Warnings](../testing/parser-errors.md#unresolved-react-component-paths) for troubleshooting.
+## Sending Data to and from reVISit
 
-We have a few reusable components and hooks available in the `src/public/example-cleveland/assets/hooks` and `src/public/example-cleveland/assets/chartcomponents` folders, which are required in this demo. These reusable components and hooks help creating charts using D3.js in React. You may copy them to your own experiment folder.
+A React component exchanges data with reVISit through its props. It takes three steps:
 
-Please note, there is a **“parameters”** prop in the BarChart component. This is used to pass data from the config file to the React component.
-In this example, we pass two data arrays to the BarChart component. One is the data array contains 5 objects, each object has a name and a value. The other is the selectedIndices array, which contains the indices of the data array that we want to highlight with dots.
+1. Put the component in `src/public/` and point the `path` to it.
+2. Read the component's `parameters` from the `parameters` prop.
+3. Send answers with `setAnswer`.
 
-```ts title="src/public/example-cleveland/assets/BarChart.tsx"
+As an example, the React demo shows a bar chart. Each trial passes in different bars, and participants answer by clicking one of them:
+
+![The React demo's bar chart with eight bars, one of them negative, colored from dark red to steel blue](./img/react-bar-chart.png)
+
+The component draws the bars it receives and sends the value of the clicked bar back as the answer. It's the same chart as in the [HTML demo](./html.md#sending-data-to-and-from-revisit), so you can compare both approaches:
+
+```tsx title="src/public/demo-react/assets/BarChart.tsx"
+import { useState } from 'react';
 import * as d3 from 'd3';
-import { useChartDimensions } from './hooks/useChartDimensions';
-import { Bars } from './chartcomponents/Bars';
-import { NumericAxisV } from './chartcomponents/NumericAxisV';
-import { OrdinalAxisHWithDotMarks } from './chartcomponents/OrdinalAxisHWithDotMarks';
+import { StimulusParams } from '../../../store/types';
 
-// Chart dimensions
-const chartSettings = {
-  marginBottom: 40,
-  marginLeft: 40,
-  marginTop: 15,
-  marginRight: 15,
-  width: 400,
-  height: 400,
-};
+// 1. React stimuli live in src/public/. The config's "path" is relative to that folder, so this
+// file, src/public/demo-react/assets/BarChart.tsx, is "demo-react/assets/BarChart.tsx" there.
 
-// This React component renders a bar chart with 5 bars and 2 of them highlighted by dots.
-// The data value comes from the config file and pass to this component by parameters.
-function BarChart({ parameters }: { parameters: any }) {
-  const tickLength = 6;
-  const [ref, dms] = useChartDimensions(chartSettings);
+// The shape of this component's "parameters" in the study config.
+interface BarChartParams {
+  barData: number[];
+}
 
-    // Define axis scales
-    // Data comes from parameters is used here
-  const xScale = d3
-    .scaleBand()
-    .domain(parameters.data.map((d: { name: any }) => d.name))
-    .range([0, dms.boundedWidth])
-    .padding(0.2);
+// Must match the id of a response with "type": "reactive" in the study config.
+const RESPONSE_ID = 'selected-bar';
 
-  const yScale = d3
-    .scaleLinear()
-    .domain([100, 0])
-    .range([0, dms.boundedHeight]);
+const width = 750;
+const height = 400;
+const padding = 25;
 
-  // Define ticks
-  const yAxisTickFilter = (ticks: any[]) => ticks.filter((t, i) => i === 0 || i === ticks.length - 1);
+function BarChart({ parameters, setAnswer }: StimulusParams<BarChartParams>) {
+  // 2. Receive the component's "parameters" from the study config. That is how one
+  // component serves several trials with different data.
+  const { barData } = parameters;
+  const [selected, setSelected] = useState<number | null>(null);
 
-  // selectedIndices is used here to draw dots on the x-axis
-  const xAxisTickFilter = (ticks: any[]) => ticks.filter((t, i) => parameters.selectedIndices.includes(i));
+  const extent = d3.max(barData, Math.abs) ?? 1;
+  const xScale = d3.scaleLinear()
+    .domain([Math.min(0, d3.min(barData) ?? 0), Math.max(0, d3.max(barData) ?? 0)])
+    .range([0, width])
+    .nice();
+  const yScale = d3.scaleBand<number>()
+    .domain(d3.range(barData.length))
+    .range([0, height])
+    .padding(0.15);
+  const formatTick = xScale.tickFormat();
+  const color = d3.scaleLinear<string>()
+    .domain([-extent, 0, extent])
+    .range(['darkred', 'lightgray', 'steelblue']);
+
+  const selectBar = (index: number) => {
+    setSelected(index);
+    // 3. Send the clicked value to reVISit as the answer. Call it as often as you like:
+    // the last value counts, reVISit shows it below the chart, and Next unlocks.
+    setAnswer({ status: true, answers: { [RESPONSE_ID]: barData[index] } });
+  };
 
   return (
-    <div className="Chart__wrapper" ref={ref} style={{ height: 400 }}>
-      <svg width={dms.width} height={dms.height}>
-        <g
-          transform={`translate(${[dms.marginLeft, dms.marginTop].join(',')})`}
-        >
-          <g
-            transform={`translate(${[tickLength, dms.boundedHeight].join(
-              ',',
-            )})`}
-          >
-            <OrdinalAxisHWithDotMarks
-              domain={xScale.domain()}
-              range={xScale.range()}
-              withTick
-              tickLen={0}
-              tickFilter={xAxisTickFilter}
-            />
-          </g>
-          <g transform={`translate(${[0, 0].join(',')})`}>
-            <NumericAxisV
-              domain={yScale.domain()}
-              range={yScale.range()}
-              withTick
-              tickLen={tickLength}
-              tickFilter={yAxisTickFilter}
-            />
-          </g>
-          <g transform={`translate(${[0, 0].join(',')})`}>
-            <Bars
-              data={parameters.data}
-              xScale={xScale}
-              yScale={yScale}
-              height={dms.boundedHeight}
-            />
-          </g>
+    <svg
+      viewBox={`0 0 ${width + 2 * padding} ${height + 2 * padding}`}
+      style={{ display: 'block', width: '100%', maxWidth: width + 2 * padding }}
+    >
+      <g transform={`translate(${padding},${padding})`}>
+        {barData.map((value, index) => (
+          <rect
+            key={index}
+            className="bar"
+            x={xScale(Math.min(0, value))}
+            y={yScale(index)}
+            width={Math.abs(xScale(value) - xScale(0))}
+            height={yScale.bandwidth()}
+            fill={color(value)}
+            stroke={selected === index ? 'currentColor' : 'none'}
+            strokeWidth={2}
+            style={{ cursor: 'pointer' }}
+            onClick={() => selectBar(index)}
+          />
+        ))}
+        <g transform={`translate(0,${height})`}>
+          <line x1={0} x2={width} stroke="currentColor" />
+          {xScale.ticks().map((tick) => (
+            <g key={tick} transform={`translate(${xScale(tick)},0)`}>
+              <line y2={6} stroke="currentColor" />
+              <text y={20} textAnchor="middle" fontSize={10} fill="currentColor">{formatTick(tick)}</text>
+            </g>
+          ))}
         </g>
-      </svg>
-    </div>
+      </g>
+    </svg>
   );
 }
 
 export default BarChart;
 ```
 
-In the config file, we will set parameters for the BarChart component.
-The parameters contain data and selectedIndices. Both are decoded in the above code and used to create the stimulus.
+Try the [bar chart trial](https://revisit.dev/study/demo-react/reviewer-bar-chart-1) in the React demo.
 
-The parameters are an object; you can change the format to suit your needs.
+`setAnswer` takes two values:
 
-```json title="public/example-cleveland/config.json"
-"barChart": {
-  "meta": {
-    "difficulty": 5,
-    "chart": "Bar"
-  },
-  "description": "A chart with correct answer of 0.66",
-  "instruction": "Two values are marked with dots. \n\nWhat percentage do you believe the smaller value represents relative to the larger value?",
+- `answers` holds the values. Each key must match the `id` of a response with the type `reactive` ([`ReactiveResponse`](../../typedoc/interfaces/ReactiveResponse.md)). ReVISit shows the latest value below the stimulus.
+- `status` says whether the answer is complete. Because responses are required by default, **Next** stays disabled until the component reports `status: true`. If participants select **Next** first, they see: “Please complete the stimulus interaction to continue.”
+
+```json title="public/demo-react/config.json"
+"bar-chart-1": {
   "type": "react-component",
-  "path": "example-cleveland/assets/BarChart.tsx",
+  "path": "demo-react/assets/BarChart.tsx",
+  "instruction": "Click on the largest bar.",
+  "instructionLocation": "aboveStimulus",
+  "parameters": {
+    "barData": [0.32, 0.01, 1.2, 1.3, 0.82, 0.4, 0.3]
+  },
   "response": [
     {
-      "id": "barChartAnswer",
-      "prompt": "Your answer (1-100):",
-      "required": true,
+      "id": "selected-bar",
+      "prompt": "Your selected answer:",
       "location": "belowStimulus",
-      "type": "numerical",
-      "min": 1,
-      "max": 100
+      "type": "reactive"
     }
   ],
-  "parameters": {
-    "data": [
+  "correctAnswer": [
+    { "id": "selected-bar", "answer": 1.3 }
+  ]
+}
+```
+
+A reactive response can have a [correct answer](../responses/answers-trainings.md) like any other response. To require a particular value before participants can continue, use `requiredValue`; see [Requiring a Specific Answer](../responses/validation-and-conditional-questions.md#from-a-stimulus). You can also add regular questions to the same component, as in the [second bar chart trial](https://revisit.dev/study/demo-react/reviewer-bar-chart-2), which adds a radio question below the chart.
+
+## Reusing the Component Across Trials
+
+Because the chart reads its data from `parameters`, one component can serve many trials. Put the shared settings in a [base component](../../getting-started/how-does-it-work.md#base-components-and-inheritance) and give each trial only its own instruction and data:
+
+```json title="public/demo-react/config.json"
+"baseComponents": {
+  "bar-chart": {
+    "type": "react-component",
+    "path": "demo-react/assets/BarChart.tsx",
+    "instructionLocation": "aboveStimulus",
+    "response": [
       {
-        "name": "A",
-        "value": "30"
-      },
-      {
-        "name": "B",
-        "value": "40"
-      },
-      {
-        "name": "C",
-        "value": "50"
-      },
-      {
-        "name": "D",
-        "value": "40"
-      },
-      {
-        "name": "E",
-        "value": "60"
+        "id": "selected-bar",
+        "prompt": "Your selected answer:",
+        "location": "belowStimulus",
+        "type": "reactive"
       }
-    ],
-    "selectedIndices": [
-      1,
-      4
     ]
   }
-}
-```
-
-![Bar charts created with React component](./img/react-stimulus-cleveland.png)
-
-## Example 2: Stroop Color Experiment (with `reactive` response)
-
-When building experiments with React, we can allow users to interact with a component to answer questions. In this example, we will build a Stroop color test using a React component and a reactive response type.
-In the Stroop color test, you are required to identify the color of the word, not what the word says. For example, for the word RED printed in blue ink, you should type 'BLUE.' The text content and text color are passed from the config file through `parameters`.
-
-The component uses:
-- `parameters` for trial-specific values (`displayText`, `textColor`, `taskid`)
-- `setAnswer` to send typed responses to reVISit
-- `reactive` response in config
-
-Set `"required": true` on a `reactive` response when the Participant must interact with the stimulus before continuing. If they select **Next** first, ReVISit shows: “Please complete the stimulus interaction to continue.”
-
-To require a particular answer from the stimulus, add `requiredValue` to the reactive response. Use `requiredLabel` for the readable name shown in its validation message. See [Requiring a Value from a Stimulus](../responses/validation-and-conditional-questions.md#from-a-stimulus) for an example and matching rules.
-
-We will use `demo-react-trrack` as the experiment name. Create the React stimulus file in `src/public/demo-react-trrack/assets/`.
-
-```ts title="src/public/demo-react-trrack/assets/DemoReactTrrack.tsx"
-import { useCallback, useState } from 'react';
-import {
-  Box, Center, Stack, Text, TextInput,
-} from '@mantine/core';
-import { StimulusParams } from '../../../store/types';
-
-/** Trial parameters from config: displayText and textColor */
-interface StroopTrialParams {
-  displayText?: string;
-  textColor?: string;
-}
-
-/** Normalize input to uppercase for consistent answers */
-const toCapped = (value: string) => value.toUpperCase();
-
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-function StroopColorTask({ parameters, setAnswer }: StimulusParams<any>) {
-  const { taskid } = parameters;
-  const { displayText = '', textColor = 'black' } = parameters as StroopTrialParams;
-
-  const [responseText, setResponseText] = useState('');
-
-  // Update local state and pass to reVISit
-  const updateAnswer = useCallback((value: string) => {
-    setResponseText(value);
-    setAnswer({
-      status: value.trim().length > 0,
-      answers: { [taskid]: value },
-    });
-  }, [setAnswer, taskid]);
-
-  return (
-    <Stack gap="xl" style={{ maxWidth: 520, margin: '0 auto' }}>
-      {/* Display the Stroop word in the configured color */}
-      <Center>
-        <Box>
-          <Text fw={700} size="2rem" style={{ color: textColor }}>
-            {displayText}
-          </Text>
-        </Box>
-      </Center>
-      {/* Text input for participant's color response */}
-      <Center>
-        <TextInput
-          value={responseText}
-          onChange={(event) => {
-            const value = toCapped(event.currentTarget.value);
-            updateAnswer(value);
-          }}
-        />
-      </Center>
-    </Stack>
-  );
-}
-
-export default StroopColorTask;
-```
-
-Below is a Study Config excerpt with two Stroop trials. Keep your existing `$schema`, `studyMetadata`, and `uiConfig` fields, and set `uiConfig.withSidebar` to `true` so the Next button is visible. Each trial passes `displayText` (the word shown) and `textColor` (the color of the text) via `parameters`. The `reactive` response type receives the typed answer from the component.
-
-```json title="public/demo-react-trrack/config.json"
-{
-  "baseComponents": {
-    "trial": {
-      "description": "identify the text color in a Stroop trial",
-      "instruction": "In this experiment you are required to say the color of the word, not what the word says. For example, for the word, RED, you should say \"Blue.\"",
-      "type": "react-component",
-      "path": "demo-react-trrack/assets/DemoReactTrrack.tsx",
-      "parameters": {
-        "taskid": "stroopAnswer"
-      },
-      "nextButtonLocation": "sidebar",
-      "response": [
-        {
-          "id": "stroopAnswer",
-          "prompt": "Your typed Stroop color response",
-          "location": "sidebar",
-          "type": "reactive"
-        }
-      ]
-    }
+},
+"components": {
+  "bar-chart-1": {
+    "baseComponent": "bar-chart",
+    "instruction": "Click on the largest bar.",
+    "parameters": { "barData": [0.32, 0.01, 1.2, 1.3, 0.82, 0.4, 0.3] }
   },
-  "components": {
-    "trial-red-blue": {
-      "baseComponent": "trial",
-      "parameters": {
-        "displayText": "RED",
-        "textColor": "blue"
-      }
-    },
-    "trial-green-pink": {
-      "baseComponent": "trial",
-      "parameters": {
-        "displayText": "GREEN",
-        "textColor": "pink"
-      }
-    }
-  },
-  "sequence": {
-    "order": "fixed",
-    "components": ["trial-red-blue", "trial-green-pink"]
+  "bar-chart-2": {
+    "baseComponent": "bar-chart",
+    "instruction": "Click on the smallest bar.",
+    "parameters": { "barData": [1.2, 1.2, 1.2, 1.3, 0.82, 0.4, -0.3, 0.3] }
   }
 }
 ```
 
-### Adding provenance tracking
+With [factors](../sequences/factors.md), the trials and their parameters can also be generated instead of listed by hand.
 
-To record user interactions and enable replay, use the managed `useTrrack` function supplied in `StimulusParams`. Create a Trrack registry and actions, then call `useTrrack({ registry, initialState })` at the component's top level. Do not import a ReVISit hook.
+## More
 
-ReVISit records the initial state plus apply, undo, redo, and other traversals automatically. Continue to use `setAnswer` for answers without passing `provenanceGraph`, and use `provenanceState` to render the restored stimulus state during replay.
-
-Existing manual `provenanceGraph` integrations remain supported, but are deprecated for new studies.
-
-For a full walkthrough, see the [Provenance Tracking](../recording/provenance-tracking.md) tutorial.
+- **Provenance:** to record interactions and replay them, create a Trrack instance with the `useTrrack` prop. ReVISit then records every change automatically, and `provenanceState` holds the state to show during replay. The [React Stroop demo](https://revisit.dev/study/demo-react-trrack/) shows this; see [Provenance Tracking](../recording/provenance-tracking.md#react-stimuli).
+- **Global variables:** read values that change during the study from `globalVariables`, and propose updates with `registerGlobalStoreUpdater`. See [Read and Update Values in React](../sequences/global-variables.md#read-and-update-values-in-react).
+- **A larger example:** the [graphical perception study](https://revisit.dev/study/example-cleveland/) uses React components for bar, pie, stacked bar, and bubble charts, with shared helper components for axes and marks.
+- **Libraries and styling:** reVISit uses React 19, so use libraries that support it. When adapting older components, see the [React 19 upgrade guide](https://react.dev/blog/2024/04/25/react-19-upgrade-guide). For Mantine and styles, see [Styling Custom React Components](../appearance/applying-style.md#styling-custom-react-components).
 
 import StructuredLinks from '@site/src/components/StructuredLinks/StructuredLinks.tsx';
 
 <StructuredLinks
   demoLinks={[
-    {name: "Graphical Perception Demo", url: "https://revisit.dev/study/example-cleveland/"},
-    {name: "React Stroop Demo", url: "https://revisit.dev/study/demo-react-trrack/"}
+    {name: "React Demo", url: "https://revisit.dev/study/demo-react/"}
   ]}
   codeLinks={[
-    {name: "Graphical Perception Code", url: "https://github.com/revisit-studies/study/tree/main/public/example-cleveland"},
-    {name: "React Stroop Code", url: "https://github.com/revisit-studies/study/tree/main/public/demo-react-trrack"}
+    {name: "React Demo Code", url: "https://github.com/revisit-studies/study/tree/main/src/public/demo-react"}
   ]}
   referenceLinks={[
+    {name: "ReactComponent", url: "../../../typedoc/interfaces/ReactComponent/"},
+    {name: "ReactiveResponse", url: "../../../typedoc/interfaces/ReactiveResponse/"},
     {name: "React", url: "https://react.dev/"},
-    {name: "ReactComponent", url: "../../../typedoc/interfaces/ReactComponent"},
-    {name: "ReactiveResponse", url: "../../../typedoc/interfaces/ReactiveResponse"},
-    {name: "Provenance Tracking", url: "../../recording/provenance-tracking"}
+    {name: "D3.js", url: "https://d3js.org/"}
   ]}
 />
