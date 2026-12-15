@@ -204,10 +204,10 @@ import StructuredLinks from '@site/src/components/StructuredLinks/StructuredLink
 
 <StructuredLinks
   demoLinks={[
-    {name: "HTML Demo", url: "https://revisit.dev/study/demo-html/"}
+    {name: "Device Restriction Demo", url: "https://revisit.dev/study/test-device-restriction/"}
   ]}
   codeLinks={[
-    {name: "HTML Demo Code", url: "https://github.com/revisit-studies/study/tree/main/public/demo-html"}
+    {name: "Device Restriction Demo Code", url: "https://github.com/revisit-studies/study/tree/main/public/test-device-restriction"}
   ]}
   referenceLinks={[
     {name: "Study Rules", url:"../../../typedoc/interfaces/StudyRules"},
