@@ -1,3 +1,7 @@
+---
+description: Design reVISit studies with forms, HTML, React, Vega, image, and video stimuli, sequences, factors, provenance tracking, screen recording, and libraries.
+---
+
 # Designing Studies
 
 You design a reVISit study in its Study Config, a JSON or YAML file that describes what participants see, how they respond, and in which order. This section explains each part of the Study Config. If you are new to reVISit, start with [How Does It Work?](../getting-started/how-does-it-work.md) for an overview and the [Tutorial](../tutorial/tutorial.md) for a hands-on walkthrough.

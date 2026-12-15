@@ -7,7 +7,7 @@ const baseUrl = process.env.BASE_URL || "/";
 const isPreviewBuild = baseUrl !== "/";
 
 const config: Config = {
-  title: "Home | ReVISit",
+  title: "ReVISit",
   tagline: "reVISit: Reproducible and Powerful Visualization User Studies",
   favicon: "img/logos/favicon.svg",
   // Fallbacks for the SVG favicon: favicon.ico for browsers without SVG favicon
@@ -77,6 +77,9 @@ const config: Config = {
         blog: {
           editUrl:
             "https://github.com/revisit-studies/reVISit-studies.github.io/edit/main/",
+        },
+        sitemap: {
+          lastmod: "date",
         },
 
         theme: {
@@ -210,34 +213,34 @@ const config: Config = {
           html: `
             <div class="footer-wrapper row">
               <a class="col " target="_blank" href="https://vdl.sci.utah.edu/">
-                <img src="/img/logos/vdl-logo-light.svg" class='logo light-theme-display-component'/>
-                <img src="/img/logos/vdl-logo-dark.svg" class='logo dark-theme-display-component'/>
+                <img alt="Visualization Design Lab" src="/img/logos/vdl-logo-light.svg" class='logo light-theme-display-component'/>
+                <img alt="Visualization Design Lab" src="/img/logos/vdl-logo-dark.svg" class='logo dark-theme-display-component'/>
               </a>
               <a class="col " target="_blank" href="https://www.mcnutt.in/#/lab">
-                <img src="/img/logos/havoc-logo-light.png" class='logo light-theme-display-component'/>
-                <img src="/img/logos/havoc-logo-dark.png" class='logo dark-theme-display-component'/>
+                <img alt="HAVOC: Human And Visualization Oriented Computing Lab" src="/img/logos/havoc-logo-light.png" class='logo light-theme-display-component'/>
+                <img alt="HAVOC: Human And Visualization Oriented Computing Lab" src="/img/logos/havoc-logo-dark.png" class='logo dark-theme-display-component'/>
               </a>
               <a class="col " target="_blank" href="https://sci.utah.edu/">
-                <img src="/img/logos/sci-logo-light.svg" class='logo light-theme-display-component'/>
-                <img src="/img/logos/sci-logo-dark.svg" class='logo dark-theme-display-component'/>
+                <img alt="Scientific Computing and Imaging Institute" src="/img/logos/sci-logo-light.svg" class='logo light-theme-display-component'/>
+                <img alt="Scientific Computing and Imaging Institute" src="/img/logos/sci-logo-dark.svg" class='logo dark-theme-display-component'/>
               </a>
               <a class="col " target="_blank" href="https://www.cs.utah.edu/">
-                <img src="/img/logos/ULogo-light.svg" class='logo light-theme-display-component'/>
-                <img src="/img/logos/ULogo-dark.svg" class='logo dark-theme-display-component'/>
+                <img alt="University of Utah School of Computing" src="/img/logos/ULogo-light.svg" class='logo light-theme-display-component'/>
+                <img alt="University of Utah School of Computing" src="/img/logos/ULogo-dark.svg" class='logo dark-theme-display-component'/>
               </a>              
                   <a class="col " target="_blank" href="https://www.tugraz.at/">
-                  <img src="/img/logos/tug_logo.svg" class='logo light-theme-display-component'/>
-                  <img src="/img/logos/tug_logo_dark_background.svg" class='logo dark-theme-display-component'/>       
+                  <img alt="Graz University of Technology" src="/img/logos/tug_logo.svg" class='logo light-theme-display-component'/>
+                  <img alt="Graz University of Technology" src="/img/logos/tug_logo_dark_background.svg" class='logo dark-theme-display-component'/>
               </a>
               <a class="col " target="_blank" href="http://web.cs.wpi.edu/~ltharrison/">
-                <img src="/img/logos/view-logo-light.svg" class='logo light-theme-display-component'/>
-                <img src="/img/logos/view-logo-dark.svg" class='logo dark-theme-display-component'/>
+                <img alt="VIEW Lab, Worcester Polytechnic Institute" src="/img/logos/view-logo-light.svg" class='logo light-theme-display-component'/>
+                <img alt="VIEW Lab, Worcester Polytechnic Institute" src="/img/logos/view-logo-dark.svg" class='logo dark-theme-display-component'/>
               </a>
               <a class="col " target="_blank" href="https://www.wpi.edu/">
-                <img src="/img/logos/wpi.png" class='logo'/>
+                <img alt="Worcester Polytechnic Institute" src="/img/logos/wpi.png" class='logo'/>
               </a>
               <a class="col " target="_blank" href="https://www.nsf.gov/">
-                <img src="/img/logos/nsf.png" class='logo'/>
+                <img alt="U.S. National Science Foundation" src="/img/logos/nsf.png" class='logo'/>
               </a>
             </div>
           `,
