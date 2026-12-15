@@ -42,5 +42,10 @@ Current and Next docs
 Typedoc
 Typedoc is built from the app for every release and included as reference material so you don't need to add that to this repo. Assume it will be handled, but state your assumption.
 
+Moving published docs pages
+- When moving or renaming a published page, add an explicit redirect in `scripts/legacyDocsRedirects.mjs` in the same change. Preserve existing heading anchors where possible.
+- Verify that the old Current URL still serves its page before promotion and redirects to the equivalent page after promotion. Check that existing deep links still reach the intended section.
+- Keep existing links in the study repo when the redirect preserves their destination. Update a study link when it should point to a different page or section.
+
 Retiring docs versions
 - When removing a version from `versions.json`, update `scripts/legacyDocsRedirects.mjs` in the same PR. Record the retired version and its retained replacement, compare the old published routes with the replacement, and add explicit redirects for moved pages with verified equivalents. Update any existing redirects that point into the version being removed. Verify the version entry and representative deep links in production and preview builds.
