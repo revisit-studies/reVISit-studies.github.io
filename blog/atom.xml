@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://revisit.dev/blog/</id>
-    <title>Home | ReVISit Blog</title>
+    <title>ReVISit Blog</title>
     <updated>2026-12-10T00:00:00.000Z</updated>
     <generator>https://github.com/jpmonette/feed</generator>
     <link rel="alternate" href="https://revisit.dev/blog/"/>
-    <subtitle>Home | ReVISit Blog</subtitle>
+    <subtitle>ReVISit Blog</subtitle>
     <icon>https://revisit.dev/img/logos/favicon.svg</icon>
     <entry>
         <title type="html"><![CDATA[ReVISit 3.0: Factors, Templating, Global Variables, Forms, Styling, and More!]]></title>

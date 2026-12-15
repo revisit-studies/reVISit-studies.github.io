@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/">
     <channel>
-        <title>Home | ReVISit Blog</title>
+        <title>ReVISit Blog</title>
         <link>https://revisit.dev/blog/</link>
-        <description>Home | ReVISit Blog</description>
+        <description>ReVISit Blog</description>
         <lastBuildDate>Thu, 10 Dec 2026 00:00:00 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>https://github.com/jpmonette/feed</generator>
