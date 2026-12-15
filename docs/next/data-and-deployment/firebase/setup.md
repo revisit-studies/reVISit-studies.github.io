@@ -123,7 +123,7 @@ If you plan to use [Think Aloud](../../designing-studies/recording/recording-aud
 Once the extension is configured for your project, it will automatically transcribe uploaded audio files. This is the setup reVISit expects when you want transcripts to appear in analysis and export workflows.
 
 :::warning
-The Speech-to-Text extension requires the **Blaze** plan and uses billable Google Cloud services. In addition, **Firebase Extensions is being sunset on March 31, 2027**: existing instances will continue running, but can no longer be managed through Firebase afterward. See the [Firebase Extensions FAQ](https://firebase.google.com/docs/extensions/faq-and-troubleshooting).
+The Speech-to-Text extension requires the **Blaze** plan and uses billable Google Cloud services. If you use this extension, [migrate or export its configuration](https://firebase.google.com/docs/extensions/users/migrate) **before March 31, 2027**, when Firebase Extensions shuts down. Existing functions will continue running. After shutdown, Firebase will remove configuration export and extension management from its console and CLI. See the [Firebase Extensions FAQ](https://firebase.google.com/docs/extensions/faq-and-troubleshooting).
 :::
 
 ## Adding an App to the Firebase Project
@@ -206,9 +206,9 @@ VITE_STORAGE_ENGINE="firebase"
 VITE_RECAPTCHA_ENTERPRISE_SITE_KEY="your-enterprise-site-key"
 ```
 
-A nonempty `VITE_RECAPTCHA_ENTERPRISE_SITE_KEY` selects Enterprise. When it is empty or unset, reVISit keeps the v3 provider and its existing `VITE_RECAPTCHAV3TOKEN` site key. reVISit enables automatic App Check token refresh for both providers; you do not need to add a refresh timer or load a reCAPTCHA script yourself.
+A deployed build with a nonempty `VITE_RECAPTCHA_ENTERPRISE_SITE_KEY` uses Enterprise. When it is empty or unset, reVISit keeps the v3 provider and its existing `VITE_RECAPTCHAV3TOKEN` site key. reVISit enables automatic App Check token refresh for both providers; you do not need to add a refresh timer or load a reCAPTCHA script yourself.
 
-The supplied **Deploy To GitHub Pages** workflow reads the Enterprise site key from `.env`. It does not require a GitHub repository variable for App Check. If you fork the study repository, replace its checked-in key with one configured for your own domain. For other hosting services, supply `VITE_RECAPTCHA_ENTERPRISE_SITE_KEY` in the build environment or `.env`.
+The **Deploy To GitHub Pages** workflow supplies the Enterprise key in the build environment for the upstream ReVISit Firebase deployments on `main` and `dev`. Forks using the supplied workflow can set their own key in `.env`. Use a key configured for your domain. For other hosting services, supply the key in the build environment or `.env`; build environment values take precedence.
 
 A deployed study that still uses reVISit's default Firebase project shows a [warning](../../designing-studies/testing/parser-errors.md#default-firebase-or-supabase-project).
 
@@ -225,9 +225,9 @@ A page loading or an upload succeeding does not by itself prove App Check is wor
 Keep your existing v3 key and registration while adding Fraud Defense to the **same Firebase Web app**. Both providers can remain registered at the same time. New and existing sessions built with v3 can continue using v3 while a newer deployment uses Enterprise.
 
 1. Create and register the Enterprise key as described above, without removing v3 or changing enforcement settings.
-2. Set `VITE_RECAPTCHA_ENTERPRISE_SITE_KEY` in `.env` on your development branch and deploy a preview or `dev` first. The existing `main` branch keeps using v3 until you release the change. Previews and development builds may share the production database, so use an example study rather than an active study collecting participant data.
-3. Verify token exchange, response saving, uploads, and refresh before merging the development branch into `main`. The release carries the `.env` setting into production, so new clients will then use Enterprise.
-4. Preserve both registrations for older deployments and open browser sessions. To return new clients to v3, clear the Enterprise setting used by that build and rebuild/redeploy. Leave the legacy v3 key configured for this rollback, and keep Enterprise registered for sessions already using it.
+2. Set `VITE_RECAPTCHA_ENTERPRISE_SITE_KEY` for your preview build and deploy it first. Your existing production deployment keeps using v3 until you rebuild and redeploy it with an Enterprise key. Previews and development builds may share the production database, so use an example study rather than an active study collecting participant data.
+3. Verify token exchange, response saving, uploads, and refresh before rebuilding and redeploying production with `VITE_RECAPTCHA_ENTERPRISE_SITE_KEY` set.
+4. Preserve both registrations for older deployments and open browser sessions. To return new clients to v3, remove the Enterprise key from the build configuration, including any workflow override, then rebuild and redeploy. Leave the legacy v3 key configured for this rollback, and keep Enterprise registered for sessions already using it.
 
 Google's [migration of Classic keys to Google Cloud](https://docs.cloud.google.com/recaptcha/docs/migration-overview) is separate from switching the Firebase provider. It does not, by itself, require changing your reVISit client.
 
@@ -299,6 +299,6 @@ import StructuredLinks from '@site/src/components/StructuredLinks/StructuredLink
         {name: "Firebase Tier Limits", url: "https://cloud.google.com/storage/pricing#cloud-storage-always-free"},
         {name: "Firebase Enterprise App Check", url: "https://firebase.google.com/docs/app-check/web/recaptcha-enterprise-provider"},
         {name: "Google Cloud Fraud Defense", url: "https://console.cloud.google.com/security/recaptcha"},
-        {name: "Deploying to GitHub", url: "../deploying-to-static-website.md"}
+        {name: "Deploying to GitHub", url: "/docs/data-and-deployment/deploying-to-static-website/"}
     ]}
 />
