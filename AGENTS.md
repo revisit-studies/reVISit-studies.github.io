@@ -32,6 +32,9 @@ reVISit Specs are defined in JSON (or YAML) files with schemas. They specify var
 How you should interact with this docs codebase
 You should read docs related to features that you're adding Fore example, if we're adding anew component, read the docs for the other component types. You can run git commands but don't run them unless asked to. Don't interact with GitHub issues or pull requests directly. You should only ever write user facing documentation, we don't host any development/architectural documents in this repo.
 
+GitHub Issues
+When asked to add issues, always add them to the project "Roadmap". If no milestone is specified, put them on "Backlog". For example: `gh issue create --project Roadmap --milestone Backlog`.
+
 Current and Next docs
 - `docs/current` documents the latest study release. `docs/next` documents the study `dev` branch, including unreleased features. Each release archives `docs/current` into `versioned_docs/` and replaces it with `docs/next`.
 - Document unreleased features only in `docs/next`.
