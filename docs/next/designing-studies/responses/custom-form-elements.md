@@ -1,123 +1,218 @@
 # Custom Form Elements
 
-Sometimes, the [form elements](./forms.md) ReVISit provides are not sufficient for your needs. In this case, you can create your own custom form elements in React, using libraries compatible with the React version installed in your study application. You can then include these custom form elements in your Study Config and they will be rendered in the study just like the built-in form elements.
+Sometimes the [form elements](./forms.md) reVISit provides don't fit a task: you might want participants to sketch the trend they expect, sort cards into piles, place a point on a two-dimensional mood grid, mix a color, or [set the hands of a clock](https://revisit.dev/study/demo-custom-form-elements/reviewer-time-match). In that case, you can build your own form element in React and use it in your reVISit Spec like a built-in response. The [Custom Form Elements demo](https://revisit.dev/study/demo-custom-form-elements/) has five examples, which this page uses throughout. The image below shows the demo's color picker: participants match a target color with hue, saturation, and lightness sliders.
 
-This page will walk you through how to create and use custom form elements in your ReVISit study, and show you how to provide custom validation logic for your custom form elements.
+<img src={require('./img/custom-form-elements/hsl-color-picker.png').default} alt="An HSL color picker from the Custom Form Elements demo: a target color swatch above a custom form element with a preview swatch and hue, saturation, and lightness sliders whose tracks show the reachable colors." width="80%" />
 
-If you want to keep a built-in input and only change its validation or scoring, give that response a `path` to a module with named `validate` or `score` exports. See [Validate and score a built-in response](./forms.md#validate-and-score-a-built-in-response); no custom React form element is needed.
+## When to Use a Custom Form Element
 
-## Creating Custom Form Elements
+For a UI element that collects an answer, a custom form element is usually a better choice than building the input into a [React stimulus](../components/react.md) or an [HTML stimulus](../components/html.md) and passing the answer back. In the reVISit Spec, a custom form element is a response in a component's `response` list, not a component of its own, so it can sit next to any stimulus and any built-in question. reVISit treats it like any built-in response:
 
-To create a custom form element, you need to define a React component that follows the structure defined by the `CustomResponseParams` type. This component receives the current response value, metadata about the response itself, optional custom parameters from the study config, the current validation error message if one exists, and a `field` helper for updating and blurring the value. You can then use this component in your study configuration to collect responses from participants. Here's a basic example of a custom form element that collects a color input from participants:
+- **Layout:** it sits with the other questions, wherever the reVISit Spec places it (above or below the stimulus, or in the sidebar), and can show the same prompt, required marker, and error message.
+- **Checking:** `required` blocks an empty answer, and an exported `validate` function can add your own rules.
+- **Grading:** the answer is compared with the correct answer in the reVISit Spec, or graded by an exported `score` function, so it works with correct-answer feedback and training.
+- **Data:** the answer is saved and downloaded with the other answers, and every change is recorded, so replays show the element as the participant used it.
+- **Reuse:** the element is independent of the stimulus, so the same element works across trials and studies, with settings passed in from the reVISit Spec as `parameters`.
 
-```tsx title="ColorPicker.tsx"
+Use a stimulus instead when the answer comes out of interacting with the stimulus itself, such as clicking a bar in a chart.
+
+A custom form element can also bundle inputs that belong together into one answer, such as the number inputs of a points split, so one `validate` function can check them together. If you just need the same questions in many places, each with its own answer, a [base component](../../getting-started/how-does-it-work.md#base-components-and-inheritance) reuses them without code.
+
+If you only want to change how a built-in response is validated or scored, you don't need a custom form element: give the response a `path` to a module that exports `validate` or `score`. See [Custom Validation](./validation-and-conditional-questions.md#custom-validation) and [Custom Scoring](./answers-trainings.md#custom-scoring).
+
+## Creating a Custom Form Element
+
+A custom form element is a React component, the default export of a `.tsx` file under `src/public/`. Its props are described by the [`CustomResponseParams`](https://github.com/revisit-studies/study/blob/main/src/store/types.ts) type:
+
+- `response`: this response's entry from the reVISit Spec, including `prompt`, `secondaryText`, and `required`.
+- `parameters`: the response's `parameters` from the reVISit Spec, for settings such as answer options.
+- `value`: the current answer, or `null` before the participant answers.
+- `error`: the validation message to show, if any.
+- `disabled`: whether the answer can't be changed, for example in a replay.
+- `isAnalysis`: whether the element is shown in a replay or analysis view rather than to a participant.
+- `index` and `enumerateQuestions`: the question number and whether to show it.
+- `field`: call `field.setValue(answer)` to store the answer and `field.onBlur()` when the participant finishes interacting. `field.getInputProps()` returns props for wiring up a native input.
+
+Here are the shape buttons from the demo. Clicking a shape stores its name as the answer:
+
+<img src={require('./img/custom-form-elements/shape-buttons.png').default} alt="Shape buttons from the Custom Form Elements demo: the prompt Click the matching shape above a red triangle, a blue circle, and an orange square." width="392" />
+
+The code, shortened (see the [full code](https://github.com/revisit-studies/study/blob/main/src/public/demo-custom-form-elements/assets/ShapeButtons.tsx)):
+
+```tsx title="src/public/demo-custom-form-elements/assets/ShapeButtons.tsx"
+import { Group, Input, UnstyledButton } from '@mantine/core';
+import { InputLabel } from '../../../components/response/InputLabel';
 import { CustomResponseParams } from '../../../store/types';
 
-type ColorPickerValue = string;
+const SHAPES = [
+  { value: 'triangle', label: 'Triangle', shape: <polygon points="40,8 74,70 6,70" /> },
+  { value: 'circle', label: 'Circle', shape: <circle cx="40" cy="40" r="32" /> },
+  { value: 'square', label: 'Square', shape: <rect x="10" y="10" width="60" height="60" /> },
+];
 
-export default function ColorPicker({
-  response,
-  value,
-  error,
-  disabled,
-  field,
-}: CustomResponseParams<Record<string, unknown>, ColorPickerValue>) {
-  const inputProps = field.getInputProps();
-
+export default function ShapeButtons({
+  response, value, error, disabled, isAnalysis, index, enumerateQuestions, field,
+}: CustomResponseParams<Record<string, never>, string>) {
   return (
-    <>
-      <p>{response.prompt}</p>
-      <input
-        type="color"
-        {...inputProps}
-        value={typeof value === 'string' ? value : '#000000'}
-        disabled={disabled}
-        onChange={(event) => field.setValue(event.currentTarget.value)}
-        onBlur={() => field.onBlur()}
-      />
-      {error && <p>{error}</p>}
-    </>
+    <Input.Wrapper
+      label={<InputLabel prompt={response.prompt} required={response.required !== false} index={index} enumerateQuestions={enumerateQuestions} />}
+      description={response.secondaryText}
+      error={error}
+    >
+      <Group>
+        {SHAPES.map(({ value: shapeValue, label, shape }) => (
+          <UnstyledButton
+            key={shapeValue}
+            aria-label={label}
+            aria-pressed={value === shapeValue}
+            // In replays, stay enabled so the recorded choice isn't greyed out, but ignore clicks.
+            disabled={disabled && !isAnalysis}
+            onClick={() => { if (!disabled) field.setValue(shapeValue); }}
+            onBlur={() => field.onBlur()}
+          >
+            <svg width={80} height={80} viewBox="0 0 80 80" aria-hidden>{shape}</svg>
+          </UnstyledButton>
+        ))}
+      </Group>
+    </Input.Wrapper>
   );
 }
 ```
 
-In this example, the `ColorPicker` component renders an HTML color input. The `getInputProps` function is useful for wiring a native input, while `setValue` updates the stored answer and `onBlur` marks the field as interacted with. For more custom interfaces, you can call `setValue` and `onBlur` directly without relying much on `getInputProps`.
+The first type argument of `CustomResponseParams` is the type of `parameters`, and the second is the answer's type, here a string.
 
-## Using Custom Form Elements in Your Study Config
+## Using a Custom Form Element in Your reVISit Spec
 
-To use your custom form element in your study config, you need to define a response with `type` set to `custom` and provide the path to your custom form element component. Custom responses live inside a component's `response` array, just like built-in response types. Here's how you can include the `ColorPicker` custom form element in your study config:
+Add a response with `type` set to `custom` and a `path` to the component's file. Custom responses live in a component's `response` array, just like built-in responses:
 
-```json
-{
-  "type": "questionnaire",
+```json title="public/demo-custom-form-elements/config.json"
+"shape-pizza": {
+  "type": "image",
+  "path": "demo-custom-form-elements/assets/pizza.svg",
   "response": [
     {
-      "id": "favoriteColor",
-      "prompt": "What is your favorite color?",
+      "id": "shape",
+      "prompt": "Click the matching shape.",
       "location": "belowStimulus",
       "type": "custom",
-      "path": "my-study/assets/ColorPicker.tsx",
-      "default": "#ff0000"
+      "path": "demo-custom-form-elements/assets/ShapeButtons.tsx"
+    }
+  ],
+  "correctAnswer": [
+    {
+      "id": "shape",
+      "answer": "triangle"
     }
   ]
 }
 ```
 
+Try the [shape trial](https://revisit.dev/study/demo-custom-form-elements/reviewer-shape-pizza) in the demo. The same trial also has a second custom response, a 5-point [rating slider](https://github.com/revisit-studies/study/blob/main/src/public/demo-custom-form-elements/assets/SmileySlider.tsx) whose thumb is a face; one component can hold several responses, custom or built-in.
+
 :::note[Note]
-The path here is relative to the `src/public` directory of the ReVISit app, not the `public` directory used for most other study assets. You can place your custom form element component anywhere under `src/public`. We recommend that you follow the same folder structure that we suggest in the [react stimulus docs](../components/react.md) for your custom form elements.
+The path here is relative to the `src/public` directory of the reVISit app, not the `public` directory used for most other study assets: the file `src/public/demo-custom-form-elements/assets/ShapeButtons.tsx` is `demo-custom-form-elements/assets/ShapeButtons.tsx` in the reVISit Spec. You can place your custom form element anywhere under `src/public`. We recommend the same folder structure that we suggest in the [React stimulus docs](../components/react.md).
 :::
 
 :::note[JSON-serializable values]
-Custom response values must be JSON-serializable. This applies both to the values you store through `field.setValue(...)` and to any `default` value you define in the study config. Strings, numbers, booleans, `null`, arrays, and plain objects are supported.
+Custom response values must be JSON-serializable. This applies both to the values you store through `field.setValue(...)` and to any `default` value you define in the reVISit Spec. Strings, numbers, booleans, `null`, arrays, and plain objects are supported.
 :::
 
-## Custom Validation Logic for Custom Form Elements
+## Matching the Built-in Look
 
-Custom validation logic can be added to your custom form elements by defining a validation function that checks the response value and returns an error message if the value is invalid. The validation controls whether the participant can submit their response or not. The `validate` function receives the current value, the full set of response values for the component, and the current response config, so it can validate against sibling answers or `response.parameters`. Here's an example of how you can add custom validation logic to the `ColorPicker` component:
+reVISit renders a custom form element as it is: it doesn't add a prompt, required marker, or error message around it. To look like the built-in responses, wrap the element in Mantine's `Input.Wrapper` with reVISit's `InputLabel`, as the shape buttons above do. `InputLabel` shows the prompt, the required marker, and the question number if the study numbers its questions; `Input.Wrapper` shows the secondary text and the validation error.
 
-```tsx title="ColorPickerWithValidation.tsx"
-import { CustomResponseParams, CustomResponseValidate } from '../../../store/types';
+## Custom Validation
 
-type ColorPickerValue = string;
+To check an answer before the participant continues, export a function called `validate` from the same file as the component. It receives the current value, the answers to all responses in the component, and the response's config, so it can check against other answers or `response.parameters`. It returns an error message, or `null` if the answer is valid. The demo's points split checks several inputs together: the points must add up to the total set in `parameters`. Until they do, the running total shows how many points are assigned:
 
-export default function ColorPicker({
-  response,
-  value,
-  error,
-  disabled,
-  field,
-}: CustomResponseParams<Record<string, unknown>, ColorPickerValue>) {
-  const inputProps = field.getInputProps();
+<img src={require('./img/custom-form-elements/points-split.png').default} alt="Points split from the Custom Form Elements demo: the question How much does each of these affect how much you trust a chart, with number inputs and bars for Data source, Design, Author, and Topic, and the running total 65 of 100 points assigned." width="530" />
 
-  return (
-    <>
-      <p>{response.prompt}</p>
-      <input
-        type="color"
-        {...inputProps}
-        value={typeof value === 'string' ? value : '#000000'}
-        disabled={disabled}
-        onChange={(event) => field.setValue(event.currentTarget.value)}
-        onBlur={() => field.onBlur()}
-      />
-      {error && <p>{error}</p>}
-    </>
-  );
-}
+Its `validate` function, simplified (see the [full code](https://github.com/revisit-studies/study/blob/main/src/public/demo-custom-form-elements/assets/PointsSplit.tsx)):
 
-export const validate: CustomResponseValidate<ColorPickerValue> = (value, _values, response) => {
-  if (typeof value !== 'string' || !value) {
-    return `Please select a color for "${response.prompt}".`;
-  }
+```tsx title="src/public/demo-custom-form-elements/assets/PointsSplit.tsx"
+import { CustomResponseValidate } from '../../../store/types';
 
+export const validate: CustomResponseValidate = (value, _values, response) => {
+  const total = typeof response.parameters?.total === 'number' ? response.parameters.total : 100;
+  const points = value && typeof value === 'object' && !Array.isArray(value) ? Object.values(value) : [];
+  const assigned = points.reduce<number>((sum, p) => sum + (typeof p === 'number' ? p : 0), 0);
+
+  if (assigned < total) return `Assign all ${total} points: ${total - assigned} left.`;
+  if (assigned > total) return `Remove ${assigned - total} points: the total is ${assigned}.`;
   return null;
 };
 ```
 
-In this example, we supplied a `validate` function that checks if a color has been selected. If no color is selected, it returns an error message prompting the participant to select a color. If a color is selected, it returns `null`, indicating that the response is valid. The function must be called `validate` and must be exported from the same file as the custom form element component.
+When a participant selects **Next**, validation runs for custom form elements as well as built-in responses. If `validate` returns an error, reVISit keeps the participant on the component and passes the message to the element as `error`. The error doesn't appear until the participant tries to continue.
 
-When a Participant selects **Next**, validation runs for custom form elements as well as built-in responses. If the custom `validate` function returns an error, ReVISit keeps the Participant on the component and passes the message through the `error` parameter so the custom element can display it. The error does not appear until the Participant attempts to continue.
+Try the [points split trial](https://revisit.dev/study/demo-custom-form-elements/reviewer-points-split) in the demo: assign fewer than 100 points and select **Next**.
 
-## Provenance tracking for custom form elements
+## Custom Scoring
 
-Since custom form elements are hooked into the same response system as built-in form elements, their answers participate in the standard saving and provenance flow. To keep the stored answer in sync, update values through `field.setValue(...)`. Call `field.onBlur()` when the user finishes interacting with the element so validation and touched-state behavior work as expected.
+Without a `score` function, reVISit grades a custom response by comparing its answer with the correct answer in the reVISit Spec, as with the shape buttons above. For answers that can be partly right, export a `score` function from the same file. It receives the answer and the correct answer and returns a score from `0` to `1`. The demo's HSL color picker stores a color such as `{ "h": 28, "s": 85, "l": 55 }` and scores it by how close it is to the target color. Its `score` function, simplified (see the [full code](https://github.com/revisit-studies/study/blob/main/src/public/demo-custom-form-elements/assets/HslColorPicker.tsx)):
+
+```tsx title="src/public/demo-custom-form-elements/assets/HslColorPicker.tsx"
+import { hsl } from 'd3';
+import { CustomResponseScore } from '../../../store/types';
+
+type HslValue = { h: number; s: number; l: number };
+
+export const score: CustomResponseScore<HslValue> = (value, _values, _response, expected) => {
+  if (!value || !expected) return null;
+  const goal = expected as HslValue;
+  const picked = hsl(value.h, value.s / 100, value.l / 100).rgb();
+  const target = hsl(goal.h, goal.s / 100, goal.l / 100).rgb();
+  // The distance between the two colors, from 0 (the same) to 1 (black and white).
+  const distance = Math.hypot(picked.r - target.r, picked.g - target.g, picked.b - target.b) / (255 * Math.sqrt(3));
+  // Full credit for the exact color, falling to 0 a quarter of the way across the color space.
+  return Math.max(0, 1 - distance / 0.25);
+};
+```
+
+By default, only a score of `1` counts as correct. To let a close answer count, set `correctnessThreshold` on the correct answer. The demo accepts a score of 0.9 or more, about 3° of hue away, and turns on `provideFeedback`, so participants can select **Check Answer** to see their score:
+
+```json title="public/demo-custom-form-elements/config.json"
+"correctAnswer": [
+  {
+    "id": "color",
+    "answer": { "h": 28, "s": 85, "l": 55 },
+    "correctnessThreshold": 0.9
+  }
+],
+"provideFeedback": true
+```
+
+Try the [color trial](https://revisit.dev/study/demo-custom-form-elements/reviewer-color-match) in the demo. See [Custom Scoring](./answers-trainings.md#custom-scoring) for more on scores and thresholds.
+
+## Replays
+
+In a replay, reVISit renders the element with the recorded answers, with `disabled` and `isAnalysis` set to `true`. Make sure the element still shows the answer clearly when disabled. Three things to watch for:
+
+- Some Mantine inputs change when disabled. A disabled `Slider`, for example, hides its thumb, so a replay shows no position. The demo's [rating slider](https://github.com/revisit-studies/study/blob/main/src/public/demo-custom-form-elements/assets/SmileySlider.tsx) and [color picker](https://github.com/revisit-studies/study/blob/main/src/public/demo-custom-form-elements/assets/HslColorPicker.tsx) override this with `styles={{ thumb: { display: 'flex' } }}`.
+- If your element dims itself when disabled, skip the dimming when `isAnalysis` is `true`, so the recorded answer stays easy to see.
+- Disabled Mantine inputs are greyed out. In a replay, prefer `readOnly` for inputs that have it, such as `NumberInput` and `Textarea`, and keep buttons enabled but ignore their clicks while `disabled` is `true`, as the shape buttons above do.
+
+## Provenance Tracking
+
+Custom form elements use the same response system as built-in form elements, so their answers take part in the standard saving and [provenance](../recording/provenance-tracking.md) flow. reVISit records each answer you store and replays the element from those answers, so:
+
+- Store every change through `field.setValue(...)`, and call `field.onBlur()` when the participant finishes interacting with the element, so validation and touched-state behavior work as expected.
+- Render the element only from `value` and `parameters`. State the element keeps for itself isn't recorded, so a replay can't show it.
+- Store only real changes. During a drag, for example, skip values that are the same as the current answer, as the demo's [clock dial](https://github.com/revisit-studies/study/blob/main/src/public/demo-custom-form-elements/assets/ClockDial.tsx) does, so the provenance record isn't filled with repeats.
+
+import StructuredLinks from '@site/src/components/StructuredLinks/StructuredLinks.tsx';
+
+<StructuredLinks
+  demoLinks={[
+    {name: "Custom Form Elements Demo", url: "https://revisit.dev/study/demo-custom-form-elements/"}
+  ]}
+  codeLinks={[
+    {name: "Custom Form Elements Demo Code", url: "https://github.com/revisit-studies/study/tree/main/src/public/demo-custom-form-elements"},
+    {name: "Custom Form Elements Demo Config", url: "https://github.com/revisit-studies/study/blob/main/public/demo-custom-form-elements/config.json"}
+  ]}
+  referenceLinks={[
+    {name: "CustomResponse", url: "../../../typedoc/interfaces/CustomResponse/"},
+    {name: "CustomResponseParams", url: "https://github.com/revisit-studies/study/blob/main/src/store/types.ts"},
+    {name: "Mantine", url: "https://mantine.dev/"}
+  ]}
+/>
