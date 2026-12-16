@@ -34,15 +34,52 @@ By default, this will record audio for every task in the study. However, we reco
 },
 ```
 
-When Data Collection is enabled, audio is recorded via browser, and participants will receive a permissions request from their browser to access their microphone. If they do not have a microphone or failed to grant permissions, they will not be automatically stopped from continuing the study. However, for this purpose we provide the [`mic-check`](../../libraries/mic-check.md) library, which requires participants to have a functioning microphone to continue the study when Data Collection is enabled. You can find more information in the [reVISit libraries](../components/libraries.md).
+When Data Collection is enabled, audio is recorded via browser, and participants will receive a permissions request from their browser to access their microphone. Outside [Development Mode](../../management/revisit-modes.md#development-mode), participants can't complete a task that records audio until its recording has started:
+
+- While the browser's permission prompt is open, the task's Next button and auto-advance wait for the recording, and task time limits are paused.
+- If the microphone is blocked, missing, busy, or disconnected during the task, a **Microphone required** dialog covers the task. It explains the cause, for example how to allow the microphone from the icon next to the address bar, and offers **Try again**. The participant's progress on the task is kept, and they continue where they left off once the microphone works.
+- If a participant reloads the page on an audio task, the recording starts again once the browser allows the microphone.
+
+In studies that also record the screen or webcam, the microphone is requested on the recording permission page instead. See [Record Screen and Webcam](./record-screen.md#if-recording-is-missing-or-stops) for how those studies handle a missing or stopped microphone.
+
+In Development Mode, tasks are not blocked. Instead, the recording controls in the header show a **Not recording** warning, and you can retry the microphone from there.
+
+To check that participants have a working microphone before the study begins, add the [`mic-check`](../../libraries/mic-check.md) library, which requires participants to have a functioning microphone to continue the study when Data Collection is enabled. You can find more information in the [reVISit libraries](../components/libraries.md).
 
 :::info
 If you are using Firebase and want automatic transcripts for Think Aloud studies, you must also install the [Google Cloud Speech-to-Text extension](https://extensions.dev/extensions/googlecloud/speech-to-text) in your Firebase project. Once configured, it will automatically transcribe uploaded audio files.
 :::
 
+## Recording controls
+
+While a study records, the header shows a recording button with one icon for each medium the study records (screen, webcam, and microphone) and a live waveform while audio is recorded. Selecting the button opens a recording panel that participants can drag anywhere on the page. The panel shows the status of each medium, such as **Recording**, **Paused**, **Muted**, **Waiting**, or **Error**, and offers buttons such as **Try again** to fix a missing or failed recording.
+
+Once a participant has granted microphone access, pages that don't record audio show a gray, crossed-out microphone icon, and the panel lists the microphone as **Not recording**. This makes it clear to participants when they are not being recorded.
+
+## Pausing recordings
+
+Set `allowPauseRecording` to `true` to let participants pause and resume recording, for example when they need to step away. You can set it in `uiConfig` for the whole study or on individual components, where it overrides the study setting.
+
+```json title="public/study-name/config.json"
+"uiConfig": {
+    "recordAudio": true,
+    "allowPauseRecording": true
+}
+```
+
+Participants pause from the recording panel with **Pause all recordings**, which pauses every active recording at once: screen, webcam, and microphone. While paused, the recordings keep running but capture black video frames and silent audio, so the recordings stay aligned with the task timeline. If recording stays paused, a reminder appears after a few seconds that points to **Resume all recordings**.
+
+A pause carries over to the next task if that task also allows pausing. When the participant reaches a component that does not allow pausing, recording resumes automatically. Pauses are saved as `recording` entries in each task's window events and shown in [Participant Replay](../../analysis/participant-replay.md#paused-and-muted-recordings).
+
+:::caution
+Paused intervals contain no audio or video. Tell participants in your instructions when they may pause, and consider turning off `allowPauseRecording` on the tasks you need to analyze.
+:::
+
 ## Click-to-record
 
-The `clickToRecord` option enables a click-and-hold microphone button instead of continuous recording. When enabled, audio is muted by default and is recorded only while the button is held. When disabled, audio is recorded continuously on components where audio recording is enabled. If a participant speaks while muted, the microphone icon blinks red and gives a notification to unmute. You can set `"clickToRecord": true` in `uiConfig` for the whole study or at the individual component level.
+The `clickToRecord` option enables a **Hold to talk** button in the header instead of continuous recording. When enabled, audio is muted by default and is recorded only while the button is held. If a participant speaks while muted, the button blinks and a notification reminds them to press and hold it. While recordings are paused, the **Hold to talk** button is disabled. You can set `"clickToRecord": true` in `uiConfig` for the whole study or at the individual component level.
+
+When `clickToRecord` is `false` (the default), audio is recorded continuously on components where audio recording is enabled, and participants can't mute the microphone. To let participants stop recording temporarily, enable `allowPauseRecording`.
 
 ![Click to record](./img/recording-audio/click-to-record.png)
 
@@ -63,11 +100,13 @@ import StructuredLinks from '@site/src/components/StructuredLinks/StructuredLink
 <StructuredLinks
     demoLinks={[
         {name: "Test Audio Demo", url: "https://revisit.dev/study/test-audio/"},
-        {name: "Mic Check Demo", url: "https://revisit.dev/study/library-mic-check/"}
+        {name: "Mic Check Demo", url: "https://revisit.dev/study/library-mic-check/"},
+        {name: "Audio, Screen, and Webcam Recording Demo", url: "https://revisit.dev/study/demo-screen-recording/"}
     ]}
     codeLinks={[
         {name: "Test Audio Code", url: "https://github.com/revisit-studies/study/tree/main/public/test-audio"},
-        {name: "Mic Check Code", url: "https://github.com/revisit-studies/study/tree/main/public/library-mic-check/"}
+        {name: "Mic Check Code", url: "https://github.com/revisit-studies/study/tree/main/public/library-mic-check/"},
+        {name: "Audio, Screen, and Webcam Recording Code", url: "https://github.com/revisit-studies/study/tree/main/public/demo-screen-recording"}
     ]}
     referenceLinks={[
         {name: "Mic Check Library", url: "../../../libraries/mic-check/"},

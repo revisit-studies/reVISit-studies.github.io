@@ -200,6 +200,16 @@ You can also use multiple factors as between-subjects factors, for example if yo
 
 This would create 2 x 2 = 4 between-subjects groups, where each participant sees only one combination of font size and congruence condition.
 
+### Assigning Levels with Study Links
+
+By default, reVISit assigns each participant's between-subjects levels automatically. To assign a level yourself, for example to recruit each group through a separate link, add the factor name and level as a URL parameter: `/path/to/study?fontSize=48px`. Each parameter pins one factor, and reVISit assigns the remaining between-subjects factors automatically. Like [URL conditions](./url-conditions.md), the link only takes effect when a new participant starts. [Stage](../../management/stage-management.md#controlling-recruitment) limits and disabled combinations still apply, so a link for a full or disabled combination shows an "Enrollment unavailable" message.
+
+Number and boolean levels are written as is, such as `?trials=3`. If a factor has levels that are spelled the same but have different types, such as the string `"3"` and the number `3`, add a type prefix: `?trials=string:3` or `?trials=number:3`. A link with a value that matches no level, or more than one, shows an "Invalid study link" error instead of starting the study.
+
+The study card on the landing page lists a copyable link for every combination of levels under **Factor links**, and offers a selector for each factor next to **Go to Study**. The card adds the prefix where it's needed.
+
+Factors whose name reVISit already reads from the URL, such as `condition`, `participantId`, your [`urlParticipantIdParam`](../../data-and-deployment/connecting-to-external-platform.md), or a response's `paramCapture` name, can't be set from the link.
+
 ## Example
 
 For the factors version of the Stroop test experiment, we simply need to display the `word` using a specific color. However, note that in the previous examples, we did not actually specify what the color would be if the stimuli was incongruent. There are two ways to go about this:
@@ -211,17 +221,32 @@ We demonstrate both approaches below.
 
 ### Stroop Color Experiment using HTML
 
-This version uses the `color`, `congruence`, and `stroopConditions` factors declared above, with a `website` component as the base component:
+The [HTML Stroop demo](https://revisit.dev/study/demo-factors-html-stroop/) crosses `color` and `congruence` into `stroopConditions` as above, with five colors (`RED`, `YELLOW`, `GREEN`, `BLUE`, `BLACK`). Its base component is a `website` that shows the word, with a `buttons` response for the participant's answer. The response's `path` points to a module that scores the answer:
 
 ```json title="public/demo-factors-html-stroop/config.json"
 "baseComponents": {
   "stroopTrial": {
     "type": "website",
     "path": "demo-factors-html-stroop/assets/trial.html",
-    ...
+    "response": [
+      {
+        "id": "response",
+        "prompt": "Report the word's ink color, not the color named by the word.",
+        "type": "buttons",
+        "path": "demo-factors-html-stroop/assets/stroopScore.ts",
+        "options": [
+          { "label": "RED", "value": "RED", "key": "1" },
+          ...
+          { "label": "BLACK", "value": "BLACK", "key": "5" }
+        ],
+        "location": "belowStimulus"
+      }
+    ]
   }
 }
 ```
+
+The HTML file picks the ink color. `Revisit.onDataReceive` passes the trial's parameters and, as a second argument, the study's factor definitions, so an incongruent trial can pick another color from the same `color` factor. The page then posts `word` and `inkColor` with `Revisit.postAnswers`, so they are saved with the participant's answer:
 
 ```html title="public/demo-factors-html-stroop/assets/trial.html"
 <!DOCTYPE html>
@@ -230,21 +255,25 @@ This version uses the `color`, `congruence`, and `stroopConditions` factors decl
     <meta charset="UTF-8" />
     <title>Stroop test</title>
     <!-- Load revisit-communicate to be able to send data to reVISit -->
-    <script src="../../../revisitUtilities/revisit-communicate.js"></script>
+    <script src="../../revisitUtilities/revisit-communicate.js"></script>
     <script>
       let inkColor;
-      let word;
-      const colors = ["RED", "ORANGE", "YELLOW", "GREEN", "BLUE", "PURPLE", "PINK", "BROWN", "GRAY", "BLACK"]
-      const idx = Math.floor(Math.random() * (colors.length - 1));
 
-      // Get data from the config file
-      Revisit.onDataReceive((data) => {
-        word = data.color;
-        inkColor = data.congruence == "neutral" ? word : colors.filter(d => d != word)[idx]; // randomly selects the inkColor
+      Revisit.onDataReceive((data, factorDefinitions) => {
+        const word = data.color;
+        // reVISit can resend the data when the page is restored, so pick the ink color only once.
+        if (inkColor === undefined) {
+          const otherColors = factorDefinitions.color.filter(color => color !== word);
+          inkColor = data.congruence === "neutral"
+            ? word
+            : otherColors[Math.floor(Math.random() * otherColors.length)];
+        }
 
         const stimuli = document.querySelector("p#stimuli");
         stimuli.innerHTML = word;
         stimuli.style.color = inkColor;
+
+        Revisit.postAnswers({ word, inkColor });
       })
     </script>
   </head>
@@ -255,9 +284,17 @@ This version uses the `color`, `congruence`, and `stroopConditions` factors decl
 </html>
 ```
 
-The HTML component above defines two variables `word` and `inkColor` which are then used to create the stimuli. The `word` is the text that is displayed, and `inkColor` is the color the word is displayed in. The factors declaration in the `config.json` file can remain as is.
+The scoring module compares the button the participant pressed with the posted ink color:
 
-See the full implementation [here](https://revisit.dev/study/demo-factors-html-stroop/).
+```ts title="src/public/demo-factors-html-stroop/assets/stroopScore.ts"
+export function score(value: unknown, values: Record<string, unknown>): boolean | null {
+  // The stimulus hasn't posted its ink color yet, so leave the response ungraded.
+  if (typeof values.inkColor !== 'string') return null;
+  return value === values.inkColor;
+}
+```
+
+Scoring is optional: without the `path`, the buttons response still records the answer next to `word` and `inkColor`. See [Custom Scoring](../responses/answers-trainings.md#custom-scoring) for details.
 
 ### Stroop Color Experiment using *only* Markdown
 
@@ -382,7 +419,7 @@ The HTML component used here receives the factors data, randomizes the order (i.
     <meta charset="UTF-8" />
     <title>Perception of Correlation</title>
     <!-- Load revisit-communicate to be able to send data to reVISit -->
-    <script src="../../../revisitUtilities/revisit-communicate.js"></script>
+    <script src="../../revisitUtilities/revisit-communicate.js"></script>
     <script>
       window.focus();
 

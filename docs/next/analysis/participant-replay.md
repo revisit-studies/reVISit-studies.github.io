@@ -60,8 +60,6 @@ The recordings share the replay controls, so seeking or changing playback speed 
 
 The example uses a synthetic screen recording and a test camera feed.
 
-Video playback can depend on the browser used to record it. If the Participant's browser differs from the Analyst's, ReVISit displays a warning that playback may not work properly. When a recording does not play, try opening the replay in the same browser family the Participant used.
-
 
 :::info
 If a participant hasn't completed any tasks yet, you'll see a warning message indicating that no task data is available for replay. This typically happens when a participant is still in progress or dropped out before submitting any responses.
@@ -70,7 +68,16 @@ If a participant hasn't completed any tasks yet, you'll see a warning message in
 
 ### Browser Compatibility
 
-When a screen or webcam recording was captured in a different browser, a warning above the replay footer identifies the Participant's browser and your current browser. Video playback may not work properly. If you have trouble playing the recording, open the replay in the browser named in the warning. You can close the warning to continue reviewing the task.
+Video playback can depend on the browser used to record it. When a screen or webcam recording was captured in a different browser, a warning above the replay footer identifies the Participant's browser and your current browser, because playback may not work properly. If the recording does not play, open the replay in the browser named in the warning. You can close the warning to continue reviewing the task.
+
+## Paused and Muted Recordings
+
+If a study lets Participants [pause recordings](../designing-studies/recording/recording-audio.md#pausing-recordings) or uses [click-to-record](../designing-studies/recording/recording-audio.md#click-to-record), the audio timeline of a task with recorded audio marks when recording was paused or muted:
+
+- **Paused** intervals are shaded orange across the waveform. During a pause, screen and webcam recordings show black frames and audio is silent.
+- **Muted** intervals, when the microphone was muted, appear as a gray bar along the bottom of the waveform.
+
+Hover over an interval to see its start and end time, for example "Recordings paused from 00:12 to 00:30" or "Microphone muted from 00:05 to 00:09".
 
 ## Inspect Global Variable History
 

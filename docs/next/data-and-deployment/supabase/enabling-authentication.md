@@ -77,5 +77,5 @@ import StructuredLinks from '@site/src/components/StructuredLinks/StructuredLink
     ]}
 />
 
-[supabase-setup]: https://github.com/revisit-studies/study/blob/5dc9fc5b53e9716efb8735ba5744e707bf5b9d81/supabase/README.md
-[supabase-migration]: https://github.com/revisit-studies/study/blob/5dc9fc5b53e9716efb8735ba5744e707bf5b9d81/supabase/MIGRATION.md
+[supabase-setup]: https://github.com/revisit-studies/study/blob/main/supabase/README.md
+[supabase-migration]: https://github.com/revisit-studies/study/blob/main/supabase/MIGRATION.md

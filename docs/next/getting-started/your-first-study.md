@@ -6,6 +6,24 @@ In this tutorial, you build a simple survey in the copy of reVISit you set up in
 * Register your study so it appears on your local server.
 * Preview your study.
 
+## Quick Start with `yarn create-study`
+
+The fastest way to start a new study is the `create-study` script. Run it from the root of your repository:
+
+```bash
+yarn create-study my-study --title "My Study" --author "Jane Doe"
+```
+
+The script creates `public/my-study/` with a `config.json` (an introduction page and one short-text question), plus `assets/introduction.md` and `assets/help.md`, and registers the study at the end of `configsList` and in `configs` in `public/global.json`. Run `yarn serve` and open [http://localhost:8080/my-study](http://localhost:8080/my-study) to see it.
+
+- Run `yarn create-study` without arguments to be prompted for the study name and title.
+- A name with spaces or other special characters, such as `"My Study"`, is turned into a folder name (`my-study`) and, unless you pass `--title`, used as the title.
+- `--title` and `--author` are optional; the title defaults to the folder name in title case and the author to "The reVISit Team".
+- `--no-global` creates the files without changing `public/global.json`.
+- The script stops if the folder already exists; `--force` overwrites its scaffold files.
+
+The rest of this tutorial creates a study by hand, so you can see what each of these files does.
+
 ## Creating the Study Files
 
 Studies live in the `public` folder of your repository. Create a folder `public/basic-questionnaire-study`, and inside it an `assets` folder for the study's content files.

@@ -224,6 +224,7 @@ Components that auto-advance after a timeout are ignored during skip-condition e
         "check": "response",
         "responseId": "consentApproval",
         "value": "yes",
+        "comparison": "notEqual",
         "to": "end"
       }
     ]

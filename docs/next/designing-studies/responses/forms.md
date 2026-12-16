@@ -201,7 +201,7 @@ Separately, you can define a range of correct answers using the `acceptableLow` 
 }
 ```
 
-For example, if the correct answer is 5, and you set `acceptableLow` to 4 and `acceptableHigh` to 6, then any answer between 4 and 6 (inclusive) will be considered correct. This is useful for questions where there might be slight variations in correct answers, or where you want to account for rounding or measurement precision.
+For example, if the correct answer is 5, and you set `acceptableLow` to 4 and `acceptableHigh` to 6, then any answer between 4 and 6 (inclusive) will be considered correct, and an in-range answer other than 5 shows “Almost Correct” feedback during answer checking. See [Numeric Ranges](./answers-trainings.md#numeric-ranges). This is useful for questions where there might be slight variations in correct answers, or where you want to account for rounding or measurement precision.
 
 ### Slider
 
@@ -281,6 +281,30 @@ Set `"hideKeyVisual": true` on the response to hide the shortcut indicators on a
 ```
 
 Keys can be ordinary characters or named keys such as `ArrowLeft`, and can include modifiers such as `Shift+X`. ReVISit ignores repeated key events and does not use Tab, Ctrl, or Meta shortcuts. Shortcuts are not captured while the Participant is typing in an input, text area, or select field.
+
+#### Advancing Automatically After a Selection
+
+Set `autoAdvanceToNextStep` to `true` to submit the answer and move to the next step as soon as the Participant selects a button, without selecting **Next**. This works with mouse clicks and [keyboard shortcuts](#keyboard-shortcuts), which makes it useful for fast, repeated judgments.
+
+- `autoAdvanceDelay` sets how long, in milliseconds, ReVISit waits after a selection before submitting. It defaults to `300` and must not be negative. Selecting a different button during the delay restarts it; clearing the selection cancels it.
+- `allowResponseChange` defaults to `true`. Set it to `false` to lock the answer once a button is selected: the buttons and **Clear selection** are disabled, so the Participant can't change the answer during the delay.
+
+```json title="public/study-name/config.json"
+{
+  "id": "same-or-different",
+  "prompt": "Are the two charts the same?",
+  "type": "buttons",
+  "autoAdvanceToNextStep": true,
+  "autoAdvanceDelay": 500,
+  "allowResponseChange": false,
+  "options": [
+    { "label": "Same", "value": "same", "key": "s" },
+    { "label": "Different", "value": "different", "key": "d" }
+  ]
+}
+```
+
+Automatic advancement follows the same rules as **Next**: it waits for `nextButtonEnableTime` and for the stimulus to load, and it doesn't advance while another response on the component is missing or invalid. On a component with [answer checking](./answers-trainings.md#check-answer), a selection checks the answer first, and ReVISit advances once the Participant may continue. Use automatic advancement only on components with a single answerable question; the parser shows a [warning](../testing/parser-errors.md#warnings) otherwise. To remove the **Next** button from such a component, see [Hiding the Next Button](./navigation.md#hiding-the-next-button).
 
 ### Dropdown
 
@@ -567,7 +591,7 @@ For matrix questions, `default` sets a value for each row: use one string for `m
 
 Participants can click a selected radio option again to deselect it. This also applies to Likert scales and individual rows in `matrix-radio` responses.
 
-For `radio`, `likert`, `buttons`, `matrix-radio`, and `matrix-checkbox` responses with a prompt, **Clear selection** appears beside the prompt after an answer is selected. It clears that response; for a matrix, it clears every row. The control disappears when nothing is selected and is disabled when the response is read-only. No additional configuration is needed.
+For `radio`, `likert`, `buttons`, `matrix-radio`, and `matrix-checkbox` responses with a prompt, **Clear selection** appears beside the prompt after an answer is selected. It clears that response; for a matrix, it clears every row. The control disappears when nothing is selected and is disabled when the response is read-only. No additional configuration is needed. For a `buttons` response with `allowResponseChange: false`, **Clear selection** is disabled once a button is selected; see [Advancing Automatically After a Selection](#advancing-automatically-after-a-selection).
 
 Clearing a required response does not make it optional: the Participant must answer it again before continuing. Ordinary checkbox options can still be unchecked individually.
 

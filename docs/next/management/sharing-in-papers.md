@@ -14,7 +14,7 @@ In the paper, you can link to:
 - **The analysis interface,** so that readers can explore the collected data.
 - **Your reVISit Spec and stimuli,** for example the folder in your study repository or an archived copy, so that others can reuse your study design or replicate your study.
 
-For reuse and reproducibility, state the reVISit version your study ran on, for example “reVISit 3.1”. The header of the analysis interface shows the version of a deployment. Link to a fixed version of your repository, such as a release tag or a commit, rather than a branch that keeps changing, and consider archiving it with a DOI, for example on [Zenodo](https://zenodo.org/) or [OSF](https://osf.io/).
+For reuse and reproducibility, state the reVISit version your study ran on, for example “reVISit 3.1”. The header of the landing page and the analysis interface shows the version of a deployment: the release it is based on, such as `reVISit v3.1.0`, followed by the short commit hash, as in `v3.1.0 (a1b2c3d)`, when it was built from a later commit. If no release can be determined, it shows `build (a1b2c3d)`; a build that included uncommitted changes shows `build (a1b2c3d, modified)`. Link to a fixed version of your repository, such as a release tag or a commit, rather than a branch that keeps changing, and consider archiving it with a DOI, for example on [Zenodo](https://zenodo.org/) or [OSF](https://osf.io/).
 
 If you submit to a venue that requires anonymization, such as ACM CHI, create a second deployment without identifying information for the review. For example, if your main deployment is on GitHub Pages, add an anonymous one on Netlify or Vercel. See [Deploying to a Static Website](../data-and-deployment/deploying-to-static-website.md).
 

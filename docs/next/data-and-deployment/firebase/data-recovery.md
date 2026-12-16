@@ -8,8 +8,12 @@ By default, Object Versioning is disabled for Firebase storage buckets. Without 
 
 ReVISit data stored with Firebase lives in Google Cloud services:
 
-- Study and participant records are stored in **Cloud Firestore**.
-- Files (for example, audio and screen recordings) are stored in **Cloud Storage for Firebase**, which uses a **Google Cloud Storage bucket**.
+- **Cloud Storage for Firebase**, which uses a **Google Cloud Storage bucket**, holds participant records (answers, timing, and metadata), study configs, the sequence arrays that assign participants their task order, provenance, and audio, screen, and webcam recordings and transcripts. Each participant's record is stored at `prod-<studyId>/participants/<participantId>_participantData` (`dev-` instead of `prod-` for local development).
+- **Cloud Firestore** holds the study's settings and assignment state, such as the [reVISit modes](../../management/revisit-modes.md), stages, and each participant's sequence assignment and status.
+
+Object Versioning and soft delete apply to Cloud Storage only, so they can recover participant records, configs, provenance, and recordings, but not the data in Cloud Firestore.
+
+Starting with reVISit 3.1, participant records and sequence arrays are stored gzip-compressed, with a `Content-Encoding: gzip` header. Browsers decompress them automatically when you download them from the Google Cloud Console. If a downloaded file is not readable JSON, decompress it with a gzip tool. Objects stored by earlier versions remain uncompressed.
 
 ## Viewing Version History for a Single Stored Object
 

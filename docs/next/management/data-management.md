@@ -24,16 +24,18 @@ In this example, the local-storage switch is off, so new sessions use the config
 
 A **snapshot** in the data management platform is an exact copy of the current state of a particular study dataset. This includes all the data gathered from each participant as well as the current study assignment sequence. To create a snapshot, you can navigate to the “Manage” tab within a particular study's analytics interface and click “Snapshot” in the “Create A Snapshot” section. When a snapshot is created, you will see the name of the snapshot in the “Snapshots” list below. This does not remove the data from the current study dataset.
 
-![Snapshots table with completed, in-progress, and rejected participant counts](./img/data-management.png)
+<img src={require('./img/data-management.png').default} alt="The Data Management section of the Manage tab: Snapshot, Archive, and Delete buttons, and a Snapshots table with Completed, In Progress, Rejected, Timed Out, and Completed Late counts and actions for each snapshot" width="700" />
 
 
 ### Snapshot Participant Status
 
 The Snapshots table lists the most recently created snapshot first and summarizes its participant status at the time of the snapshot:
 
-- **Completed**: Participants who completed the study and were not rejected.
-- **In Progress**: Participants who had not completed the study and were not rejected.
-- **Rejected**: Participants who were rejected.
+- **Completed**: Participants who completed the study and were not rejected or automatically timed out.
+- **In Progress**: Participants who had not completed the study and were not rejected or automatically timed out.
+- **Rejected**: Participants who were rejected, including after an automatic timeout.
+- **Timed Out**: Participants whose place was released by [auto-timeout](../analysis/live-monitor.md#automatically-release-participant-slots) and who had not finished.
+- **Completed Late**: Participants who finished after an automatic timeout. They are counted here rather than as **Completed**.
 
 New snapshots store these counts when they are created. For an older snapshot, reVISit calculates the counts the first time you view it. The table shows **Loading...** during that calculation or **Unavailable** if the counts cannot be calculated. You can still rename, restore, delete, or download that snapshot while a count is loading or unavailable.
 

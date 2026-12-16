@@ -116,7 +116,7 @@ Studies frequently want portions of their trials to be random, but also want to 
 This option will create a latin square for any block using one behind the scenes, iterate through the latin square as new participants request sequences, and refill it when empty.
 
 :::warning
-The latin square theoretically ensures proper balance between conditions, however the balance is only guaranteed if all participants complete the study, which is frequently not the case in online studies. If a participant doesn't complete the study and should be discarded, that “draw” from the latin square is used up, which could lead to inconsistencies (e.g., if more participants don't complete one condition of the study more often than others). You can counter that effect by `rejecting` participants via the [data dashboard](../../../analysis/study-summary/). When a participant is rejected, their data gets flagged (but not deleted), and the sequence they had is returned to the sequence pool. This ensures that participants that start a study but do not complete it or are stopped before completing it (failed attention check, refused consent form, etc.) do not use up a row of any generated latin squares.
+The latin square theoretically ensures proper balance between conditions, however the balance is only guaranteed if all participants complete the study, which is frequently not the case in online studies. If a participant doesn't complete the study and should be discarded, that “draw” from the latin square is used up, which could lead to inconsistencies (e.g., if more participants don't complete one condition of the study more often than others). You can counter that effect by [rejecting participants](../../analysis/participant-view.md#rejecting-participants). When a participant is rejected, their data gets flagged (but not deleted), and the sequence they had is returned to the sequence pool. This ensures that participants that start a study but do not complete it or are stopped before completing it (failed attention check, refused consent form, etc.) do not use up a row of any generated latin squares.
 
 In practice, it is useful to recruit participants in batches and reject incomplete participants before starting a new batch, to ensure that the latin square remains balanced.
 
@@ -216,6 +216,8 @@ The example below will jump straight to `end` if the consent form is answered wi
 
 Components that auto-advance after a timeout are ignored during skip-condition evaluation. An unanswered timed-out component therefore cannot trigger a response- or block-based branch.
 
+Skips only move forward. reVISit evaluates the `skip` rules of every block that contains the step the participant just submitted, and jumps to the first component or block with the target id that comes after that step. If the only match is at or before that step, the rule is ignored and the participant continues in order. Answers given inside a [dynamic block](./dynamic-blocks.md) count toward the rules of the blocks that contain it. To branch on a value that changes during the study, such as a remaining budget, use `"check": "globalVariable"` (see [Global Variables](./global-variables.md#use-values-in-study-flow)).
+
 ```json title="public/study-name/config.json"
 "sequence": {
   "order": "fixed",
@@ -230,6 +232,7 @@ Components that auto-advance after a timeout are ignored during skip-condition e
         "check": "response",
         "responseId": "consentApproval",
         "value": "yes",
+        "comparison": "notEqual",
         "to": "end"
       }
     ]

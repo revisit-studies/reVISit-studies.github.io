@@ -19,6 +19,8 @@ For example, a repository named `my-study` is published at `https://your-github-
 
 Check `VITE_BASE_PATH` in your deployment workflow. If it uses `${{ github.event.repository.name }}`, the path is set automatically. If your workflow builds using `.env` without setting a base path, set `VITE_BASE_PATH="/my-study/"` in `.env` to match your repository name.
 
+The workflow builds with the storage engine set in `.env`. To use a different engine for the deployed site without changing `.env`, add a repository variable named `VITE_STORAGE_ENGINE` under **Settings → Secrets and variables → Actions → Variables**, for example with the value `supabase`. The variable overrides `VITE_STORAGE_ENGINE` in `.env`; if it is missing or empty, the workflow uses `.env`. See [GitHub's instructions for creating configuration variables](https://docs.github.com/en/actions/learn-github-actions/variables).
+
 ### Enable and run the workflow
 
 1. Open your repository's **Actions** tab. If GitHub asks you to enable workflows for a fork, enable them. If **Deploy To GitHub Pages** is individually disabled, select it and choose **Enable workflow**, as described in [GitHub's workflow instructions](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/disable-and-enable-workflows).
@@ -27,9 +29,8 @@ Check `VITE_BASE_PATH` in your deployment workflow. If it uses `${{ github.event
 
    ![Enable workflows for a forked repository](./img/deploy_step2.jpg)
 
-2. Check that your repository has a `gh-pages` branch. The workflow needs this branch before publishing. If it does not exist, use the branch selector on the **Code** tab to create `gh-pages` from `main`. Reserve this branch for generated website files; keep study edits on `main` or `dev`.
-3. Commit and push your study and backend configuration to `main`. Alternatively, select **Actions → Deploy To GitHub Pages → Run workflow**, choose `main`, and select **Run workflow**. The workflow file must be on your repository's default branch for the manual button to appear. See [Manually running a workflow](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow).
-4. Wait for the `deploy-main` job to succeed. If it fails, open the failed step's log before continuing. The generated site should now be in `gh-pages`.
+2. Commit and push your study and backend configuration to `main`. Alternatively, select **Actions → Deploy To GitHub Pages → Run workflow**, choose `main`, and select **Run workflow**. The workflow file must be on your repository's default branch for the manual button to appear. See [Manually running a workflow](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow).
+3. Wait for the `deploy-main` job to succeed. If it fails, open the failed step's log before continuing. The generated site should now be in `gh-pages`; the workflow creates this branch on its first run if it doesn't exist. Reserve this branch for generated website files; keep study edits on `main` or `dev`.
 
 ### Publish the generated website
 

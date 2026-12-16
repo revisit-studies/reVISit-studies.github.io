@@ -91,7 +91,7 @@ Once the signal is defined in your Vega specifications, you can configure the re
 
 This setup ensures that the participant's interaction with the visualization is seamlessly recorded and displayed in the reVISit interface.
 
-Set `"required": true` on a `reactive` response when the Participant must interact with the visualization before continuing. If they select **Next** before the required interaction is reported, ReVISit shows: “Please complete the stimulus interaction to continue.”
+Like other responses, a `reactive` response is required by default, so the Participant must interact with the visualization before continuing. If they select **Next** before the interaction is reported, ReVISit shows: “Please complete the stimulus interaction to continue.” Set `"required": false` to make the interaction optional.
 
 To require a particular answer from the stimulus, add `requiredValue` to the reactive response. Use `requiredLabel` for the readable name shown in its validation message. See [Requiring a Value from a Stimulus](../responses/validation-and-conditional-questions.md#from-a-stimulus) for an example and matching rules.
 

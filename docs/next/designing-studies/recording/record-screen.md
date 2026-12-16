@@ -103,8 +103,7 @@ When Data Collection is enabled, participants receive browser permission request
 
 Participants are asked to share the study tab. In Chromium-based browsers, the study tab is usually pre-selected by default. In other browsers, participants must manually select the correct tab, which is labeled _“RECORD THIS TAB.”_
 
-Keep the recording streams active until the study is completed. Reloading the page ends the screen share: outside Development Mode, a participant who reloads during a screen-recorded task must share again before continuing.
-Recording files are saved as separate screen and webcam assets by the selected storage engine.
+Keep the recording streams active until the study is completed. Recording files are saved as separate screen and webcam assets by the selected storage engine.
 
 The example below shows the permission page for a study that records both the screen and the webcam, with both previews active.
 
@@ -113,6 +112,33 @@ The example below shows the permission page for a study that records both the sc
 :::caution[Dynamic blocks]
 If the only component that needs webcam or audio recording is created later inside a dynamic block, ReVISit may not request that device before the block starts. To avoid this, enable the recording at the study level or include a known recording component before the dynamic block.
 :::
+
+## If recording is missing or stops
+
+Outside [Development Mode](../../management/revisit-modes.md#development-mode), and while Data Collection is enabled, participants can't continue a recorded task until every medium that task records is captured:
+
+- If the screen share, webcam, or microphone is missing when a recorded task opens, for example after the participant reloads the page, a **Recording required** screen replaces the task. It names the missing device and offers a button to share the screen or turn on the webcam or microphone. The task appears once capture works.
+- If a participant stops sharing their screen, or their webcam or microphone stops, during a task that was already being recorded, the study ends with a **Recording Stopped** screen.
+
+In Development Mode, tasks are not blocked. The recording controls show a **Not recording** warning instead. While Data Collection is enabled, you can restart capture from the recording panel.
+
+## Recording controls
+
+While a study records, the header shows a recording button with one icon for each recorded medium. Selecting it opens a recording panel that participants can drag anywhere on the page. The panel shows live screen and webcam previews, the status of each medium, and buttons to restart a missing or failed capture. When a page doesn't record a medium that is still being captured, its icon is gray and crossed out, and the panel lists it as **Not recording**.
+
+## Pausing recordings
+
+Set `allowPauseRecording` to `true` in `uiConfig`, or on individual components, to add a **Pause all recordings** button to the recording panel:
+
+```json title="public/study-name/config.json"
+"uiConfig": {
+    "recordScreen": true,
+    "recordWebcam": true,
+    "allowPauseRecording": true
+}
+```
+
+The button pauses the screen, webcam, and microphone recordings together. While paused, the recordings keep running but capture black video frames and silent audio, so all recordings stay aligned. Recording resumes when the participant selects **Resume all recordings**, or automatically on the next component that does not allow pausing. See [Pausing recordings](./recording-audio.md#pausing-recordings) for details.
 
 ## Recording the entire screen
 
@@ -180,12 +206,14 @@ import StructuredLinks from '@site/src/components/StructuredLinks/StructuredLink
     demoLinks={[
         {name: "Screen and Webcam Recording Demo", url: "https://revisit.dev/study/library-screen-recording"},
         {name: "Webcam-only Recording Demo", url: "https://revisit.dev/study/library-webcam-recording"},
-        {name: "Entire Screen Recording Demo", url: "https://revisit.dev/study/demo-entire-screen-recording"}
+        {name: "Entire Screen Recording Demo", url: "https://revisit.dev/study/demo-entire-screen-recording"},
+        {name: "Audio, Screen, and Webcam Recording Demo", url: "https://revisit.dev/study/demo-screen-recording"}
     ]}
     codeLinks={[
         {name: "Screen and Webcam Recording Code", url: "https://github.com/revisit-studies/study/tree/main/public/library-screen-recording"},
         {name: "Webcam-only Recording Code", url: "https://github.com/revisit-studies/study/tree/main/public/library-webcam-recording"},
-        {name: "Entire Screen Recording Code", url: "https://github.com/revisit-studies/study/tree/main/public/demo-entire-screen-recording"}
+        {name: "Entire Screen Recording Code", url: "https://github.com/revisit-studies/study/tree/main/public/demo-entire-screen-recording"},
+        {name: "Audio, Screen, and Webcam Recording Code", url: "https://github.com/revisit-studies/study/tree/main/public/demo-screen-recording"}
     ]}
     referenceLinks={[
         {name: "Screen Recording Library", url: "../../../libraries/screen-recording/"},

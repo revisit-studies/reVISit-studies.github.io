@@ -132,7 +132,7 @@ Configure device type restrictions in the `studyRules` section:
 ```json title="public/study-name/config.json"
 "studyRules": {
   "devices": {
-    "allowed": ["desktop", "tablet", "mobile"],
+    "allowed": ["desktop", "tablet"],
     "blockedMessage": "This study requires a desktop or tablet device."
   }
 }

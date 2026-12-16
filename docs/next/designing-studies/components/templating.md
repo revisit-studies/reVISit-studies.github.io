@@ -20,7 +20,7 @@ All these fields support the answer-lookup and conditional helpers described bel
 
 For website components, the `path` is templated. Set `"templated": true` to substitute templates inside the HTML file as well; see [Templating HTML Files](#templating-html-files) first.
 
-Use `{{globalVariables.budget}}` to display a Participant's current trial-entry budget in any supported template, including Markdown content. See [Global Variables](../sequences/global-variables.md) for declarations, response actions, literal operands, and transforms. Component `parameters` supply per-component values; global variables can be updated across trials.
+Use `{{globalVariables.<name>}}`, for example `{{globalVariables.score}}`, to display the current value of a global variable, such as a running score, in any supported template, including Markdown content. See [Global Variables](../sequences/global-variables.md) for declarations, response actions, literal operands, and transforms. Component `parameters` supply per-component values; global variables can be updated across trials.
 
 Templating an option label changes only what participants see. An option's saved `value` defaults to the label as written in the config, so give a templated label an explicit, stable value:
 

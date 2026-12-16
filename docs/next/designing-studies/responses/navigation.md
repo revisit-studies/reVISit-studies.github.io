@@ -66,6 +66,33 @@ Stimulus loading does not pause these timers, including rejection through `timeo
 }
 ```
 
+## Hiding the Next Button
+
+Set `hideNextButton` to `true` on a component to hide its **Next** button. It defaults to `false` and can't be set in `uiConfig`. Make sure the Participant still has a way to continue:
+
+- Hiding the button doesn't turn off Enter. With `nextOnEnter` set to `true`, Enter still moves to the next step (or checks the answer first, as described [above](#next)).
+- On a component with a `buttons` response that [advances automatically](./forms.md#advancing-automatically-after-a-selection), selecting a button moves on without **Next**. ReVISit still shows **Next** when the Participant has to continue manually, such as when the auto-advancing response is optional and unanswered, or when its answer comes from a URL parameter through `paramCapture`.
+
+**Previous** and **Check Answer** are not affected by this setting.
+
+```json title="public/study-name/config.json"
+"components": {
+  "quick-judgment": {
+    "type": "questionnaire",
+    "hideNextButton": true,
+    "response": [
+      {
+        "id": "same-or-different",
+        "prompt": "Are the two charts the same?",
+        "type": "buttons",
+        "autoAdvanceToNextStep": true,
+        "options": ["Same", "Different"]
+      }
+    ]
+  }
+}
+```
+
 ## Automatically Advance After a Timeout
 
 To move a Participant to the next component after a time limit, set `nextButtonAutoAdvanceTime` on an individual component. You can also set these fields in a `baseComponents` entry and inherit them in components that use that base component.
@@ -132,6 +159,8 @@ You can enable the previous button by setting `previousButton` to `true`, which 
 ```
 
 ![Previous button](./img/previous-button.png)
+
+**Previous** moves within a session without redirects. When a Participant opens or reloads a study link, though, ReVISit resumes at the first unanswered step on their path (following any [skip logic](../sequences/study-sequences.md#skip-logic)) if the link points to a step before it or to a step that was already submitted. A Participant who reloads the page after going back with **Previous** is therefore moved forward to that unanswered step. This doesn't apply while [Development Mode](../../management/revisit-modes.md#development-mode) is on or in analysis replays.
 
 :::warning
 Test **Previous** with every interactive stimulus and recording type before collecting data. Custom stimuli must restore their saved state when a Participant returns to a trial. Without `globalVariables`, revisiting a trial can overwrite its provenance and recording assets. Studies with [Global Variables](../sequences/global-variables.md#previous-saving-and-analysis) preserve accepted submission history and associate recordings with each visit; changing an earlier answer can still invalidate later progress.

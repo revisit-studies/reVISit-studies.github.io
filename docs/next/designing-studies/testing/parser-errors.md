@@ -53,6 +53,7 @@ Paths containing runtime placeholders, such as `my-study/assets/{{chart}}.tsx`, 
 |---|---|---|
 | Sequence Validation | Sequence has an empty components array | Remove empty components block |
 | Unused Component | Component is defined in components object but not used deterministically in the sequence | Remove the component from the components object or add it to the sequence |
+| Response Validation | Button auto-advance is enabled on a component with multiple answerable questions | Use button auto-advance only when the component has one answerable question. See [Advancing Automatically After a Selection](../responses/forms.md#advancing-automatically-after-a-selection) |
 | Disabled Sidebar | Component uses sidebar locations but sidebar is disabled | Enable the sidebar or move the location to belowStimulus or aboveStimulus |
 | Empty Sidebar | The sidebar is enabled but no component puts content in it | Set `uiConfig.withSidebar` to `false`, or add sidebar instructions, responses, or navigation buttons. See [Sidebar Configuration](../responses/forms.md#showing-questions-in-the-sidebar) |
 | Default Contact Email | The contact email is set to the default value `contact@revisit.dev`. Please update it to your own email address | Update the contactEmail field in uiConfig to your own email address |

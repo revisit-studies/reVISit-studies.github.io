@@ -109,6 +109,45 @@ Optionally, you can specify that trainings have to be successfully completed wit
 ![Training failed](./img/training-failed.png)
 If a user fails the training and `allowFailedTraining` is set to `false`, they’ll automatically be marked as rejected. After a 5-second delay, they’ll be taken to a “Training Failed” page that informs them that they didn’t meet the training requirements and cannot continue with the study.
 
+### Feedback for Specific Options
+
+For `radio`, `buttons`, `likert`, and single-select `dropdown` responses, `incorrectTextByValue` shows a different incorrect message depending on the option the Participant chose. Its keys are option values (for Likert scales, scale numbers such as `"3"`), and each value is a single message, which can use `{attemptsUsed}` and `{attemptsLeft}`. A choice without an entry uses `incorrectText`. After the final attempt, `exhaustedText` takes precedence when it is set. The option messages are ignored for other response types, including multiselect dropdowns, and when the Participant selected [“I don't know”](./forms.md#dont-know-option).
+
+```json title="public/study-name/config.json"
+"correctAnswer": [
+  {
+    "id": "typical-value",
+    "answer": "median",
+    "feedback": {
+      "incorrectText": "Try again and consider what happens when one value is unusually large.",
+      "incorrectTextByValue": {
+        "mean": "The mean changes when an extreme value is added.",
+        "range": "The range measures spread, not a typical value."
+      }
+    }
+  }
+]
+```
+
+### Numeric Ranges
+
+`acceptableLow` and `acceptableHigh` accept any number in an inclusive range, which is useful for numerical and slider responses. You can set only one of them for a one-sided bound, and `answer` may be omitted.
+
+If you also set a numeric `answer`, it is the preferred value. An in-range value that differs from it still counts as correct and lets the Participant continue, but answer checking shows **Almost Correct** feedback with the message: “You have answered the question almost correctly. The correct answer is 60, but your response is within an acceptable margin of error.” This message replaces `correctText`. Responses with a [custom scorer](#custom-scoring) don't show **Almost Correct**.
+
+```json title="public/study-name/config.json"
+"correctAnswer": [
+  {
+    "id": "estimate",
+    "answer": 60,
+    "acceptableLow": 55,
+    "acceptableHigh": 65
+  }
+]
+```
+
+Here, `60` is correct, `57` is almost correct, and `70` is incorrect.
+
 ## Custom Scoring
 
 For answers with degrees of correctness, write a scoring function. Set the response's `path` to a TypeScript or JavaScript module under the app's `src/public/` directory that exports `score`. The path is relative to `src/public/`, unlike image and stylesheet paths, which are relative to `public/`. The same module can also export a `validate` function; see [Custom Validation](./validation-and-conditional-questions.md#custom-validation).
@@ -206,10 +245,12 @@ import StructuredLinks from '@site/src/components/StructuredLinks/StructuredLink
 
 <StructuredLinks
   demoLinks={[
-    {name: "Training Demo", url: "https://revisit.dev/study/demo-training/"}
+    {name: "Training Demo", url: "https://revisit.dev/study/demo-training/"},
+    {name: "Answer Validation and Feedback Demo", url: "https://revisit.dev/study/demo-answer-feedback/"}
   ]}
   codeLinks={[
-    {name: "Training Code", url: "https://github.com/revisit-studies/study/tree/main/public/demo-training"}
+    {name: "Training Code", url: "https://github.com/revisit-studies/study/tree/main/public/demo-training"},
+    {name: "Answer Validation and Feedback Code", url: "https://github.com/revisit-studies/study/tree/main/public/demo-answer-feedback"}
   ]}
   referenceLinks={[
     {name: "BaseResponse", url: "../../../typedoc/interfaces/BaseResponse/"},

@@ -16,7 +16,7 @@ The tidy CSV and standard JSON downloads do not include provenance graphs. If yo
 
 ![Tidy export](./img/data-export/tidy-export.png)
 
-3. The **CSV Exporter** will open, where you can select the columns to export. A preview of the first five rows of the output CSV will be displayed.
+3. The **CSV Exporter** will open, where you can select the columns to export. Hover over or focus a field under **Optional columns** to see a short description of what it adds. A preview of the first five rows of the output CSV will be displayed.
 
 4. Once ready, click the **Download** button at the bottom right.
 

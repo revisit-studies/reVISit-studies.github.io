@@ -26,10 +26,11 @@ However, we are considering making hosting available in a future version to furt
 
 ### Q: I need a specific type of form element that's not in the library, what can I do?
 
-A: There are a few ways you could handle that:
+A: Use a [custom form element](./designing-studies/responses/custom-form-elements.md). It is a React component you write that reVISit treats like a built-in response, so it gets validation, correct answers, data storage, provenance tracking, and replay.
 
-- You could add a form element as part of the core reVISit code. If you do so, consider submitting a PR that we can integrate back into reVISit.
-- You could write a custom web page or React component that does exactly what you want. In that case be mindful that you will also have to handle data storage and provenance tracking yourself, which are “free” if you use a standard reVISit form element.
+If the answer comes from interacting with the stimulus itself, such as clicking a bar in a chart, build the stimulus as a custom web page or [React component](./designing-studies/components/react.md) and report the answer to reVISit instead.
+
+If you build a form element that others could use, consider submitting a PR that adds it to reVISit.
 
 ### Q: I already have a website where I'd like to host reVISit. How can I use reVISit in an already existing website?
 
@@ -96,6 +97,6 @@ A: There are several strategies to ensure balanced participant numbers between c
 
 ### Q: Why does my participant data appear on the deployed site but not in my local dashboard?
 
-A: The technical answer is that when running locally with yarn serve, reVISIT prefixes all Firestore collections with dev-, while the deployed production site uses prod-. This means your local dashboard will look for data in dev-studyId and won't find data collected by the production site, which is stored under prod-studyId.
+A: The technical answer is that when running locally with yarn serve, reVISit prefixes all Firestore collections with dev-, while the deployed production site uses prod-. This means your local dashboard will look for data in dev-studyId and won't find data collected by the production site, which is stored under prod-studyId.
 
 To view production data locally, run `yarn build && npx vite preview` instead of yarn serve. Note that setting NODE_ENV=production will not fix this, as the prefix is driven by Vite's import.meta.env.DEV flag, which is only set to false when running a production build.

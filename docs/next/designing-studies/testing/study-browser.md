@@ -73,5 +73,16 @@ These icons appear for an individual task response when an Analyst views Partici
 ### Other Controls
 
 - **Chevron:** Expand or collapse a block.
-- **Info icon:** Hover to view the component description, parameters, configured response, and—when available—recorded and correct answers.
 - **Copy icon:** Copy the participant ID from the ID column.
+
+
+### Component Details
+
+The collapsible **Component details** panel at the bottom of the Study Browser shows the component that is currently displayed. Click its header to expand or collapse it. It has these sections:
+
+- **Parameters:** The component's parameters.
+- **Responses:** Each configured response. Hover over a response to highlight it on the page.
+- **Correct Answer:** The configured correct answers, if any.
+- **Participant Answer:** The recorded answers, when the component has been answered.
+- **Description:** The component's `description`, when set.
+- **Task Meta:** The component's `meta` object, when set.

@@ -56,13 +56,15 @@ You cannot save a new stage maximum or manual condition target below the number 
 
 ## Timing Out Ongoing Participants
 
-To review participants who have not finished, click a nonzero **Current** count in the stage table or a condition row. The **In-Progress Participants** dialog lists participants for that stage or condition, with their participant number, ID, and elapsed time. If the assignment's start time is unavailable, it shows **Length unavailable**.
+To review participants who have not finished, click a nonzero **Current** count in the stage table or a condition row, or click **Review** in the participant table's toolbar. The **In-Progress Participants** dialog lists participants for that stage or condition, with their participant number, ID, and elapsed time. If the assignment's start time is unavailable, it shows **Length unavailable**.
 
 Click **Time Out** beside a participant to reject them with the reason **Timed out by admin**. Their collected data is retained, their sequence assignment becomes available for reuse, and they no longer count toward stage or condition capacity. This frees a place for a replacement when the recruitment settings allow one.
 
 :::warning
-**Time Out** is a manual action; elapsed time alone does not expire a session. A participant who is still working discovers the rejection on their next save. Review the participant before freeing their place.
+**Time Out** is a manual action; elapsed time alone does not expire a session unless [auto-timeout](../analysis/live-monitor.md#automatically-release-participant-slots) is enabled. A participant who is still working discovers the rejection on their next save. Review the participant before freeing their place.
 :::
+
+Unlike **Time Out**, auto-timeout releases a participant's place without rejecting them, so they can still finish. Auto-timed-out participants are not listed in the **In-Progress Participants** dialog. To undo a manual time out, [undo the rejection](../analysis/participant-view.md#rejecting-participants).
 
 ## When Admission Is Closed
 

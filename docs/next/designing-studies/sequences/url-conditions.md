@@ -9,6 +9,10 @@ To pass conditions, use the `condition` query parameter, for example `/path/to/s
 Conditions will be available as a column in your data automatically.
 :::
 
+:::tip
+If your design uses [between-subject factors](./factors.md#between-subject-factors) instead of conditional blocks, a link can assign a factor level directly, such as `?fontSize=48px`. See [Assigning Levels with Study Links](./factors.md#assigning-levels-with-study-links).
+:::
+
 To define conditional blocks, use `"conditional": true` on a block in `sequence`, and give that block an `id`. The `id` is the condition name used in the URL.
 
 ```json title="public/demo-condition/config.json"

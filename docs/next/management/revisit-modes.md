@@ -24,6 +24,8 @@ To test recording, turn on **Data Collection** in the study's **Manage** tab.
 
 When the development mode is enabled, any user will be able to access the study's “study browser”. This allows users to move between any two components in the study freely. This is especially useful when you are disseminating your study after all data collection has completed and you'd like to share your study with the broader public.
 
+Development mode also helps when a study fails to start in a browser that has saved progress in it. If the **ReVISit could not load** screen appears while starting the study, it offers **Start a new session** next to **Retry**. This discards the browser's saved session and starts a new participant; data already stored for the earlier participant is kept. The option is not shown when development mode is off or when the URL specifies a participant ID.
+
 ## Share Data and Make Analytics Interface Public
 
 The analytics interface provides administrators with a way to view, download, and manage study data. When enabling this mode, all the data for this particular study will be viewable by the broader public. This means that anybody can view the participants, see the answers given, and download all the data.

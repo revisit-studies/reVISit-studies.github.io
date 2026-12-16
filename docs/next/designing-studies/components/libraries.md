@@ -92,7 +92,7 @@ Here's another example overriding the sidebar setting:
 "components": {
   "sam-pleasure-no-sidebar": {
     "baseComponent": "$sam.components.pleasure",
-    "withSidebar": true,
+    "withSidebar": false,
     "nextButtonLocation": "belowStimulus"
   }
 },
@@ -110,42 +110,23 @@ Beyond the libraries we provide, you can also define your own libraries in your 
 
 A natural starting point for creating libraries is if you find yourself creating components that could be re-used across your own studies, or be shared with the broader community. Let's say you have two custom created components, `A.tsx` and `B.tsx`, and you want to turn them into a library.
 
-Here is an overview of the folders you will be creating:
+Suppose you create a new library called `my-library`:
 
-```
-study/
-|- public/
-|  |- basic-questionnaire-study/
-|  |- ...
-|  |- libraries/
-|     |- adaptive-vlat/
-|     |- ...
-|     |- my-library/                     <- NEW FOLDER (STEP 2)
-|     |- ...
-|  |- library-adaptive-vlat/
-|  |- ...
-|  |- library-my-library/                <- NEW FOLDER (STEP 3)
-|- src/
-|  |- analysis/
-|  |- ...
-|  |- public/
-|    |- demo-html/
-|    |- ...
-|    |- libraries/
-|       |- mini-vlat/
-|       |- ...
-|       |- my-library/assets/            <- NEW FOLDER (STEP 1)
-```
+1. **Add the library config.** Create `public/libraries/my-library/config.json`, following [LibraryConfig](https://revisit.dev/docs/typedoc/interfaces/LibraryConfig/). Define the library's `components` and `sequences`. Put images and other assets in `public/libraries/my-library/assets/`. If the library uses React components, such as `A.tsx` and `B.tsx`, put them in `src/public/libraries/my-library/assets/`, since React component paths are relative to `src/public/`.
+2. **Describe the library.** Add a clear `description` to the library config, and optionally longer Markdown text in `additionalDescription`. When the library is based on published work, also add:
+    - `reference`: the citation in IEEE reference style.
+    - `doi`: the bare DOI, such as `10.1016/0005-7916(94)90063-9`, without a `doi:` prefix or `https://doi.org/`.
+    - `externalLink`: the canonical project or supporting website.
 
-Suppose you create a new library called `my-library`.
+    Check these values against the original source and make sure each `doi` and `externalLink` resolves.
+3. **Generate the example study.** Run `yarn generate-library-examples`. For each library that doesn't have an example study yet, the script creates `public/library-my-library/` with a `config.json` that imports the library and shows an introduction page. It also regenerates the library documentation, including the introduction page `public/library-my-library/assets/my-library.md`, from the library config. Existing example studies are left unchanged, apart from this Markdown file.
+4. **Finish the example study.** In `public/library-my-library/config.json`:
+    - Give the study a readable title in the `ACRONYM: Full Name` form, such as `SAM: Self-Assessment Manikin`, and use the same title as the first heading of `assets/my-library.md`. Edit the library config, not this Markdown file, to change the rest of the page: the next run of the script overwrites everything but the title.
+    - Add the library's components or sequences to the `sequence`, for example `"$my-library.sequences.full"`.
+    - Keep `"withSidebar": false` unless the library places content in the sidebar, for example responses with `"location": "sidebar"`.
+5. **Register the example study** in `public/global.json`, as described in [Registering the Study](../../getting-started/your-first-study.md#registering-the-study).
 
-1. **STEP 1**. Create a folder: `src/public/libraries/my-library/assets`.
-    - The components that will make up your library, e.g., `A.tsx`, `B.tsx` as well as any image or video files that go into these components, will sit in this folder.
-2. **STEP 2**. Create a folder: `public/libraries/my-library`.
-    - Initialize a `config.json` file within this newly created folder. This `config.json` should follow [LibraryConfig](https://revisit.dev/docs/typedoc/interfaces/LibraryConfig/).
-3. **STEP 3**. Create a folder: `public/library-my-library`.
-    - Initialize a `config.json` file within this newly created folder. This config file should follow how a study configuration is typically defined (see [StudyConfig](https://revisit.dev/docs/typedoc/interfaces/StudyConfig/)) for more details.
-    - A typical practice is to include some introductory information before showcasing the full library. To achieve this, create an `introduction.md` file and place it in `public/libraries/my-library/assets/`.
+See the [SAM library](https://github.com/revisit-studies/study/tree/dev/public/libraries/sam) and its [example study](https://github.com/revisit-studies/study/tree/dev/public/library-sam) for a complete example.
 
 We are happy to **accept community contributions for libraries!** If you have a library that you think would be useful for others, please reach out to us and we will help you merge it into our repository.
 

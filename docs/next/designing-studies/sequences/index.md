@@ -11,7 +11,7 @@ Every study has a sequence. The other pages in this section either generate part
 | Show components in a fixed or random order, counterbalance them with a Latin square, show a subset of trials, add attention checks and breaks, or skip ahead based on answers | [Study Sequence](./study-sequences.md) |
 | Combine conditions and stimuli into trials without listing each one by hand, or assign each participant to one condition of a between-subject design | [Factors](./factors.md) |
 | Choose the next trial from previous answers, as in adaptive testing or a staircase procedure | [Dynamic Blocks](./dynamic-blocks.md) |
-| Assign participants to a condition through the study link, for example with a separate link for each condition | [URL Conditions](./url-conditions.md) |
+| Assign participants to a condition through the study link, for example with a separate link for each condition | [URL Conditions](./url-conditions.md), or [between-subject factor levels in the link](./factors.md#assigning-levels-with-study-links) |
 | Keep values that change during the study, such as a remaining budget or a running score, and use them to show questions or choose blocks | [Global Variables](./global-variables.md) |
 
 ## How They Fit Together

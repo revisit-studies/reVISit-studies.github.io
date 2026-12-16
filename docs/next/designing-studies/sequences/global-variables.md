@@ -231,7 +231,7 @@ An [HTML stimulus](../components/html.md) reads values through `Revisit.onGlobal
 <html lang="en">
 <head>
   <title>Budget</title>
-  <script src="../../../revisitUtilities/revisit-communicate.js"></script>
+  <script src="../../revisitUtilities/revisit-communicate.js"></script>
 </head>
 <body>
   <p>Remaining budget: <output id="budget"></output></p>
@@ -296,4 +296,15 @@ In [Participant Replay](../../analysis/participant-replay.md), the **Submission 
 
 Use one active browser session per Participant. Simultaneous editing across tabs or devices is not supported; stale cloud writes are rejected rather than combined.
 
-For a working example, see the [templating demo source](https://github.com/revisit-studies/study/tree/123d955d16001042bef5af6edb63fa32dfc92abb/public/demo-templating), which carries a shared budget through Markdown, React, and HTML.
+For a working example, see the [templating demo source](https://github.com/revisit-studies/study/tree/main/public/demo-templating), which carries a shared budget through Markdown, React, and HTML.
+
+import StructuredLinks from '@site/src/components/StructuredLinks/StructuredLinks.tsx';
+
+<StructuredLinks
+  demoLinks={[
+    {name: "Templating Demo", url: "https://revisit.dev/study/demo-templating/"}
+  ]}
+  codeLinks={[
+    {name: "Templating Code", url: "https://github.com/revisit-studies/study/tree/main/public/demo-templating"}
+  ]}
+/>
