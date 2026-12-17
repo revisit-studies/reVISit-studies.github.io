@@ -72,10 +72,14 @@ Video playback can depend on the browser used to record it. When a screen or web
 
 ## Paused and Muted Recordings
 
-If a study lets Participants [pause recordings](../designing-studies/recording/recording-audio.md#pausing-recordings) or uses [click-to-record](../designing-studies/recording/recording-audio.md#click-to-record), the audio timeline of a task with recorded audio marks when recording was paused or muted:
+The timeline of each task marks when recording was paused or muted, and when the Participant left the study, with a legend below the timeline:
 
-- **Paused** intervals are shaded orange across the waveform. During a pause, screen and webcam recordings show black frames and audio is silent.
-- **Muted** intervals, when the microphone was muted, appear as a gray bar along the bottom of the waveform.
+- **Recordings paused:** an orange, hatched band across the whole timeline, also for tasks without audio. This appears if the study lets Participants [pause recordings](../designing-studies/recording/recording-audio.md#pausing-recordings). During a pause, screen and webcam recordings show black frames and audio is silent.
+- **Microphone muted:** a bar on the audio row, for example with [click-to-record](../designing-studies/recording/recording-audio.md#click-to-record).
+- **Browsed away:** a gray band on the lower row while the study page was hidden, for example because the Participant switched to another tab.
+- **Study out of focus:** a blue band on the lower row while the study tab was recorded but another window had focus. Dashed bands are estimates.
+
+![The replay timeline of a task. An orange, hatched band labeled Paused covers most of the timeline, and a blue band on the lower row marks when the study was out of focus. A legend below the timeline explains Recordings paused and Study out of focus.](./img/participant-replay/replay-paused-timeline.png)
 
 Hover over an interval to see its start and end time, for example "Recordings paused from 00:12 to 00:30" or "Microphone muted from 00:05 to 00:09".
 

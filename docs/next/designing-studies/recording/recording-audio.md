@@ -69,6 +69,8 @@ Set `allowPauseRecording` to `true` to let participants pause and resume recordi
 
 Participants pause from the recording panel with **Pause all recordings**, which pauses every active recording at once: screen, webcam, and microphone. While paused, the recordings keep running but capture black video frames and silent audio, so the recordings stay aligned with the task timeline. If recording stays paused, a reminder appears after a few seconds that points to **Resume all recordings**.
 
+<img src={require('./img/recording-audio/recording-paused.png').default} alt="The recording panel, opened from the header, reads Recording paused. It lists Screen and Webcam as Not recording and Microphone as Paused, above a red Resume all recordings button." width="414" />
+
 A pause carries over to the next task if that task also allows pausing. When the participant reaches a component that does not allow pausing, recording resumes automatically. Pauses are saved as `recording` entries in each task's window events and shown in [Participant Replay](../../analysis/participant-replay.md#paused-and-muted-recordings).
 
 :::caution
