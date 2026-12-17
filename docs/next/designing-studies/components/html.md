@@ -107,7 +107,9 @@ This bar chart from the HTML demo draws the bars it receives and sends the value
 
 Try the [bar chart trial](https://revisit.dev/study/demo-html/reviewer-bar-chart-1) in the HTML demo. The [React demo](./react.md#sending-data-to-and-from-revisit) draws the same chart as a React component. The [full demo file](https://github.com/revisit-studies/study/blob/main/public/demo-html/assets/bar-chart-interaction.html) also highlights the selected bar and adapts to dark mode.
 
-`Revisit.postAnswers` only fills responses of type `reactive` ([`ReactiveResponse`](../../typedoc/interfaces/ReactiveResponse.md)). Add one whose `id` matches the key the page sends. ReVISit shows the latest value below the stimulus, and because responses are required by default, **Next** stays disabled until the page has sent an answer. If participants select **Next** first, they see: “Please finish the embedded activity to continue.”
+To make a value from `Revisit.postAnswers` a response, add a response of type `reactive` ([`ReactiveResponse`](../../typedoc/interfaces/ReactiveResponse.md)) whose `id` matches the key the page sends. ReVISit shows the latest value below the stimulus, and because responses are required by default, **Next** stays disabled until the page has sent an answer. If participants select **Next** first, they see: “Please finish the embedded activity to continue.”
+
+A key that doesn't match any response is still saved with the trial's answers, but reVISit doesn't show or validate it. Use such keys for values the page decides at runtime, such as a randomly chosen condition, and pass them to a scoring function; see [Scoring Against Values from the Stimulus](../responses/answers-trainings.md#scoring-against-values-from-the-stimulus). The page can't answer responses that reVISit renders itself, such as buttons or radio questions in the reVISit Spec. ReVISit ignores keys that match those responses.
 
 ```json title="public/demo-html/config.json"
 "bar-chart-1": {

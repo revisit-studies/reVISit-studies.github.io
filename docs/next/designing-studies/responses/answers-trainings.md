@@ -196,6 +196,16 @@ A response with a `score` export can be graded even when the component has no `c
 
 The Analyst timeline and sidebar correctness status use the checked result; the tidy CSV `score` column holds saved fractional custom scores as rounded percentage text. See [Data Export](../../analysis/data-export.md#download-as-tidy-csv). When a Participant selects **Next**, ReVISit calculates and saves a custom score for an answered response with a scoring module, even if the Participant did not select **Check Answer** and even if the response has no `correctAnswer`. **Check Answer** can save the score earlier. A blank tidy `score` means no custom score was saved for that response, such as when it was unanswered or had no scoring module.
 
+### Scoring Against Values from the Stimulus
+
+If the answer is known ahead of time, put it in the reVISit Spec, for example with [factors](../sequences/factors.md) or per-trial `parameters`, and use a [templated](../components/templating.md) `correctAnswer`. If only an [HTML stimulus](../components/html.md) knows the answer, have the page send it with `Revisit.postAnswers` and compare against it in `score`. The key doesn't need a matching response, because `values` includes every key the page sends. For a page that sends `{ inkColor }` beside buttons declared in the reVISit Spec:
+
+```ts title="src/public/my-study/assets/scoreInkColor.ts"
+export function score(value: unknown, values: Record<string, unknown>) {
+  return typeof values.inkColor === 'string' ? value === values.inkColor : null;
+}
+```
+
 ## Check Answer
 
 When you set `provideFeedback` to `true` on a component with a `correctAnswer` or response scoring module, a “Check Answer” button appears next to the Next button. Participants can click this button to see if their answer meets the correctness threshold before moving on.
