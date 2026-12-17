@@ -196,6 +196,51 @@ A response with a `score` export can be graded even when the component has no `c
 
 The Analyst timeline and sidebar correctness status use the checked result; the tidy CSV `score` column holds saved fractional custom scores as rounded percentage text. See [Data Export](../../analysis/data-export.md#download-as-tidy-csv). When a Participant selects **Next**, ReVISit calculates and saves a custom score for an answered response with a scoring module, even if the Participant did not select **Check Answer** and even if the response has no `correctAnswer`. **Check Answer** can save the score earlier. A blank tidy `score` means no custom score was saved for that response, such as when it was unanswered or had no scoring module.
 
+### Scoring Against Values from the Stimulus
+
+A fixed `correctAnswer` only works when the reVISit Spec knows the answer ahead of time. If an [HTML stimulus](../components/html.md) decides the answer at runtime, for example by picking a condition at random, send that value back with `Revisit.postAnswers` and compare against it in `score`. The value doesn't need a matching response: `values` includes every key the page sends.
+
+In this Stroop-style trial, the page picks an ink color at random and sends it back. The trial also saves the ink color with the answer:
+
+```html title="public/my-study/assets/stroop.html (script excerpt)"
+<script src="../../revisitUtilities/revisit-communicate.js"></script>
+<script>
+  const colors = ['red', 'green', 'blue'];
+  const inkColor = colors[Math.floor(Math.random() * colors.length)];
+  // ... draw a color word in inkColor ...
+  Revisit.postAnswers({ inkColor });
+</script>
+```
+
+Participants answer with buttons in the reVISit Spec, and the buttons response points at a scoring module:
+
+```json title="public/my-study/config.json (component excerpt)"
+"stroop-trial": {
+  "type": "website",
+  "path": "my-study/assets/stroop.html",
+  "provideFeedback": true,
+  "response": [
+    {
+      "id": "selected-color",
+      "type": "buttons",
+      "prompt": "What color is the ink?",
+      "location": "belowStimulus",
+      "options": ["red", "green", "blue"],
+      "path": "my-study/assets/scoreInkColor.ts"
+    }
+  ]
+}
+```
+
+```ts title="src/public/my-study/assets/scoreInkColor.ts"
+export function score(value: unknown, values: Record<string, unknown>) {
+  if (typeof values.inkColor !== 'string') return null;
+  return value === values.inkColor;
+}
+```
+
+Returning `null` before the page has sent `inkColor` leaves the response ungraded instead of marking it incorrect.
+
 ## Check Answer
 
 When you set `provideFeedback` to `true` on a component with a `correctAnswer` or response scoring module, a “Check Answer” button appears next to the Next button. Participants can click this button to see if their answer meets the correctness threshold before moving on.
