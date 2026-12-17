@@ -198,48 +198,13 @@ The Analyst timeline and sidebar correctness status use the checked result; the 
 
 ### Scoring Against Values from the Stimulus
 
-A fixed `correctAnswer` only works when the reVISit Spec knows the answer ahead of time. If an [HTML stimulus](../components/html.md) decides the answer at runtime, for example by picking a condition at random, send that value back with `Revisit.postAnswers` and compare against it in `score`. The value doesn't need a matching response: `values` includes every key the page sends.
-
-In this Stroop-style trial, the page picks an ink color at random and sends it back. The trial also saves the ink color with the answer:
-
-```html title="public/my-study/assets/stroop.html (script excerpt)"
-<script src="../../revisitUtilities/revisit-communicate.js"></script>
-<script>
-  const colors = ['red', 'green', 'blue'];
-  const inkColor = colors[Math.floor(Math.random() * colors.length)];
-  // ... draw a color word in inkColor ...
-  Revisit.postAnswers({ inkColor });
-</script>
-```
-
-Participants answer with buttons in the reVISit Spec, and the buttons response points at a scoring module:
-
-```json title="public/my-study/config.json (component excerpt)"
-"stroop-trial": {
-  "type": "website",
-  "path": "my-study/assets/stroop.html",
-  "provideFeedback": true,
-  "response": [
-    {
-      "id": "selected-color",
-      "type": "buttons",
-      "prompt": "What color is the ink?",
-      "location": "belowStimulus",
-      "options": ["red", "green", "blue"],
-      "path": "my-study/assets/scoreInkColor.ts"
-    }
-  ]
-}
-```
+If the answer is known ahead of time, put it in the reVISit Spec, for example with [factors](../sequences/factors.md) or per-trial `parameters`, and use a [templated](../components/templating.md) `correctAnswer`. If only an [HTML stimulus](../components/html.md) knows the answer, have the page send it with `Revisit.postAnswers` and compare against it in `score`. The key doesn't need a matching response, because `values` includes every key the page sends. For a page that sends `{ inkColor }` beside buttons declared in the reVISit Spec:
 
 ```ts title="src/public/my-study/assets/scoreInkColor.ts"
 export function score(value: unknown, values: Record<string, unknown>) {
-  if (typeof values.inkColor !== 'string') return null;
-  return value === values.inkColor;
+  return typeof values.inkColor === 'string' ? value === values.inkColor : null;
 }
 ```
-
-Returning `null` before the page has sent `inkColor` leaves the response ungraded instead of marking it incorrect.
 
 ## Check Answer
 
