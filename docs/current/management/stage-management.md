@@ -4,7 +4,7 @@
 
 Stage Management helps you organize participants into different parts of your study. It’s useful for studies that have multiple sections or happen over time. Using stages makes it easier to track, filter, and analyze participants based on when they took part in the study, either as a pilot participant or during different phases of data collection. Stage names are included in the participant data export, so you can use them to group participants in your analysis.
 
-You can also [limit how many participants](#controlling-recruitment) a stage admits. If your study uses [between-subject factors](../designing-studies/factors.md#between-subject-factors), you can set these limits for each condition.
+You can also [limit how many participants](#controlling-recruitment) a stage admits. If your study uses [between-subject factors](../designing-studies/sequences/factors.md#between-subject-factors), you can set these limits for each condition.
 
 ## Getting Started
 
@@ -33,7 +33,7 @@ The active stage determines where new participants will be added. Click **Inacti
 
 The stage table shows, for each stage, how many participants are in progress (**Current**), have finished (**Completed**), and the sum of both against the stage's maximum (**Total / Maximum**). Rejected participants are not counted.
 
-If your study uses [between-subject factors](../designing-studies/factors.md#between-subject-factors), the **participant limits** panel shows the same counts for each condition in the active stage. Each stage counts only its own participants.
+If your study uses [between-subject factors](../designing-studies/sequences/factors.md#between-subject-factors), the **participant limits** panel shows the same counts for each condition in the active stage. Each stage counts only its own participants.
 
 ## Controlling Recruitment
 
@@ -56,13 +56,15 @@ You cannot save a new stage maximum or manual condition target below the number 
 
 ## Timing Out Ongoing Participants
 
-To review participants who have not finished, click a nonzero **Current** count in the stage table or a condition row. The **In-Progress Participants** dialog lists participants for that stage or condition, with their participant number, ID, and elapsed time. If the assignment's start time is unavailable, it shows **Length unavailable**.
+To review participants who have not finished, click a nonzero **Current** count in the stage table or a condition row, or click **Review** in the participant table's toolbar. The **In-Progress Participants** dialog lists participants for that stage or condition, with their participant number, ID, and elapsed time. If the assignment's start time is unavailable, it shows **Length unavailable**.
 
 Click **Time Out** beside a participant to reject them with the reason **Timed out by admin**. Their collected data is retained, their sequence assignment becomes available for reuse, and they no longer count toward stage or condition capacity. This frees a place for a replacement when the recruitment settings allow one.
 
 :::warning
-**Time Out** is a manual action; elapsed time alone does not expire a session. A participant who is still working discovers the rejection on their next save. Review the participant before freeing their place.
+**Time Out** is a manual action; elapsed time alone does not expire a session unless [auto-timeout](../analysis/live-monitor.md#automatically-release-participant-slots) is enabled. A participant who is still working discovers the rejection on their next save. Review the participant before freeing their place.
 :::
+
+Unlike **Time Out**, auto-timeout releases a participant's place without rejecting them, so they can still finish. Auto-timed-out participants are not listed in the **In-Progress Participants** dialog. To undo a manual time out, [undo the rejection](../analysis/participant-view.md#rejecting-participants).
 
 ## When Admission Is Closed
 

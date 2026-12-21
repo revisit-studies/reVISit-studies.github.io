@@ -62,7 +62,7 @@ The [study configuration](../typedoc/interfaces/StudyConfig.md) includes compone
 
 ```python
 study = rvt.studyConfig(
-    schema="https://raw.githubusercontent.com/revisit-studies/study/v3.0.0/src/parser/StudyConfigSchema.json",
+    schema="https://raw.githubusercontent.com/revisit-studies/study/v3.1.0/src/parser/StudyConfigSchema.json",
     studyMetadata=metadata, uiConfig=ui, sequence=sequence,
 )
 print(study)

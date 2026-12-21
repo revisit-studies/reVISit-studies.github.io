@@ -22,7 +22,7 @@ Before editing the replication reVISit Spec, open [`public/global.json`](https:/
 
 ```json title="public/global.json"
 {
-  "$schema": "https://raw.githubusercontent.com/revisit-studies/study/v3.0.0/src/parser/GlobalConfigSchema.json",
+  "$schema": "https://raw.githubusercontent.com/revisit-studies/study/v3.1.0/src/parser/GlobalConfigSchema.json",
   "configsList": [
     "tutorial",
     "tutorial-replication"
@@ -210,7 +210,7 @@ Add the third practice trial to the sequence:
   }
 ```
 
-All three practice trials use [`provideFeedback`](../designing-studies/answers-trainings.md), so participants can learn what the task is asking before the study moves on to the next section.
+All three practice trials use [`provideFeedback`](../designing-studies/responses/answers-trainings.md), so participants can learn what the task is asking before the study moves on to the next section.
 
 ![The replication study with all three practice trials](./img/replication-config.json/step5.png)
 

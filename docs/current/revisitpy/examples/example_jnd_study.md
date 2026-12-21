@@ -4,7 +4,7 @@ In this example, we'll create a full two-alternative forced choice (2AFC) study 
 
 You'll see that we have a section which uses the `revisitpy` Widget. This widget is a fully interactive Jupyter notebook widget which allows us to preview the created study directly in the notebook. You'll notice that we also utilize the `revisitpy-server` package. This is to simplify the process of viewing our widget. Specifically, it removes the requirement of having a version of the reVISit repository running locally on your computer.
 
-[1] Harrison, Lane, Fumeng Yang, Steven Franconeri, and Remco Chang. "Ranking visualizations of correlation using weber's law." IEEE transactions on visualization and computer graphics 20, no. 12 (2014): 1943-1952.
+[1] Harrison, Lane, Fumeng Yang, Steven Franconeri, and Remco Chang. “Ranking visualizations of correlation using weber's law.” IEEE transactions on visualization and computer graphics 20, no. 12 (2014): 1943-1952.
 
 We'll start by defining the basic structure of the study:
 
@@ -231,7 +231,7 @@ my_vega_spec = create_vega_chart('parallelPlot', 20, [0.3,0.9])
 
 The `component_function` is used to transform every component in a given sequence to any new component. If we have a sequence that is the correct _structure_, then we call the `component()` method on that sequence and pass in the desired `component_function`. Any `meta` attributes in the original components are passed in as arguments to the `component_function`.
 
-We'll create a component function which takes in the visualization type, the correlation values, and the number of points and returns the correct vega specification component. Additionally, we append signals directly into the vega spec so that we can detect the user's right and left arrow keys. Instead of the user having to choose "left" or "right" in some drop down, the user will be able to use the left and right arrow keys to pick the chart. We add an additional signal to "highlight" the selected chart with a thick blue border. Finally, since we specified "nextOnEnter" as "True" in the "uiConfig", the user will also be able to proceed to the next component by pressing the "Enter" key. All of this combined creates a seamless study experience.
+We'll create a component function which takes in the visualization type, the correlation values, and the number of points and returns the correct vega specification component. Additionally, we append signals directly into the vega spec so that we can detect the user's right and left arrow keys. Instead of the user having to choose “left” or “right” in some drop down, the user will be able to use the left and right arrow keys to pick the chart. We add an additional signal to “highlight” the selected chart with a thick blue border. Finally, since we specified “nextOnEnter” as “True” in the “uiConfig”, the user will also be able to proceed to the next component by pressing the “Enter” key. All of this combined creates a seamless study experience.
 
 ```python
 def component_function(visType=None, numPoints=None, corrValues=None):
@@ -302,7 +302,7 @@ def component_function(visType=None, numPoints=None, corrValues=None):
 
 Here we generate the different combinations of the correlation values that we'd like (every combination of two numbers between 0 and 1 with precision 1). Then, we generate a fixed order sequence and being the permutations over our factors. We first permute over the visualization type, then over the number of points, then over all possible correlation value pairs.
 
-When we permute over these factors, the corresponding factored will be added to the `meta` attributes of each component. By the end of these three permutations, we will have components that have 'visType', 'numPoints', and 'corrValues' key-value pairs in their `meta` attribute. Before calling the `component` method, these are all "filler" or "placeholder" components with no real value aside from their metadata attributes. Once we call the `component` method, each component is passed through the inputted `component_function` which will take the existing metadata as arguments. Thus, by the end of this method chaining, each component will be the correct vega component.
+When we permute over these factors, the corresponding factored will be added to the `meta` attributes of each component. By the end of these three permutations, we will have components that have 'visType', 'numPoints', and 'corrValues' key-value pairs in their `meta` attribute. Before calling the `component` method, these are all “filler” or “placeholder” components with no real value aside from their metadata attributes. Once we call the `component` method, each component is passed through the inputted `component_function` which will take the existing metadata as arguments. Thus, by the end of this method chaining, each component will be the correct vega component.
 
 After we have finished generating the sequence, we add the entire component block to an a sequence only containing the introduction.
 
@@ -371,7 +371,7 @@ w
 
 Now that we have the widget running, we can check out some sample data that would be generated from a user. Start by going through a small portion of the study. Once you've gone through the desired number of components inside the widget, navigate to the analysis dashboard using the 'Analysis' tab in the upper left-hand corner. Here you'll see individual participants and the data that they've generated.
 
-From here, we can export this data back into our Jupyter notebook. Start by clicking the "Download as Tidy CSV" on the right-hand side above the table. Here you'll be shown a preview of the CSV file with some additional options to truncate the data. In the bottom right-hand corner, you'll see a button with the Python icon. Clicking on this button will send the Tidy CSV back to the Jupyter notebook. Once the button is clicked, we can preview the data like so:
+From here, we can export this data back into our Jupyter notebook. Start by clicking the “Download as Tidy CSV” on the right-hand side above the table. Here you'll be shown a preview of the CSV file with some additional options to truncate the data. In the bottom right-hand corner, you'll see a button with the Python icon. Clicking on this button will send the Tidy CSV back to the Jupyter notebook. Once the button is clicked, we can preview the data like so:
 
 ```python
 df = w.get_df()

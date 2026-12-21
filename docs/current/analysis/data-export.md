@@ -16,7 +16,7 @@ The tidy CSV and standard JSON downloads do not include provenance graphs. If yo
 
 ![Tidy export](./img/data-export/tidy-export.png)
 
-3. The **CSV Exporter** will open, where you can select the columns to export. A preview of the first five rows of the output CSV will be displayed.
+3. The **CSV Exporter** will open, where you can select the columns to export. Hover over or focus a field under **Optional columns** to see a short description of what it adds. A preview of the first five rows of the output CSV will be displayed.
 
 4. Once ready, click the **Download** button at the bottom right.
 
@@ -30,13 +30,19 @@ Use the analysis status filters to include or exclude these groups before downlo
 
 ### Include Global Variables
 
-For studies using [Global Variables](../designing-studies/global-variables.md), the **CSV Exporter** offers three optional fields for active submissions:
+For studies using [Global Variables](../designing-studies/sequences/global-variables.md), the **CSV Exporter** offers three optional fields for active submissions:
 
 - `globalStoreBefore`: the values at trial entry, serialized as JSON.
 - `globalStoreAfter`: the trial's accepted resulting values, serialized as JSON.
 - `globalStoreOperations`: the accepted operations, including resolved operands and any configured operand definitions, serialized as JSON.
 
 Use the provenance ZIP download for the complete original and revised submission history; these Tidy fields describe the active submissions.
+
+### Interpreting task time
+
+The Tidy CSV reports time in milliseconds. `duration` is the elapsed time for a task. `cleanedDuration` subtracts time when the study page was hidden. Treat `-1` as missing and check `cleanedDurationStatus` for the reason.
+
+Sharing a browser tab can keep the page marked visible even when the Participant switches tabs. For these tasks, use `outOfFocusDuration` to see how long the window lacked focus. Clicking the address bar also counts. If `outOfFocusDurationStatus` says `estimated`, brief switches may be missed.
 
 ### Include Window Events
 
@@ -77,7 +83,7 @@ You may check more details [here](https://cran.r-project.org/web/packages/tidyr/
 :::
 
 ### Including Transcripts in Tidy CSV Export
-If your study includes [audio recording](../designing-studies/recording-audio.md), you can optionally include a transcript column in your tidy CSV export. This column contains the transcribed text from each trial, making it easy to analyze what participants said alongside their responses. This requires Firebase and [automatic transcription](../data-and-deployment/firebase/setup.md#adding-automatic-transcription-for-think-aloud-studies).
+If your study includes [audio recording](../designing-studies/recording/recording-audio.md), you can optionally include a transcript column in your tidy CSV export. This column contains the transcribed text from each trial, making it easy to analyze what participants said alongside their responses. This requires Firebase and [automatic transcription](../data-and-deployment/firebase/setup.md#adding-automatic-transcription-for-think-aloud-studies).
 
 Downloading transcripts for large datasets can take significant time. If you're downloading data for **50 or more participants** with transcripts, you'll see a warning about potential delays. The system fetches transcripts with concurrency limits to avoid overwhelming the browser.
 
@@ -118,7 +124,7 @@ To analyze provenance, use the provenance ZIP download button next to the other 
 
 ## Download Audio
 
-You can download audio files if you have enabled `recordAudio: true` in your study. To learn how to enable audio recording in your study, please visit [Recording Audio](../designing-studies/recording-audio.md).
+You can download audio files if you have enabled `recordAudio: true` in your study. To learn how to enable audio recording in your study, please visit [Recording Audio](../designing-studies/recording/recording-audio.md).
 
 ### Bulk-Download Participants' Audio
 
@@ -151,7 +157,7 @@ If a transcript is available in Firebase, the download includes it with the audi
 
 ## Download Screen and Webcam Recordings
 
-You can download recording video files if you have enabled `recordScreen: true` and/or `recordWebcam: true` in your study. To learn how to enable recording, please visit [Record Screen and Webcam](../designing-studies/record-screen.md).
+You can download recording video files if you have enabled `recordScreen: true` and/or `recordWebcam: true` in your study. To learn how to enable recording, please visit [Record Screen and Webcam](../designing-studies/recording/record-screen.md).
 
 ### Bulk-Download Participants' Recordings
 
@@ -165,7 +171,7 @@ You can download recording video files if you have enabled `recordScreen: true` 
 To download recordings from specific participants, select the participants in the table.
 :::
 
-The download creates a ZIP of the configured recording types.
+The download creates a ZIP. If **Screen recordings still processing** appears, you can select **Download partial ZIP** to get the available files without the listed recordings. For a complete ZIP, wait up to 15 minutes after upload and download again. This wait also applies to Firebase projects without [automatic conversion](../data-and-deployment/firebase/setup.md#screen-recording-conversion).
 
 ### Download Individual Participant's Recordings for a Specific Task
 
@@ -223,6 +229,6 @@ import StructuredLinks from '@site/src/components/StructuredLinks/StructuredLink
         {name: "Tidy Data", url: "https://cran.r-project.org/web/packages/tidyr/vignettes/tidy-data.html"},
         {name: "R", url: "https://www.r-project.org/other-docs.html"},
         {name: "Jupyter", url: "https://docs.jupyter.org/en/latest/"},
-        {name: "Recording Audio", url: "../../designing-studies/recording-audio/"}
+        {name: "Recording Audio", url: "../../designing-studies/recording/recording-audio/"}
     ]}
 />

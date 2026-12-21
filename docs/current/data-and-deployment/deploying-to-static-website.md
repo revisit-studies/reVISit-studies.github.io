@@ -1,6 +1,6 @@
 # Deploying To a Static Website
 
-Publish your study as a static website so Participants can open it in their browsers. First, complete the [installation guide](../getting-started/installation.md) and check that your study builds locally with `yarn build` or `npm run build`.
+Publish your study as a static website so Participants can open it in their browsers. First, complete the [installation guide](../getting-started/installation.md) and check that your study builds locally with `yarn build`.
 
 Before collecting Participant data, configure [your own Firebase or Supabase database](./connecting-to-cloud-database.md). Hosting the website does not create a database for you.
 
@@ -19,6 +19,8 @@ For example, a repository named `my-study` is published at `https://your-github-
 
 Check `VITE_BASE_PATH` in your deployment workflow. If it uses `${{ github.event.repository.name }}`, the path is set automatically. If your workflow builds using `.env` without setting a base path, set `VITE_BASE_PATH="/my-study/"` in `.env` to match your repository name.
 
+The workflow builds with the storage engine set in `.env`. To use a different engine for the deployed site without changing `.env`, add a repository variable named `VITE_STORAGE_ENGINE` under **Settings → Secrets and variables → Actions → Variables**, for example with the value `supabase`. The variable overrides `VITE_STORAGE_ENGINE` in `.env`; if it is missing or empty, the workflow uses `.env`. See [GitHub's instructions for creating configuration variables](https://docs.github.com/en/actions/learn-github-actions/variables).
+
 ### Enable and run the workflow
 
 1. Open your repository's **Actions** tab. If GitHub asks you to enable workflows for a fork, enable them. If **Deploy To GitHub Pages** is individually disabled, select it and choose **Enable workflow**, as described in [GitHub's workflow instructions](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/disable-and-enable-workflows).
@@ -27,9 +29,8 @@ Check `VITE_BASE_PATH` in your deployment workflow. If it uses `${{ github.event
 
    ![Enable workflows for a forked repository](./img/deploy_step2.jpg)
 
-2. Check that your repository has a `gh-pages` branch. The workflow needs this branch before publishing. If it does not exist, use the branch selector on the **Code** tab to create `gh-pages` from `main`. Reserve this branch for generated website files; keep study edits on `main` or `dev`.
-3. Commit and push your study and backend configuration to `main`. Alternatively, select **Actions → Deploy To GitHub Pages → Run workflow**, choose `main`, and select **Run workflow**. The workflow file must be on your repository's default branch for the manual button to appear. See [Manually running a workflow](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow).
-4. Wait for the `deploy-main` job to succeed. If it fails, open the failed step's log before continuing. The generated site should now be in `gh-pages`.
+2. Commit and push your study and backend configuration to `main`. Alternatively, select **Actions → Deploy To GitHub Pages → Run workflow**, choose `main`, and select **Run workflow**. The workflow file must be on your repository's default branch for the manual button to appear. See [Manually running a workflow](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow).
+3. Wait for the `deploy-main` job to succeed. If it fails, open the failed step's log before continuing. The generated site should now be in `gh-pages`; the workflow creates this branch on its first run if it doesn't exist. Reserve this branch for generated website files; keep study edits on `main` or `dev`.
 
 ### Publish the generated website
 
@@ -84,7 +85,7 @@ Then, on the next page, select GitHub. This will require you to authorize Netlif
 
 ![Netlify Demo](./img/netlify_steps/netlify_2.png)
 
-Search for the appropriate repo and then select it. This will bring up a configuration screen for the new Netlify project. You should enter a project name, which will determine the url (e.g., YOUR_PROJECT.netlify.app if your project name is YOUR_PROJECT). Scroll to the bottom of the screen and click "Deploy YOUR PROJECT NAME".
+Search for the appropriate repo and then select it. This will bring up a configuration screen for the new Netlify project. You should enter a project name, which will determine the url (e.g., YOUR_PROJECT.netlify.app if your project name is YOUR_PROJECT). Scroll to the bottom of the screen and click “Deploy YOUR PROJECT NAME”.
 
 The first build will take a bit, but once it runs, your experiment should be ready!
 
@@ -124,7 +125,7 @@ For a Render site served at the domain root, leave `VITE_BASE_PATH` unset or set
 VITE_BASE_PATH="/"
 ```
 
-Then, navigate to render.com. This will likely require you to sign in or to make an account. From the home page, create a new project. Select "Static Site" as the type of project you want to create.
+Then, navigate to render.com. This will likely require you to sign in or to make an account. From the home page, create a new project. Select “Static Site” as the type of project you want to create.
 
 ![Clicking the render navbar to pick a new project](./img/render_steps/render_0.png)
 

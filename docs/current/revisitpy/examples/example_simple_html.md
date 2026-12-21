@@ -272,6 +272,7 @@ import StructuredLinks from '@site/src/components/StructuredLinks/StructuredLink
 <StructuredLinks
     codeLinks={[
         {name: "HTML Input Code (3.0)", url: "https://github.com/revisit-studies/study/blob/v3.0.0/public/demo-html-input/config.json"},
+        {name: "HTML Demo (3.1)", url: "https://github.com/revisit-studies/study/blob/main/public/demo-html/config.json"},
         {name: "Simple HTML Code", url: "https://github.com/revisit-studies/revisitpy-examples/tree/main/example_simple_html"}
     ]}
     referenceLinks={[

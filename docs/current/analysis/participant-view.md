@@ -2,7 +2,7 @@
 
 The participant view displays the user data of a study in a table format. It is designed to allow researchers to inspect each record in detail.
 
-![Participant view](./img/participant-view.png)
+![The Participant View tab: stage, config, and participant status filters above a table of participants with status, stage, ID, duration, start time, correct answers, and metadata columns; one row is expanded to show the participant's sequence as a timeline](./img/participant-view.png)
 
 Each row represents a record of a participant in the study. It includes the participant's ID, status indicator, stage, metadata (resolution, user agent, IP address, language), time they spent, and count of correct answers.
 For each trial, all question IDs and corresponding answers are displayed in the same cell. The time the participant spent on the trial is shown in a separate cell.
@@ -11,4 +11,21 @@ The **Status** column distinguishes completed, in-progress, and rejected partici
 
 The analysis status filters include **Completed**, **In Progress**, **Rejected**, **Timed Out**, and **Completed Late**; all five are included by default. Deselect statuses to exclude them from the analysis and downloads. If a participant is rejected after an automatic timeout, their status is **Rejected**.
 
+If participants started the study with a [URL condition](../designing-studies/sequences/url-conditions.md), the filter bar also shows a **Condition** filter. Select **ALL** or one or more conditions to limit the analysis tabs and downloads to those participants. When the study's sequence uses conditions, participants who started without one are listed as `default`.
+
 You can quickly navigate to different studies by using the study switcher in the top right corner.
+
+## Rejecting Participants
+
+Reject participants whose data you want to exclude, for example because they did not follow the instructions. Only study administrators can reject participants or undo a rejection; for other users the buttons are disabled.
+
+1. Select one or more participants with the checkboxes in the table.
+2. Click **Reject Participant** (or **Reject Participants**). The button shows how many of the selected participants are not yet rejected.
+3. Optionally enter a reason under **Please enter the reason for rejection.** If you leave it empty, the reason is **Rejected by admin**.
+4. Confirm with **Reject Participant**.
+
+Rejected participants show an X icon in the **Status** column, with the reason below it. Their data is retained, and the **Rejected** status filter controls whether they are included in the analysis and downloads. Rejection frees the participant's place in [stage and condition limits](../management/stage-management.md#controlling-recruitment), and their sequence is reassigned to the next new participant. A participant who is still working discovers the rejection on their next save.
+
+To restore rejected participants, select them and click **Undo Reject Participant** (or **Undo Reject Participants**), then confirm. Undo fails once a new participant has been given the rejected participant's sequence, and restoring participants can leave your Latin squares unbalanced. A restored participant counts toward the limits again, even if that exceeds them.
+
+The participant replay footer has the same **Reject** and **Undo Reject** buttons for the participant being replayed.

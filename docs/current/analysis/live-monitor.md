@@ -34,7 +34,7 @@ While enabled, changes to the duration save when you leave the minutes field. Tu
 The duration is measured from the participant's assignment time, not their last response or activity. During data collection, ReVISit checks unfinished assignments in the current stage and times out those that have reached the duration when a new participant starts or when an administrator opens Live Monitor. If the stage is full when a new participant arrives, ReVISit first releases expired participants so the newcomer can be admitted. Reaching the duration alone does not trigger an update, and leaving Live Monitor open does not run a periodic check; reopen it to refresh timeouts.
 
 :::warning[Self-hosted Supabase]
-If your Supabase database was initialized with an older reVISit `revisit.sql`, apply the `utc-created-at.sql` migration described in the [Supabase storage and operations guide](https://github.com/revisit-studies/study/blob/3b5a7526c57cf2e8c17321bad2ac3b12bb002537/supabase/README.md#storage-and-ongoing-operations) before enabling auto-timeout. Without it, a database running outside UTC shifts participant start times and timeout deadlines.
+If your Supabase database was initialized with an older reVISit `revisit.sql`, apply the `utc-created-at.sql` migration described in the [Supabase storage and operations guide](https://github.com/revisit-studies/study/blob/main/supabase/README.md#storage-and-ongoing-operations) before enabling auto-timeout. Without it, a database running outside UTC shifts participant start times and timeout deadlines.
 :::
 
 Timed-out participants no longer count toward stage or condition limits. Their data is retained, and they can continue and finish normally. They appear as **Timed Out** until they finish, then as **Completed Late**. A late completion does not occupy a slot again, so the number of people who eventually finish can exceed the recruitment limit. Disabling auto-timeout does not restore slots already released.
@@ -45,7 +45,7 @@ If enabling auto-timeout reports that the stage contains legacy assignments with
 
 ### Automatic Timeout and Manual Time Out
 
-The existing manual **Time Out** action in the **In-Progress Participants** review dialog rejects the selected participant and returns their assignment for reuse. Their data is retained, but they are marked **Rejected** and cannot continue normally unless the rejection is undone. Use automatic timeout when you want to release capacity while still allowing a participant to finish. Auto-timed-out participants are excluded from the manual review list.
+The manual [**Time Out**](../management/stage-management.md#timing-out-ongoing-participants) action rejects a participant to free their place, so they cannot continue normally unless the rejection is undone. Use automatic timeout when you want to release capacity while still allowing a participant to finish.
 
 ## Tracking Participant Progress
 
@@ -55,7 +55,7 @@ For participants still in progress, question blocks show task status: green for 
 
 ![Live monitor](./img/live-monitor/live-monitor-in-progress.png)
 
-If your study uses a [dynamic block](../../typedoc/interfaces/DynamicBlock/), you’ll see a "?" instead of a percentage in the progress indicator. This happens because the total number of tasks in a dynamic study isn’t fixed and can’t be calculated ahead of time.
+If your study uses a [dynamic block](../../typedoc/interfaces/DynamicBlock/), you’ll see a “?” instead of a percentage in the progress indicator. This happens because the total number of tasks in a dynamic study isn’t fixed and can’t be calculated ahead of time.
 
 ![Live monitor dynamic block](./img/live-monitor/live-monitor-in-progress-dynamic.png)
 

@@ -3,9 +3,10 @@
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-ReVISit project is open-source – meaning anyone can see the entire codebase. Most of the work that is done to create a new study is done by making changes to this codebase.
+ReVISit is open source, and you create a study by editing your own copy of its code. There are two ways to get that copy:
 
-For most users, the best place to start is the template repository (first option below). If you want all demos and tighter upstream parity, or are considering contributing to reVISit, we recommend you fork the repository instead.
+- **[Template repository](#starting-from-the-template-repository-recommended) (recommended):** a minimal setup based on the latest stable release, without the demo studies. Best for building your own studies.
+- **[Fork of the study repository](#forking-the-study-repository):** the full codebase with all demo studies, on any branch, including `dev` for upcoming features. Best for following the latest changes or contributing to reVISit.
 
 ## Installing Required Software
 
@@ -18,7 +19,7 @@ Install these tools before cloning and running a study locally:
 The project installs its own TypeScript compiler and Vite build tools with its packages. You do not need to install these tools globally.
 
 :::info
-reVISit supports both Yarn and NPM. Yarn is the preferred package manager, but you can use NPM if you prefer. NPM is installed with Node.js, so you usually do not need to install it separately. If NPM is not installed for any reason, review the [NPM documentation](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm) to get started.
+reVISit uses Yarn 1 (also called Yarn Classic) by default, and the commands in these docs use it. You install Yarn with NPM, which comes with Node.js, so you usually do not need to install NPM separately. If NPM is not installed for any reason, review the [NPM documentation](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm) to get started.
 :::
 
 You can check whether Git, Node.js, and NPM are already installed with:
@@ -53,7 +54,7 @@ Then close PowerShell, open a new window, and try again.
 
 </details>
 
-Yarn can be installed using NPM. Run the following command to install Yarn:
+Install Yarn 1 with NPM:
 
 ```bash
 npm i -g yarn
@@ -82,9 +83,26 @@ After installing Yarn, check that it was installed correctly:
 yarn --version
 ```
 
+The version should start with `1.`. The official Yarn website mostly documents newer versions (Yarn 2 and later), which work differently; for Yarn 1, see the [Yarn Classic documentation](https://classic.yarnpkg.com/en/docs/install). If you already use a newer Yarn through Corepack, it switches to the version reVISit needs automatically.
+
+<details>
+<summary><strong>Using NPM instead of Yarn</strong></summary>
+
+reVISit also works with NPM, so you can skip installing Yarn. Replace the Yarn commands in these docs as follows:
+
+| Yarn | NPM |
+| --- | --- |
+| `yarn install` | `npm install` |
+| `yarn serve` | `npm run serve` |
+| `yarn build` | `npm run build` |
+
+Use the same package manager for installing packages and for running commands. Mixing Yarn and NPM in one repository folder can lead to confusing errors.
+
+</details>
+
 ## Starting from the Template Repository (Recommended)
 
-Navigate to the [template repository](https://github.com/revisit-studies/template), and click the "Use this template" button. This will create a new repository in your GitHub account with the same files as the template repository, based on the latest stable release of reVISit.
+Navigate to the [template repository](https://github.com/revisit-studies/template), and click the “Use this template” button. This will create a new repository in your GitHub account with the same files as the template repository, based on the latest stable release of reVISit.
 
 ![Use this template button](./img/template-repo.png)
 
@@ -94,20 +112,15 @@ Choose a name for your repository, such as `my-study`. When you are ready to sha
 
 ![Create a new repository from the template](./img/create-new-repo.png)
 
-You can then clone this new repository to your local machine and start making changes to it and share it with collaborators as desired.
-
-This template is a minimal setup intended for creating your own study project quickly. Unlike the main `study` repository, it does not include all demo studies, so the codebase is easier to navigate and customize.
-
-This is the preferred approach when you do not need cutting-edge changes (for example, from `dev`) and want a more stable baseline to build from. Unlike a fork, the new repository is not linked to the upstream repository's fork network, which helps keep your project lightweight and focused on your own study. You can also create as many repositories as you want from the template, which is not possible with forking.
+Unlike a fork, a repository created from the template isn't linked to the reVISit repository, and you can create as many as you like.
 
 :::info
-Most likely, you will **receive a warning from GitHub about a potential security issue** as an API key is being shared, with a subject like "Possible valid secrets detected".
-You can safely ignore this warning. The reason for this is that the Firebase API key is not a secret key, and it is intended to be shared publicly in client-side code. For more information, see the [Firebase documentation on API keys](https://firebase.google.com/docs/projects/api-keys#api_key_security_recommendations).
+GitHub will likely warn you about **“Possible valid secrets detected”**. You can ignore this warning: the Firebase API key in the template is not a secret and is meant to be public in client-side code. For more information, see the [Firebase documentation on API keys](https://firebase.google.com/docs/projects/api-keys#api_key_security_recommendations).
 :::
 
-### Clone your template repository
+### Cloning Your Template Repository
 
-After GitHub creates your repository from the template, open the repository page and click "Code". Copy its HTTPS clone URL. In the commands below, replace `your-github-name` and `your-repository-name` with your GitHub account or organization and repository name:
+After GitHub creates your repository from the template, open the repository page and click “Code”. Copy its HTTPS clone URL. In the commands below, replace `your-github-name` and `your-repository-name` with your GitHub account or organization and repository name:
 
 ```bash
 git clone https://github.com/your-github-name/your-repository-name.git
@@ -117,27 +130,15 @@ cd your-repository-name
 ![Copy the repository clone URL from GitHub](./img/clone-repo.png)
 
 :::note
-If you have not configured GitHub authentication locally, you can use "Download ZIP".
+If you have not configured GitHub authentication locally, you can use “Download ZIP”.
 :::
 
-## Run the Local Server
+## Running the Local Server
 
-Run the following commands in the repository folder containing `package.json`. If you have opened a new terminal since cloning, navigate to that folder first:
-
-```bash
-cd your-repository-name
-```
-
-Then install the packages that reVISit needs to run:
+In the repository folder (`cd your-repository-name`, if you opened a new terminal), install the packages that reVISit needs to run:
 
 ```bash
 yarn install
-```
-
-If you prefer NPM, use this command instead:
-
-```bash
-npm install
 ```
 
 Once this is finished, start the local server:
@@ -146,31 +147,11 @@ Once this is finished, start the local server:
 yarn serve
 ```
 
-With NPM, run:
+This starts a local web server at [http://localhost:8080/](http://localhost:8080/), or at the URL printed in the terminal if that port is in use. The site updates automatically whenever you change a file.
 
-```bash
-npm run serve
-```
+The site shows the studies registered in your local `public/global.json` file. If you started from the template repository, this list is empty, so the landing page has no studies yet: [Setting Up Your First Study](./your-first-study.md) walks you through creating and registering your first one. If you forked the study repository, you'll see all demo studies, which are a good way to explore what reVISit can do.
 
-This will launch a local web server where you can view and interact with reVISit. By default, you can access it by visiting [http://localhost:8080/](http://localhost:8080/). Any change you make to the code will automatically update the website.
-
-Local development always uses the root path `/`, even if you set `VITE_BASE_PATH` for a deployed build. If port 8080 is already in use, open the URL printed by the terminal.
-
-:::warning
-If `yarn install`, `yarn serve`, `npm install`, or `npm run serve` says it cannot find `package.json`, you are probably not inside the repository folder. Run `cd your-repository-name` first, then try the command again.
-:::
-
-When you visit the site, you'll see the studies registered in your local `public/global.json` file. You can interact with any of these studies to get some familiarity (and hopefully some inspiration) for how reVISit can help you quickly launch a crowd-sourced visualization study.
-
-:::note
-If you started from the template repository, this will be a smaller set of starter tutorial studies.
-:::
-
-:::note
-Use the same package manager for installation and project commands. Yarn is preferred, but NPM is supported.
-:::
-
-### Check your study before deployment
+### Checking Your Study Before Deployment
 
 From the same repository folder, run:
 
@@ -178,37 +159,23 @@ From the same repository folder, run:
 yarn build
 ```
 
-With NPM, run `npm run build`. This checks TypeScript and creates the deployable website in `dist`. Resolve any reported errors before deploying. When `VITE_BASE_PATH` is absent, the build uses `/`; the GitHub Pages workflow supplies its own path automatically.
+This checks TypeScript and creates the deployable website in `dist`. Resolve any reported errors before deploying.
 
-You can now follow the [Study Config tutorial](../tutorial/config.json.md). Before collecting Participant data online, [connect your own cloud database](../data-and-deployment/connecting-to-cloud-database.md) and [deploy your study](../data-and-deployment/deploying-to-static-website.md).
+Next, follow [Setting Up Your First Study](./your-first-study.md). Before collecting participant data online, [connect your own cloud database](../data-and-deployment/connecting-to-cloud-database.md) and [deploy your study](../data-and-deployment/deploying-to-static-website.md).
 
 ## Forking the Study Repository
 
-**An advanced alternative to using the template repository**
+Fork the study repository if you want all demo studies, want to follow the `dev` branch, or plan to contribute to reVISit. Your fork stays linked to the reVISit repository, which makes it easy to pull in updates but can be more complex to manage.
 
-:::info
-Forking the main repository is the right choice if you're considering contributing back to ReVISit, or want to stay up-to-date with the latest changes by trying out the `dev` branch.
-:::
-
-Forking the repository is a more advanced option that allows you to have a copy of the entire `study` repository in your GitHub account. This means that you will have access to all the demo studies and that you can choose to follow the latest changes from the main repository (e.g., by following the `dev` branch). However, it also means that your repository will be linked to the upstream repository's fork network, which can make it more complex to manage.
-
-To fork, start by navigating to the following GitHub repository: https://github.com/revisit-studies/study
-
-You should see a "fork" button on the same row as the name of the repository. When you fork a repository, you are essentially creating your own copy of the repository in your GitHub account. This means that any changes you commit and push to this new repository will not affect the main source code.
+Open the [study repository](https://github.com/revisit-studies/study) and click **Fork**. Your changes only affect your fork, not the main repository.
 
 ![Fork button](./img/fork-repo.png)
 
 :::info
-GitHub only allows you to fork a repository once. If you have already forked the repository, you will need to clone the repository to your local machine, create a new repo on your account, and run `git remote set-url origin new.git.url/here` to allow you to have 2 versions of the repository in your account.
+GitHub allows only one fork of a repository per account. For a second copy, clone your fork, create a new empty repository, and point your clone to it with `git remote set-url origin <new-repository-url>`.
 :::
 
-When forking the repository, you will be prompted for some basic information about this repository (such as the desired name). Once you've forked the repository into your own GitHub account, you can [clone the repository to your local computer](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository).
-
-:::info
-After cloning, follow [Run the Local Server](#run-the-local-server), then use the [deployment guide](../data-and-deployment/deploying-to-static-website.md) to publish it.
-:::
-
-After the repository is on your local machine, you will have the entire codebase for your personal use. Any changes that you make to this repository can be committed and then pushed to your forked repository for other users in your organization to see.
+Then [clone your fork](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository) to your computer and follow [Running the Local Server](#running-the-local-server).
 
 import StructuredLinks from '@site/src/components/StructuredLinks/StructuredLinks.tsx';
 
@@ -223,6 +190,6 @@ referenceLinks={[
 {name: "Git Installation", url: "https://git-scm.com/downloads"},
 {name: "Node.js Installation", url: "https://nodejs.org/en"},
 {name: "NPM Installation", url: "https://docs.npmjs.com/downloading-and-installing-node-js-and-npm"},
-{name: "Yarn Installation", url: "https://yarnpkg.com/getting-started/install"}
+{name: "Yarn Classic Installation", url: "https://classic.yarnpkg.com/en/docs/install"}
 ]}
 />

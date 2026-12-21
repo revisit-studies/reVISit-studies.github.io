@@ -2,7 +2,7 @@
 
 > **ComponentOrder** = `"random"` \| `"latinSquare"` \| `"fixed"`
 
-Defined in: [parser/types.ts:2153](https://github.com/revisit-studies/study/blob/273f7d4991bf1e86cf2f161453897d15b90b7333/src/parser/types.ts#L2153)
+Defined in: [parser/types.ts:2184](https://github.com/revisit-studies/study/blob/c9e9ae8eae9d7e8b6084563975ec777861ee0f1f/src/parser/types.ts#L2184)
 
 The ComponentBlock interface is used to define order properties within the sequence. This is used to define the order of components in a study and the skip logic. It supports random assignment of trials using a pure random assignment and a [latin square](https://en.wikipedia.org/wiki/Latin_square).
 

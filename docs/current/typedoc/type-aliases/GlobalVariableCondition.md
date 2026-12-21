@@ -2,7 +2,7 @@
 
 > **GlobalVariableCondition** = `object` & [`ValueCondition`](ValueCondition.md)
 
-Defined in: [parser/types.ts:2013](https://github.com/revisit-studies/study/blob/273f7d4991bf1e86cf2f161453897d15b90b7333/src/parser/types.ts#L2013)
+Defined in: [parser/types.ts:2044](https://github.com/revisit-studies/study/blob/c9e9ae8eae9d7e8b6084563975ec777861ee0f1f/src/parser/types.ts#L2044)
 
 The SkipConditions interface is used to define skip conditions. This is used to skip to a different component/block based on the response to a component or based on the number of correct/incorrect responses in a block. Skip conditions work recursively: if you have a nested block, the parent blocks' skip conditions will be considered when computing the skip logic.
 

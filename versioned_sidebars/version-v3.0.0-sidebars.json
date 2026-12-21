@@ -1,0 +1,257 @@
+{
+  "docs": [
+    "introduction",
+    {
+      "type": "category",
+      "label": "Getting Started",
+      "link": {
+        "type": "doc",
+        "id": "getting-started/index"
+      },
+      "collapsed": false,
+      "items": [
+        "getting-started/how-does-it-work",
+        "getting-started/installation",
+        "getting-started/your-first-study",
+        "getting-started/collecting-data",
+        {
+          "type": "category",
+          "label": "Tutorial",
+          "link": {
+            "type": "doc",
+            "id": "tutorial/tutorial"
+          },
+          "collapsed": true,
+          "items": [
+            "tutorial/config.json",
+            "tutorial/replication-config.json"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "category",
+      "label": "Designing Studies",
+      "link": {
+        "type": "doc",
+        "id": "designing-studies/index"
+      },
+      "collapsed": false,
+      "items": [
+        "designing-studies/forms",
+        "designing-studies/custom-form-elements",
+        "designing-studies/templating",
+        "designing-studies/image-video-stimulus",
+        "designing-studies/html-stimulus",
+        "designing-studies/react-stimulus",
+        "designing-studies/vega-stimulus",
+        "designing-studies/factors",
+        "designing-studies/answers-trainings",
+        "designing-studies/study-browser",
+        {
+          "type": "category",
+          "label": "Sequences",
+          "items": [
+            "designing-studies/sequences/study-sequences",
+            "designing-studies/sequences/dynamic-blocks",
+            "designing-studies/sequences/url-conditions"
+          ]
+        },
+        "designing-studies/provenance-tracking",
+        "designing-studies/recording-audio",
+        "designing-studies/record-screen",
+        "designing-studies/previewing-studies",
+        "designing-studies/applying-style",
+        "designing-studies/device-restrictions",
+        "designing-studies/plugin-libraries",
+        "designing-studies/global-variables",
+        "designing-studies/parser-errors"
+      ]
+    },
+    {
+      "type": "category",
+      "label": "Data And Deployment",
+      "collapsed": false,
+      "link": {
+        "type": "doc",
+        "id": "data-and-deployment/index"
+      },
+      "items": [
+        "data-and-deployment/connecting-to-cloud-database",
+        {
+          "type": "category",
+          "label": "Firebase",
+          "items": [
+            "data-and-deployment/firebase/setup",
+            "data-and-deployment/firebase/enabling-authentication",
+            "data-and-deployment/firebase/data-recovery"
+          ]
+        },
+        {
+          "type": "category",
+          "label": "Supabase",
+          "items": [
+            "data-and-deployment/supabase/setup",
+            "data-and-deployment/supabase/enabling-authentication"
+          ]
+        },
+        "data-and-deployment/deploying-to-static-website",
+        "data-and-deployment/deploying-with-docker",
+        "data-and-deployment/landing-page",
+        "data-and-deployment/connecting-to-external-platform"
+      ]
+    },
+    {
+      "type": "category",
+      "label": "Managing Studies",
+      "collapsed": false,
+      "items": [
+        "management/study-lifecycle",
+        "management/revisit-modes",
+        "management/stage-management",
+        "management/data-management",
+        "management/user-management"
+      ]
+    },
+    {
+      "type": "category",
+      "label": "Analysis",
+      "collapsed": false,
+      "link": {
+        "type": "doc",
+        "id": "analysis/index"
+      },
+      "items": [
+        "analysis/study-card",
+        "analysis/study-summary",
+        "analysis/participant-view",
+        "analysis/data-export",
+        "analysis/data-analysis",
+        "analysis/participant-replay",
+        "analysis/trial-stats",
+        "analysis/coding",
+        "analysis/live-monitor",
+        "analysis/config"
+      ]
+    },
+    {
+      "type": "category",
+      "label": "ReVISitPy",
+      "link": {
+        "type": "doc",
+        "id": "revisitpy/index"
+      },
+      "collapsed": true,
+      "items": [
+        "revisitpy/overview",
+        "revisitpy/installation",
+        {
+          "type": "category",
+          "label": "Examples",
+          "link": {
+            "type": "doc",
+            "id": "revisitpy/examples/index"
+          },
+          "items": [
+            "revisitpy/examples/example_simple_html",
+            "revisitpy/examples/example_expanding_html_study",
+            "revisitpy/examples/example_jnd_study"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "category",
+      "label": "Use Cases",
+      "collapsed": false,
+      "items": [
+        "designing-studies/input-devices"
+      ]
+    },
+    "faq"
+  ],
+  "reference": [
+    {
+      "type": "category",
+      "label": "TypeDoc",
+      "collapsed": false,
+      "link": {
+        "type": "doc",
+        "id": "typedoc/index"
+      },
+      "items": [
+        {
+          "type": "category",
+          "label": "HTML Component API",
+          "collapsed": false,
+          "items": [
+            {
+              "type": "autogenerated",
+              "dirName": "typedoc/documents"
+            }
+          ]
+        },
+        {
+          "type": "category",
+          "label": "Interfaces",
+          "collapsed": false,
+          "link": {
+            "type": "generated-index",
+            "description": "Reference for the reVISit Spec interfaces, including StudyConfig, components, responses, sequence blocks, and the ParticipantData and StoredAnswer formats."
+          },
+          "items": [
+            {
+              "type": "autogenerated",
+              "dirName": "typedoc/interfaces"
+            }
+          ]
+        },
+        {
+          "type": "category",
+          "label": "Type Aliases",
+          "collapsed": false,
+          "link": {
+            "type": "generated-index",
+            "description": "Reference for the reVISit Spec type aliases, covering component and response types, factors, conditions, global variables, and device and browser rules."
+          },
+          "items": [
+            {
+              "type": "autogenerated",
+              "dirName": "typedoc/type-aliases"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "category",
+      "label": "Libraries",
+      "collapsed": false,
+      "link": {
+        "type": "generated-index",
+        "description": "Reusable components and validated questionnaires, such as usability, workload, and visualization literacy tests, to import into your reVISit study config."
+      },
+      "items": [
+        {
+          "type": "autogenerated",
+          "dirName": "libraries"
+        }
+      ]
+    },
+    {
+      "type": "category",
+      "label": "ReVISitPY Reference",
+      "collapsed": false,
+      "link": {
+        "type": "generated-index",
+        "description": "Reference for the classes and functions in reVISitPy, the Python package that builds reVISit study configs from components, responses, and sequences."
+      },
+      "items": [
+        {
+          "type": "autogenerated",
+          "dirName": "revisitpy-reference"
+        }
+      ]
+    }
+  ]
+}

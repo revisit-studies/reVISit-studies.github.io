@@ -59,7 +59,7 @@ export interface JumpFunctionReturnVal {
 
 The `answers` field is an object that contains the participant's answers to all the questions so far. The `customParameters` field is an object that contains any parameters passed to the function from the study configuration file. The `currentStep` field is the current step index in the flattened sequence, and `currentBlock` is the id/path prefix for the active dynamic block.
 
-For studies with [Global Variables](../global-variables.md), `store` contains the global values corresponding to the accepted prefix before the current dynamic trial. Use it to choose a component or calculate its parameters; it is a read-only snapshot, so return updates through trial submission rather than changing it inside the dynamic function.
+For studies with [Global Variables](./global-variables.md), `store` contains the global values corresponding to the accepted prefix before the current dynamic trial. Use it to choose a component or calculate its parameters; it is a read-only snapshot, so return updates through trial submission rather than changing it inside the dynamic function.
 
 The function should return an object with the following fields:
 
@@ -69,13 +69,14 @@ The function should return an object with the following fields:
 
 It is required that the function you provide is deterministic, and has no randomness. This is because the function will be run multiple times during the study, and the same inputs should always produce the same outputs.
 
-Here is an example of a dynamic function that shows a different component based on the participant's answers:
+Here is an example of a dynamic function that shows a component five times, and passes the number of answers given so far as a parameter:
 
 ```ts title="src/public/test-step-logic/func.ts"
 import { JumpFunctionParameters, JumpFunctionReturnVal } from '../../store/types';
 
-export default function func({ answers } : JumpFunctionParameters<{name: string}>) : JumpFunctionReturnVal {
+export default function func({ answers, customParameters }: JumpFunctionParameters<{name: string}>): JumpFunctionReturnVal {
   const topAnswerLength = Object.entries(answers)
+    .filter(([key, _]) => key.startsWith(`${customParameters.name}`))
     .filter(([_, value]) => value.endTime > -1)
     .length;
 
@@ -87,7 +88,22 @@ export default function func({ answers } : JumpFunctionParameters<{name: string}
 }
 ```
 
-In this example, the function checks how many questions the participant has answered so far. If the participant has answered 5 questions, the function returns `null`, which exits the dynamic block. Otherwise, the function returns the id of the next component to show, along with any parameters to pass to the component. In this case, the `reactComponent` component is shown, and the parameter `n` is passed to the component with the value of the number of questions the participant has answered so far.
+`answers` contains every answer of the participant, not only those from this block. Each key identifies one answer: components outside dynamic blocks use `componentName_step`, and each component shown by a dynamic block uses `blockId_step_componentName_iteration`. Here, `step` is the position of the dynamic block in the participant's sequence, starting at 0, and `iteration` counts the components the block has shown, starting at 0. To count only this block's answers, the function keeps the keys that start with the block's prefix, which the reVISit Spec passes in as a parameter:
+
+```json title="public/test-step-logic/config.json"
+{
+  "id": "loopingBlock",
+  "order": "dynamic",
+  "functionPath": "test-step-logic/func.ts",
+  "parameters": {
+    "name": "loopingBlock_1_"
+  }
+}
+```
+
+Instead of writing the prefix in the reVISit Spec, you can also build it from the function's arguments as `` `${currentBlock}_${currentStep}_` ``, which keeps working if the block moves in the sequence.
+
+The function then keeps only submitted answers (`endTime > -1`). After 5 answers, it returns `null`, which exits the dynamic block. Otherwise, it returns the id of the next component to show, `reactComponent`, and passes the number of answers so far as the parameter `n`.
 
 import StructuredLinks from '@site/src/components/StructuredLinks/StructuredLinks.tsx';
 

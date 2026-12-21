@@ -37,16 +37,9 @@ When you start collecting participant data, you will want to:
 - Disable development mode
 - Make the analytics interface not publicly accessible
 
-## Disseminating to Reviewers
+## Sharing Your Study in Papers
 
-When disseminating your study to reviewers and the wider public, you should:
-
-- Make a snapshot of your data using the [snapshots](./data-management.md) interface. Snapshots create a copy of your data to protect against any issues, but allows the wider public to see your collected data.
-- Disable data collection
-- Enable development mode
-- Make the analytics interface publicly accessible
-
-If you are submitting to a venue that requires anonymization, such as ACM SIGCHI, consider creating a second deployment. If your primary deployment is on GitHub, consider adding a secondary one on such as Netlify or Vercel. For more information about deploying to other websites, see [deploying to a static website](../data-and-deployment/deploying-to-static-website.md).
+Once data collection is over, you can share the study, individual stimuli, and your data with the readers and reviewers of your paper. See [Sharing Your Study in Papers](./sharing-in-papers.md).
 
 import StructuredLinks from '@site/src/components/StructuredLinks/StructuredLinks.tsx';
 

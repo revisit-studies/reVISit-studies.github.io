@@ -23,7 +23,7 @@ const FeatureListOne: FeatureItem[] = [
     Svg: pageAnalysis,
    description: (
   <>
-     ReVISit is designed with researchers from all disciplines in mind. It is simple enough to allow study creators to stand up small <Link to="/docs/designing-studies/forms/">questionnaires</Link> quickly but powerful enough for creators to implement interactive visualizations for more complex stimuli.
+     ReVISit is designed with researchers from all disciplines in mind. It is simple enough to allow study creators to stand up small <Link to="/docs/designing-studies/responses/forms/">questionnaires</Link> quickly but powerful enough for creators to implement interactive visualizations for more complex stimuli.
   </>
     ),
   },

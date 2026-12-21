@@ -4,6 +4,12 @@
 
 reVISit uses a pinned upstream Supabase deployment. The application repository's [`supabase/README.md`][supabase-setup] contains the supported release and complete setup commands. Supabase supplies the deployment configuration; reVISit's `supabase/` directory contains initialization, GitHub authentication, and migration support.
 
+:::warning[Upgrading to reVISit 3.1]
+Before deploying reVISit 3.1 or later, apply `supabase/admission-fence.sql` to your application database, for hosted and self-hosted projects alike (hosted projects can use the SQL editor). Without it, new participants can't start a study. See the [admission lease migration][supabase-admission].
+
+If you plan to use [auto-timeout](../../analysis/live-monitor.md#automatically-release-participant-slots) with an older database, check whether you also need [`utc-created-at.sql`][supabase-operations].
+:::
+
 :::warning[Existing installations]
 If you already run the previous bundled MinIO or pgsty stack, follow the [migration guide][supabase-migration] before starting the new configuration. Back up the database, object data, encryption volume, and configuration together. Storage applies one-way database migrations; changing image tags alone cannot undo them. The same guide contains the [exact rollback procedure][supabase-rollback].
 :::
@@ -25,7 +31,7 @@ If you already run the previous bundled MinIO or pgsty stack, follow the [migrat
 
    Run deployment commands on the server.
 
-2. **Follow the [first-time setup guide][supabase-setup]** using the reVISit checkout matching this documentation. It walks you through obtaining the pinned upstream release, generating secrets, enabling anonymous participant sessions, and initializing the reVISit table and private storage bucket with `supabase/revisit.sql`.
+2. **Follow the [first-time setup guide][supabase-setup]** using the reVISit checkout matching this documentation. It walks you through obtaining the pinned upstream release, generating secrets, enabling anonymous participant sessions, and initializing the reVISit table and private storage bucket with `supabase/revisit.sql` and `supabase/admission-fence.sql`.
 
    The guide also adds reVISit's required Auth image override, which pins an Auth release containing a TLS security fix. Keep it enabled for every deployment, including when you recreate containers or update Supabase, and complete the guide's Auth image check before letting anyone use the deployment.
 
@@ -108,7 +114,8 @@ import StructuredLinks from '@site/src/components/StructuredLinks/StructuredLink
     ]}
 />
 
-[supabase-setup]: https://github.com/revisit-studies/study/blob/5dc9fc5b53e9716efb8735ba5744e707bf5b9d81/supabase/README.md
-[supabase-migration]: https://github.com/revisit-studies/study/blob/5dc9fc5b53e9716efb8735ba5744e707bf5b9d81/supabase/MIGRATION.md
-[supabase-rollback]: https://github.com/revisit-studies/study/blob/5dc9fc5b53e9716efb8735ba5744e707bf5b9d81/supabase/MIGRATION.md#rollback
-[supabase-operations]: https://github.com/revisit-studies/study/blob/5dc9fc5b53e9716efb8735ba5744e707bf5b9d81/supabase/README.md#storage-and-ongoing-operations
+[supabase-setup]: https://github.com/revisit-studies/study/blob/main/supabase/README.md
+[supabase-migration]: https://github.com/revisit-studies/study/blob/main/supabase/MIGRATION.md
+[supabase-rollback]: https://github.com/revisit-studies/study/blob/main/supabase/MIGRATION.md#rollback
+[supabase-operations]: https://github.com/revisit-studies/study/blob/main/supabase/README.md#storage-and-ongoing-operations
+[supabase-admission]: https://github.com/revisit-studies/study/blob/main/supabase/README.md#admission-lease-migration-hosted-and-self-hosted
