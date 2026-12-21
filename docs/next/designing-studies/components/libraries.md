@@ -340,6 +340,7 @@ import StructuredLinks from '@site/src/components/StructuredLinks/StructuredLink
     {name: "CALVI Demo", url: "https://revisit.dev/study/library-calvi/"},
     {name: "Color Blindness Demo", url: "https://revisit.dev/study/library-color-blindness/"},
     {name: "Demographics Demo", url: "https://revisit.dev/study/library-demographics/"},
+    {name: "Drawing Demo", url: "https://revisit.dev/study/library-drawing/"},
     {name: "Graph Literacy Demo", url: "https://revisit.dev/study/library-graph-literacy-scale/"},
     {name: "Mic Check Demo", url: "https://revisit.dev/study/library-mic-check/"},
     {name: "Mini VLAT Demo", url: "https://revisit.dev/study/library-mini-vlat/"},
@@ -355,6 +356,7 @@ import StructuredLinks from '@site/src/components/StructuredLinks/StructuredLink
     {name: "UMUX Demo", url: "https://revisit.dev/study/library-umux/"},
     {name: "UMUX Lite Demo", url: "https://revisit.dev/study/library-umux-lite/"},
     {name: "Virtual Chinrest Demo", url: "https://revisit.dev/study/library-virtual-chinrest/"},
+    {name: "Webcam Recording Demo", url: "https://revisit.dev/study/library-webcam-recording/"},
     {name: "VLAT Demo", url: "https://revisit.dev/study/library-vlat/"}
   ]}
   codeLinks={[
@@ -364,6 +366,7 @@ import StructuredLinks from '@site/src/components/StructuredLinks/StructuredLink
     {name: "CALVI Code", url: "https://github.com/revisit-studies/study/tree/main/public/library-calvi"},
     {name: "Color Blindness Code", url: "https://github.com/revisit-studies/study/tree/main/public/library-color-blindness"},
     {name: "Demographics Code", url: "https://github.com/revisit-studies/study/tree/main/public/library-demographics"},
+    {name: "Drawing Code", url: "https://github.com/revisit-studies/study/tree/main/public/library-drawing/"},
     {name: "Graph Literacy Code", url: "https://github.com/revisit-studies/study/tree/main/public/library-graph-literacy-scale/"},
     {name: "Mic Check Code", url: "https://github.com/revisit-studies/study/tree/main/public/library-mic-check"},
     {name: "Mini VLAT Code", url: "https://github.com/revisit-studies/study/tree/main/public/library-mini-vlat"},
@@ -379,6 +382,7 @@ import StructuredLinks from '@site/src/components/StructuredLinks/StructuredLink
     {name: "UMUX Code", url: "https://github.com/revisit-studies/study/tree/main/public/library-umux/"},
     {name: "UMUX Lite Code", url: "https://github.com/revisit-studies/study/tree/main/public/library-umux-lite/"},
     {name: "Virtual Chinrest Code", url: "https://github.com/revisit-studies/study/tree/main/public/library-virtual-chinrest"},
+    {name: "Webcam Recording Code", url: "https://github.com/revisit-studies/study/tree/main/public/library-webcam-recording/"},
     {name: "VLAT Code", url: "https://github.com/revisit-studies/study/tree/main/public/library-vlat"}
   ]}
   referenceLinks={[
@@ -388,6 +392,7 @@ import StructuredLinks from '@site/src/components/StructuredLinks/StructuredLink
     {name: "CALVI Library", url:"../../../libraries/calvi/"},
     {name: "Color Blindness Library", url:"../../../libraries/color-blindness/"},
     {name: "Demographics Library", url:"../../../libraries/demographics/"},
+    {name: "Drawing Library", url: "../../../libraries/drawing/"},
     {name: "Graph Literacy Library", url:"../../../libraries/graph-literacy-scale/"},
     {name: "Library Config", url: "../../../typedoc/interfaces/LibraryConfig"},
     {name: "Mic Check Library", url:"../../../libraries/mic-check/"},
@@ -404,6 +409,7 @@ import StructuredLinks from '@site/src/components/StructuredLinks/StructuredLink
     {name: "UMUX Library", url:"../../../libraries/umux/"},
     {name: "UMUX Lite Library", url:"../../../libraries/umux-lite/"},
     {name: "Virtual Chinrest Library", url:"../../../libraries/virtual-chinrest"},
+    {name: "Webcam Recording Library", url: "../../../libraries/webcam-recording/"},
     {name: "VLAT Library", url:"../../../libraries/vlat/"}
   ]}
 />

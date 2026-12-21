@@ -47,7 +47,7 @@ At any point, the current study data can be restored to a snapshot. In your snap
 
 ## Deleting a Snapshot
 
-A snapshot can be deleted at any time in order to free up space in your Firebase application. Simply click the "delete" icon next to any snapshot and follow the onscreen instructions to remove it.
+To free storage space, select the delete icon beside the snapshot and follow the confirmation prompt.
 
 :::danger
 All data deletion is permanent. Once deleted, you will not be able to view or download this data.
@@ -55,12 +55,8 @@ All data deletion is permanent. Once deleted, you will not be able to view or do
 
 ## Deleting Live Data
 
-You can delete the live study data at any point. Note that this delete functionality will _not_ create a snapshot of the data first; it will instead completely clear the data for this individual study.
+**Delete** clears live data for this study without creating a snapshot. Use **Archive** if you need a backup.
 
 :::danger
 All data deletion is permanent. Once deleted, you will not be able to view or download this data.
-:::
-
-:::info
-Whenever live data is deleted, reVISit will automatically generate a new configuration file for the upcoming participant. Thus, if you go into your Firebase UI after deleting your live data, you will still see the `configs/` folder with one configuration inside.
 :::

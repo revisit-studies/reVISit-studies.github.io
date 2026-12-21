@@ -26,7 +26,7 @@ Update `version` and `date` whenever you change your reVISit Spec, so the versio
 ## Viewing, Downloading, and Comparing Versions
 
 - **View** shows the full JSON of a version, so you can check exactly which settings Participants saw.
-- **Download** saves a version as `{studyId}_{hash}_config.json`. Select several versions to download them together as `{studyId}_config.zip`, for example to archive the study for a publication or share it with collaborators.
+- **Download** saves a version as `{studyId}_{hash}_config.json`. Select several versions to download them together as `{studyId}_config.zip`, for comparison or archiving. To edit or rerun a study, keep the original reVISit Spec and assets. The downloaded version can include generated fields that the input schema rejects.
 - **Compare** shows the differences between two selected versions, with removed content in red and added content in green. Changes that only affect whitespace aren't shown.
 
 ## Analyzing Specific Versions

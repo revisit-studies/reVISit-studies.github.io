@@ -38,6 +38,12 @@ For studies using [Global Variables](../designing-studies/sequences/global-varia
 
 Use the provenance ZIP download for the complete original and revised submission history; these Tidy fields describe the active submissions.
 
+### Interpreting task time
+
+The Tidy CSV reports time in milliseconds. `duration` is the elapsed time for a task. `cleanedDuration` subtracts time when the study page was hidden. Treat `-1` as missing and check `cleanedDurationStatus` for the reason.
+
+Sharing a browser tab can keep the page marked visible even when the Participant switches tabs. For these tasks, use `outOfFocusDuration` to see how long the window lacked focus. Clicking the address bar also counts. If `outOfFocusDurationStatus` says `estimated`, brief switches may be missed.
+
 ### Include Window Events
 
 Window events, such as mouse movements, key presses, and changes in window focus, are excluded from Tidy CSV exports by default. To include them, select `windowEvents` under **Optional columns** in the **CSV Exporter** and keep `answer` selected.
@@ -165,7 +171,7 @@ You can download recording video files if you have enabled `recordScreen: true` 
 To download recordings from specific participants, select the participants in the table.
 :::
 
-The download creates a ZIP of the configured recording types.
+The download creates a ZIP. If **Screen recordings still processing** appears, you can select **Download partial ZIP** to get the available files without the listed recordings. For a complete ZIP, wait up to 15 minutes after upload and download again. This wait also applies to Firebase projects without [automatic conversion](../data-and-deployment/firebase/setup.md#screen-recording-conversion).
 
 ### Download Individual Participant's Recordings for a Specific Task
 

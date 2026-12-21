@@ -287,7 +287,7 @@ Keys can be ordinary characters or named keys such as `ArrowLeft`, and can inclu
 Set `autoAdvanceToNextStep` to `true` to submit the answer and move to the next step as soon as the Participant selects a button, without selecting **Next**. This works with mouse clicks and [keyboard shortcuts](#keyboard-shortcuts), which makes it useful for fast, repeated judgments.
 
 - `autoAdvanceDelay` sets how long, in milliseconds, ReVISit waits after a selection before submitting. It defaults to `300` and must not be negative. Selecting a different button during the delay restarts it; clearing the selection cancels it.
-- `allowResponseChange` defaults to `true`. Set it to `false` to lock the answer once a button is selected: the buttons and **Clear selection** are disabled, so the Participant can't change the answer during the delay.
+- Set `allowResponseChange` to `false` to lock the selection for the current attempt. If a training task allows another attempt, **Try again** clears the locked answer so the Participant can choose again.
 
 ```json title="public/study-name/config.json"
 {

@@ -1,114 +1,40 @@
 # User Management
 
-:::tip
-ReVISit's built-in user management works with Firebase and Supabase. For Firebase, set up Firebase Authentication with Google sign-in using the [Firebase setup guide](../data-and-deployment/firebase/setup.md). For Supabase, configure GitHub OAuth using the [Supabase authentication guide](../data-and-deployment/supabase/enabling-authentication.md).
-:::
-
-ReVISit comes with an authentication and authorization system that allows a Study Designer to manage who can access study data and analysis. Sign-in uses Google through Firebase or GitHub through Supabase, together with the administrator list managed in ReVISit. Enabling authentication does not prevent Participants from taking a study; it protects the analysis dashboard and other administrator pages.
-
-:::warning
-It is not required that you use the authentication system in ReVISit, but it is highly recommended. Without it, other users who can reach your application may be able to access data in its configured backend.
-:::
+Use [Firebase](../data-and-deployment/firebase/setup.md) or [Supabase](../data-and-deployment/supabase/setup.md) authentication to control who can open analysis and management pages. Review your database and file storage permissions separately.
 
 ## How does authentication work in reVISit?
 
-There are a few different personas that we consider when talking about accessing the reVISit platform. To start, we will consider the personas “participant” and “administrator”. A “participant” would be any user who is meant to participate in one or more studies. In general, participants are given a link to the study itself and have no immediate way to navigate to the main page, the analysis dashboard, or the settings page. In other words, there are no specific navigation buttons within an individual study which direct to any of these three pages.
+Enable authentication before sharing your deployment. Otherwise, anyone who reaches the settings page can become the first administrator. Sign in with [Google for Firebase](../data-and-deployment/firebase/enabling-authentication.md) or [GitHub for Supabase](../data-and-deployment/supabase/enabling-authentication.md), then add the other administrators.
 
-However, this does not necessarily prevent a user from accessing these pages; if a user knows the URL for these other pages, they are free to access them if authentication is not enabled. We want to make sure that the participant is not only solely focused on the study, but also that the participant does not have the ability to navigate to pages containing sensitive information.
-
-An “administrator” should, conversely, have access to all information that is in reVISit. This means they should have access to all user data, the analysis dashboard, and any study that is created within this particular application.
-
-When authentication is enabled, all administrators are required to log into the application before proceeding to the analysis dashboard and other protected routes. Participants will still be able to take studies without the need for signing into the application.
-
-:::info
-When a user goes directly to a study, they are signed in <i>anonymously</i>. This means that no personally identifiable information is captured. This is only done so that we can persist the user data across the entire study.
-:::
-
-When you first set up your ReVISit application, authentication is disabled by default. The person who enables authentication is prompted to sign in with the provider configured for the storage backend: Google for Firebase or GitHub for Supabase. The confirmed account becomes the first administrator. Add other administrators after setup. See the [Firebase](../data-and-deployment/firebase/enabling-authentication.md) or [Supabase](../data-and-deployment/supabase/enabling-authentication.md) guide for backend-specific steps.
-
-:::warning
-Authentication should be enabled prior to deployment. This will prevent any unwanted user from enabling authentication and setting themselves as an administrator. Adding or removing administrators can be done before or after deployment.
-:::
+Administrators sign in to use analysis and management pages. Participants can still open a study link without creating an account. Their responses and recordings may identify them even if they sign in anonymously.
 
 ## Recovering from lost access
 
-### Firebase
+If another administrator can sign in, ask them to add your account. Only reset authentication if all administrators have lost access.
 
-:::danger
-In general, we do not advise editing the user management data directly in the Firestore Database. This should only be used in cases where the security of the application has been compromised and there is no way to edit the user access within the reVISit application. Please see the [Firebase authentication guide](../data-and-deployment/firebase/enabling-authentication.md) for editing users within the ReVISit UI.
+:::warning
+Restrict public access to the deployment before resetting authentication. The reset affects every study on this deployment, and the first person to enable authentication afterward becomes an administrator.
 :::
 
-ReVISit allows you to handle all necessary user management from the reVISit UI. However, if you are ever in a situation where you have lost access to the reVISit application, you can still edit the user access via the Firestore.
+### Firebase
 
 #### `user-management` collection
 
-In the Firebase application, you will see that your Firestore Database contains many different collections pertaining to the data collected for each study. There is an additional collection called `user-management`. If authentication was enabled, you should see two documents in the collection labeled `adminUsers` and `authentication`.
-
-The `adminUsers` will contain a single list called the `adminUsersList`. Each entry of this list is of the following form:
-
-```json
-{
-   "email": "myemail@gmail.com",
-   "uid": "<UID>"
-}
-```
-
-The `uid` is automatically generated when the user signs in for the first time. If the `uid` field is `null`, then that means the user has not yet signed in.
-
-The `authentication` document will only contain the boolean `isEnabled`. If this is set to `false`, authentication is completely disabled but the users will not be removed from the `adminUsers` collection.
+In Firestore, open the `user-management` collection. The `adminUsers` document lists administrators in `adminUsersList`. The `authentication` document holds the `isEnabled` setting.
 
 #### How to Reset Authentication
 
-The easiest and cleanest way to reset the authentication is to essentially remove this collection. This will allow you to re-do the authentication process completely (i.e. enable authentication within the reVISit application and sign in as an administrator).
-
-:::warning
-If this step is necessary, we advise that you first remove this application from any public facing website. This is the same protocol when setting up authentication for the first time; ensure that there are no other unwanted users who can access the reVISit application while you set up authentication.
-:::
-
-Go into the Firestore Database and navigate to the `user-management` collection. On this collection, you should see three vertical dots to the right. This will provide an option for deleting this collection.
-
-Once the collection is deleted, your reVISit application will be ready to re-enable authentication.
+Back up the `user-management` collection, then delete only that collection. [Enable authentication again](../data-and-deployment/firebase/enabling-authentication.md), sign in with Google and add the other administrators. Verify access before reopening the deployment.
 
 ### Supabase
 
-:::danger
-In general, we do not advise editing the user management data directly in the Supabase Database. This should only be used in cases where the security of the application has been compromised and there is no way to edit the user access within the ReVISit application. Please see the [Supabase authentication guide](../data-and-deployment/supabase/enabling-authentication.md) for editing users within the ReVISit UI.
-:::
+#### Find the access settings {/* #the-user_management-table-row */}
 
-#### The `user_management` table row
-
-In the Supabase application, navigate to the table editor and select the `revisit` table. You should see a row in the table with the `docId` of `user_management`. This row contains two fields: `admin_users` and `authentication`.
-
-The `admin_users` field will contain a JSON array of objects. Each object will have the following structure:
-
-```json
-{
-    "email": "myemail@provider.com",
-    "uid": "<UID>"
-}
-```
-
-The `uid` is automatically generated when the user signs in for the first time. If the `uid` field is `null`, then that means the user has not yet signed in.
-
-The `authentication` field will contain a JSON object with a single key-value pair:
-
-```json
-{
-    "is_enabled": true
-}
-```
+In the Supabase **Table Editor**, open the `revisit` table. Find the row with an empty `studyId` and `docId` equal to `user-management`. Its `data` column contains the administrator list (`adminUsers.adminUsersList`) and authentication setting (`authentication.isEnabled`).
 
 #### How to Reset Authentication
 
-The easiest and cleanest way to reset the authentication is to essentially remove this row. This will allow you to re-do the authentication process completely (i.e. enable authentication within the reVISit application and sign in as an administrator).
-
-:::warning
-If this step is necessary, we advise that you first remove this application from any public facing website. This is the same protocol when setting up authentication for the first time; ensure that there are no other unwanted users who can access the reVISit application while you set up authentication.
-:::
-
-Go into the table editor and navigate to the `revisit` table. Find the row with the `docId` of `user_management`. On this row, you should see a checkbox to the left. Select this checkbox and then select the “Delete” button at the top of the table editor. This will delete the row from the table.
-
-Once the row is deleted, your reVISit application will be ready to re-enable authentication.
+Back up the `user-management` row, then delete only that row. [Enable authentication again](../data-and-deployment/supabase/enabling-authentication.md), sign in with GitHub and add the other administrators. Verify access before reopening the deployment.
 
 import StructuredLinks from '@site/src/components/StructuredLinks/StructuredLinks.tsx';
 

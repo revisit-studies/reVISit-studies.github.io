@@ -1,24 +1,14 @@
 # Overview
 
-The reVISit Python package wraps the standard items of the reVISit configuration file with readable, easy-to-use functions. We expose a factory function for each top-level item in the reVISit configuration: `studyMetadata`, `uiConfig`, `components`, and `sequence`. Currently, we do not expose a `baseComponents` function. Instead, base components are still well-defined components and can be passed during the creation of another component. The final configuration will not include base components but will have the expected inherited output.
-
-Each factory function takes in the same parameters as the reVISit configuration file. For example, the `studyMetadata` function requires the author, organizations, title, version, and description parameters. Robust error output will help you, the user, understand what is required in each function. For the sake of brevity, we do not list every possible parameter since these are already defined in the current study configuration. Instead, we will show additional required/optional parameters as well as additional methods and other exposed functions.
-
-The individual classes (`Component`, `Response`, `Sequence`, `StudyMetadata`, `UIConfig`, and `StudyConfig`) should not be created directly. Instead, you should use the corresponding factory functions to instantiate them (`component()`, `response()`, `sequence()`, `studyMetadata()`, `uiConfig()`, and `studyConfig()`).
+Use [factory functions](../revisitpy-reference/functions.md) to create the objects in a reVISit Spec. For example, `sequence()` creates a [ComponentBlock](../revisitpy-reference/classes.md#componentblock). To reuse a component, pass it to `component()` as `base__`. The resulting JSON contains the inherited fields.
 
 ## Using The Widget
 
-As stated previously, the widget requires a local copy of the reVISit application to be running. If you have a local copy already on your machine, you can get started by first navigating to your study repo and running `yarn serve`. If you do not have a local copy of reVISit and would like to handle all this directly in python, use the `revisitpy-server` package.
-
-:::info
-While all configuration creation can be done in a standard Python environment, the provided widget only has functionality inside of a Jupyter notebook.
-:::
-
-Whether you are using `revisitpy-server` or your local copy of reVISit, the widget requires you to pass in the configuration file that you intend to view in the Jupyter notebook in addition to other parameters.
+In a Jupyter notebook, preview a study with either a local copy of reVISit or the `revisitpy-server` package. You can create and save a study without running a server.
 
 ### Use with a Local reVISit Repository
 
-When using your own copy of the reVISit repository, the widget requires you to specify the `revisitPath` (i.e. the absolute path to your study repository that is running).
+Run `yarn serve` in the study repository, then give the widget the absolute path to that repository.
 
 ```python
 import revisitpy as rvt
@@ -31,11 +21,13 @@ w
 
 ### Using reVISitPy Server
 
-If you're using the `revisitpy-server` package, the widget does not require the path to the server location by default.
+Start the server once per notebook session. Replace `my_study` with the object returned by `studyConfig()`.
 
 ```python
 import revisitpy as rvt
+import revisitpy_server as rs
 
+process = rs.serve()
 w = rvt.widget(my_study, server=True)
 
 # View the widget in a Jupyter notebook by running 'w'
