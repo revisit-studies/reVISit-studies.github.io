@@ -1,6 +1,6 @@
 # Simple HTML Study
 
-Here we will get familiar with the syntax of the reVISitPy package. To do this, we'll recreate the config for the simple html study [here](https://github.com/revisit-studies/study/blob/v3.0.0/public/demo-html-input/config.json). We'll start by first creating the study metadata and the UI configuration.
+Build the [HTML input example from reVISit 3.0](https://github.com/revisit-studies/study/blob/v3.0.0/public/demo-html-input/config.json) in Python. Start with the study metadata and interface settings.
 
 ```python
 import revisitpy as rvt
@@ -264,23 +264,14 @@ Launching the widget is also straightforward -- especially when using the `revis
 
 ```python
 w = rvt.widget(study, server=True)
-# In your own Jupyter notebook, calling `w` will now display the widget in a fully interactive manner.
-# w
-```
-**Output:**
-```output
-Copying file from ./assets/introduction.md to /Users/bbollen23/revisit-py-examples/.venv/lib/python3.12/site-packages/revisitpy_server/static/__revisit-widget/assets/introduction.md
-Copying file from ./assets/bar-chart-interaction.html to /Users/bbollen23/revisit-py-examples/.venv/lib/python3.12/site-packages/revisitpy_server/static/__revisit-widget/assets/bar-chart-interaction.html
-Copying file from ./assets/bar-chart-interaction.html to /Users/bbollen23/revisit-py-examples/.venv/lib/python3.12/site-packages/revisitpy_server/static/__revisit-widget/assets/bar-chart-interaction.html
-Copying file from ./assets/help.md to /Users/bbollen23/revisit-py-examples/.venv/lib/python3.12/site-packages/revisitpy_server/static/__revisit-widget/assets/help.md
-Copying file from ./assets/revisitLogoSquare.svg to /Users/bbollen23/revisit-py-examples/.venv/lib/python3.12/site-packages/revisitpy_server/static/__revisit-widget/assets/revisitLogoSquare.svg
+w
 ```
 
 import StructuredLinks from '@site/src/components/StructuredLinks/StructuredLinks.tsx';
 
 <StructuredLinks
     codeLinks={[
-        {name: "HTML Input Code", url: "https://github.com/revisit-studies/study/blob/v3.0.0/public/demo-html-input/config.json"},
+        {name: "HTML Input Code (3.0)", url: "https://github.com/revisit-studies/study/blob/v3.0.0/public/demo-html-input/config.json"},
         {name: "Simple HTML Code", url: "https://github.com/revisit-studies/revisitpy-examples/tree/main/example_simple_html"}
     ]}
     referenceLinks={[

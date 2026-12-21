@@ -1,5 +1,7 @@
 # Classes
 
+Use the [factory functions](./functions.md) to create these objects. [StudyMetadata](../typedoc/interfaces/StudyMetadata.md), [UIConfig](../typedoc/interfaces/UIConfig.md), and [StudyConfig](../typedoc/interfaces/StudyConfig.md) use the fields in the reVISit Spec. Print any of them to see the JSON you can save or share.
+
 ## `Component`
 
 The class that is instantiated when calling the `component` factory function. Used to define the components in the study configuration file.

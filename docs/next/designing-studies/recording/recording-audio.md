@@ -40,6 +40,8 @@ When Data Collection is enabled, audio is recorded via browser, and participants
 - If the microphone is blocked, missing, busy, or disconnected during the task, a **Microphone required** dialog covers the task. It explains the cause, for example how to allow the microphone from the icon next to the address bar, and offers **Try again**. The participant's progress on the task is kept, and they continue where they left off once the microphone works.
 - If a participant reloads the page on an audio task, the recording starts again once the browser allows the microphone.
 
+<img src={require('./img/recording-audio/microphone-required.png').default} alt="Microphone required dialog asking the Participant to close other apps using the microphone and select Try again." width="440" />
+
 In studies that also record the screen or webcam, the microphone is requested on the recording permission page instead. See [Record Screen and Webcam](./record-screen.md#if-recording-is-missing-or-stops) for how those studies handle a missing or stopped microphone.
 
 In Development Mode, tasks are not blocked. Instead, the recording controls in the header show a **Not recording** warning, and you can retry the microphone from there.
@@ -71,7 +73,7 @@ Participants pause from the recording panel with **Pause all recordings**, which
 
 <img src={require('./img/recording-audio/recording-paused.png').default} alt="The recording panel, opened from the header, reads Recording paused. It lists Screen and Webcam as Not recording and Microphone as Paused, above a red Resume all recordings button." width="414" />
 
-A pause carries over to the next task if that task also allows pausing. When the participant reaches a component that does not allow pausing, recording resumes automatically. Pauses are saved as `recording` entries in each task's window events and shown in [Participant Replay](../../analysis/participant-replay.md#paused-and-muted-recordings).
+Recording stays paused while a dynamic block chooses the next task. It resumes automatically if that task disallows pausing. You can see pauses in [Participant Replay](../../analysis/participant-replay.md#paused-and-muted-recordings) and in the task’s `recording` window events.
 
 :::caution
 Paused intervals contain no audio or video. Tell participants in your instructions when they may pause, and consider turning off `allowPauseRecording` on the tasks you need to analyze.
@@ -87,9 +89,11 @@ When `clickToRecord` is `false` (the default), audio is recorded continuously on
 
 ## Downloading audio
 
-Audio data is saved by the selected storage engine: Firebase, Supabase, or local storage. To listen to participants' audio after they have completed a study, navigate to the [Participant Replay](../../analysis/participant-replay.md) view in analysis.
+Listen to a task in [Participant Replay](../../analysis/participant-replay.md) or [download recordings](../../analysis/data-export.md) from **Participant View**.
 
-To download audio data after completing a study, navigate to [Participant View](../../analysis/data-export.md) in analysis.
+:::caution[Interrupted audio]
+If a microphone disconnects during an audio-only task, **Try again** can start a separate clip. Replay, transcripts, and downloads may include only the first clip. Check the study’s audio storage for additional clips before treating the recording as complete.
+:::
 
 :::info
 To download the audio and transcript files in bulk from Firebase, navigate to your Firebase storage to find your appspot name, then run the command `gsutil -m cp -r gs://my-bucket/studyName/audio .`.

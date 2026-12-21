@@ -4,7 +4,7 @@ By the end of this tutorial, you will have a complete study that takes participa
 
 In this part of the tutorial, you will build out a [reVISit Spec](../typedoc/interfaces/StudyConfig.md), [`public/tutorial/config.json`](https://github.com/revisit-studies/template/blob/main/public/tutorial/config.json) that ships with the template repository.
 
-The completed version is [`public/tutorial/_answers/config.json`](https://github.com/revisit-studies/template/blob/main/public/tutorial/_answers/config.json). Use the completed version to check the step you just finished, not as something to copy all at once.
+Check each step against the examples on this page. The template’s [workshop example](https://github.com/revisit-studies/template/blob/main/public/tutorial/_answers/config.json) uses factors to vary the dataset and brush. Steps 10 and 11 set the parameters directly on two React trials.
 
 :::info
 Before you start editing tutorial files, complete the [Installation guide](../getting-started/installation.md) using the **Starting from the Template Repository** workflow.
@@ -1006,7 +1006,7 @@ import StructuredLinks from '@site/src/components/StructuredLinks/StructuredLink
 <StructuredLinks
     codeLinks={[
         {name: "config.json", url: "https://github.com/revisit-studies/template/blob/main/public/tutorial/config.json"},
-        {name: "config.json Answer", url: "https://github.com/revisit-studies/template/blob/main/public/tutorial/_answers/config.json"}
+        {name: "Workshop example", url: "https://github.com/revisit-studies/template/blob/main/public/tutorial/_answers/config.json"}
     ]}
     referenceLinks={[
         {name: "Installation", url: "../../getting-started/installation/"}

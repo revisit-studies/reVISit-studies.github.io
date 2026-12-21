@@ -71,7 +71,7 @@ Stimulus loading does not pause these timers, including rejection through `timeo
 Set `hideNextButton` to `true` on a component to hide its **Next** button. It defaults to `false` and can't be set in `uiConfig`. Make sure the Participant still has a way to continue:
 
 - Hiding the button doesn't turn off Enter. With `nextOnEnter` set to `true`, Enter still moves to the next step (or checks the answer first, as described [above](#next)).
-- On a component with a `buttons` response that [advances automatically](./forms.md#advancing-automatically-after-a-selection), selecting a button moves on without **Next**. ReVISit still shows **Next** when the Participant has to continue manually, such as when the auto-advancing response is optional and unanswered, or when its answer comes from a URL parameter through `paramCapture`.
+- On a component with a `buttons` response that [advances automatically](./forms.md#advancing-automatically-after-a-selection), selecting a button moves on without **Next**. ReVISit still shows **Next** when the Participant has to continue manually, for example when a condition hides the auto-advancing response, an optional question is unanswered, or `paramCapture` supplies the answer.
 
 **Previous** and **Check Answer** are not affected by this setting.
 

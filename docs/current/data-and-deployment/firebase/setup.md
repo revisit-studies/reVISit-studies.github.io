@@ -46,7 +46,11 @@ For the next two steps, there is no need to change the defaults. Simply click "N
 
 ![Firestore database page after the database is created](./img/enabling-authentication/step11.png)
 
-With the new database created, we'll want to change the read/write rules to only allow authenticated users to write to the database. Go to the "Rules" tab (second tab) and copy and paste the following code. Then click "Publish".
+:::warning[Before you collect data]
+The example [Firebase Security Rules](https://firebase.google.com/docs/rules/basics) below allow anyone to read Firestore records and stored files. Any signed-in user, including an anonymous Participant, can write or delete data across studies. Use a separate project with test data until you have verified that your rules meet your study’s privacy requirements.
+:::
+
+In the Firestore **Rules** tab, review the example below before selecting **Publish**. Keep any stricter rules your project already uses.
 
 ![Firestore Rules tab with custom read and write rules entered](./img/enabling-authentication/step12.png)
 
@@ -95,9 +99,7 @@ Upgrade to the Blaze plan, then leave the default bucket options selected.
 
 ![Firebase Storage default bucket dialog showing security rules options](./img/enabling-authentication/step16.png)
 
-Once the storage product is enabled, navigate to the "Rules" tab. 
-
-Replace the existing rule with the following code (matching the Firestore rule above) and click “Publish”:
+In **Storage → Rules**, review the same access policy for uploaded files before selecting **Publish**. This includes audio, screen and webcam recordings.
 
 ```
 rules_version = '2';
@@ -112,9 +114,7 @@ service firebase.storage {
 }
 ```
 
-:::warning
-These rules allow public reads and writes from any authenticated session (including anonymous participant sessions), which ReVISit's browser-based flow requires. They do not provide per-participant isolation or admin-only writes at the Firebase layer. Enable [App Check enforcement](#verify-the-deployed-setup) for Firestore and Storage, enable [ReVISit Authentication](./enabling-authentication.md) for analysis pages, and avoid storing directly identifying personal data in unencrypted study records.
-:::
+Enable [App Check](#verify-the-deployed-setup) for Firestore and Storage and [reVISit Authentication](./enabling-authentication.md) for analysis pages. Neither restricts individual Participants to their own records under the example rules.
 
 ## Adding automatic transcription for Think Aloud studies
 

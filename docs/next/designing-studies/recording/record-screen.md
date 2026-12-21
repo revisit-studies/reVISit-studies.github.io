@@ -103,7 +103,7 @@ When Data Collection is enabled, participants receive browser permission request
 
 Participants are asked to share the study tab. In Chromium-based browsers, the study tab is usually pre-selected by default. In other browsers, participants must manually select the correct tab, which is labeled _“RECORD THIS TAB.”_
 
-Keep the recording streams active until the study is completed. Recording files are saved as separate screen and webcam assets by the selected storage engine.
+Keep sharing until the study ends. ReVISit saves screen and webcam recordings separately and releases the devices when the study ends, including when the Participant times out or fails training.
 
 The example below shows the permission page for a study that records both the screen and the webcam, with both previews active.
 
@@ -186,6 +186,8 @@ gsutil -m cp -r gs://my-bucket/studyName/webcamRecording .
 ## Replaying recordings
 
 In analysis, screen and webcam recordings are loaded separately and played together. When both are available, choose between side by side, picture in picture, and webcam on top. The selected layout applies only to the current analysis session.
+
+If a recording won’t play, try the browser the Participant used. For studies hosted on Firebase, you can also [enable automatic conversion](../../data-and-deployment/firebase/setup.md#screen-recording-conversion) before collecting data.
 
 ## Screen recording with Think Aloud (audio recording)
 

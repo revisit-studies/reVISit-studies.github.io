@@ -6,6 +6,8 @@ reVISit uses a pinned upstream Supabase deployment. The application repository's
 
 :::warning[Upgrading to reVISit 3.1]
 Before deploying reVISit 3.1 or later, apply `supabase/admission-fence.sql` to your application database, for hosted and self-hosted projects alike (hosted projects can use the SQL editor). Without it, new participants can't start a study. See the [admission lease migration][supabase-admission].
+
+If you plan to use [auto-timeout](../../analysis/live-monitor.md#automatically-release-participant-slots) with an older database, check whether you also need [`utc-created-at.sql`][supabase-operations].
 :::
 
 :::warning[Existing installations]

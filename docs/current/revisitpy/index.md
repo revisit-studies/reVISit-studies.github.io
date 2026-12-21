@@ -1,80 +1,62 @@
 # ReVISitPy Python Package
 
-The reVISitPy Python package is a pip package that aids in the construction of configuration files. Just like in the study configuration file, you can create components, responses, study metadata, UI config, and complex sequences. Then, you can combine these all together in a single study configuration file. Here is an example of creating a simple response and attaching it to a single component.
+Use reVISitPy to build a reVISit Spec in Python. For example, attach a short text response to a questionnaire and print the resulting JSON.
 
 ```python
+import revisitpy as rvt
+
 response_one = rvt.response(
     id='response_one',
     type='shortText',
-    prompt='Original Prompt:'
+    prompt='What did you notice?'
 )
 
 component_one = rvt.component(
     component_name__='component_one',
     type='questionnaire',
-    response=[test_response]
+    response=[response_one]
 )
 
 print(component_one)
 ```
 
-```python
-'''
-Expected Output:
+```json
 {
     "response": [
         {
-            "id": "test_response",
-            "prompt": "Original Prompt:",
+            "id": "response_one",
+            "prompt": "What did you notice?",
             "type": "shortText"
         }
     ],
     "type": "questionnaire"
 }
-'''
 ```
 
-Each of the classes that we exposed can be printed to show the JSON output.
+See [Functions](../revisitpy-reference/functions.md) for a complete study you can build from these parts.
 
 ## Closed Feedback Loop
 
-We wanted to create a package which not only makes creating long, complex configuration files easier, but also provide feedback for your designs faster. ReVISitPy exposes a `widget` component that allows you to immediately visualize a configuration file directly in a Jupyter notebook.
+In a Jupyter notebook, use the [widget](./overview.md#using-the-widget) to try the study, inspect responses in **Analysis**, and bring the test data back into Python. You can also generate a reVISit Spec in a regular Python script.
 
 ![reVISitPy widget component](img/intro-widget.png)
 
-When using the widget, you can immediately interact with the study in the Jupyter notebook and see how each of your components and responses will function. Additionally, you can see how the data will be outputted in the Analysis tab and even export your testing data back to the Jupyter notebook.
-
-:::info
-Note that a Jupyter environment is not necessary to take advantage of reVISitPy. Jupyter enhances the experience by providing this widget functionality, but configuration files can still be created and saved using reVISitPy with a standard Python environment.
-:::
-
 ## Advanced Sequence Creation
 
-When using the reVISitPy Python package, not only do you have all the flexibility of using a full programming language, we have also built several different features to help create complex study designs. Generated data in a separate CSV file? Pass the data in using reVISitPy's `from_data` method in order to create components based on the data. Need to permute over multiple different factors? Use the `Sequence` class's built-in `permute` function to generate components based on these factors while simultaneously permuting over possible combinations of them.
+Use `from_data()` to generate trials from CSV rows or `permute()` to combine factor levels. See the [sequence examples](../revisitpy-reference/classes.md#componentblock).
 
 ## Usage
 
-If you're ready to get started using reVISitPy in your own Python environment, check out the [installation page](./installation.md). If you'd like to try out the package as quickly as possible, we instead suggest using the [reVISitPy examples repository](https://github.com/revisit-studies/revisit-py-examples). This repository uses a Jupyter notebook to walk you through each example. Start by cloning the repository:
+[Install reVISitPy](./installation.md) in your Python environment or try the [example notebooks](./examples/index.md). To run the notebooks locally, install [uv](https://docs.astral.sh/uv/) and run these commands.
 
 ```bash
-git clone git@github.com:revisit-studies/revisit-py-examples.git
+git clone https://github.com/revisit-studies/revisitpy-examples.git
+cd revisitpy-examples
+uv sync
+uv run jupyter lab
 ```
 
-Once you have cloned the repository, we recommend installing the Python package manager [uv](https://docs.astral.sh/uv/). We use `uv` for a myriad of reasons, but most importantly because it will manage your virtual environment for you which ensures that you'll be able to use the repository with very little setup.
-
-After you've installed `uv`, navigate to the examples repository you just cloned and call the following:
-
-```bash
-uv install
-```
-
-This will install all the necessary dependencies for the examples, including reVISitPy (`revisitpy`) and its support package (`revisitpy-server`).
-
-:::note
-When choosing the Jupyter kernel to use, you should use the one that corresponds to the virtual environment in the `revisit-py-examples` repository. This, by default, will be initialized in the `.venv` directory after running `uv install`.
-:::
-
-Each of the examples in the `revisit-py-examples` repository are also shown [here](./examples/index.md) in markdown format.
+Choose the kernel from the repository’s `.venv` directory.
 
 import StructuredLinks from '@site/src/components/StructuredLinks/StructuredLinks.tsx';
 

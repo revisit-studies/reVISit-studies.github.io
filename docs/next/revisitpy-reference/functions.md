@@ -1,210 +1,93 @@
 # Functions
 
-### `component(component_name__, base__, **kwargs) -> Component`
-
-Instantiates a Component class with the given input parameters.
-
-### **Parameters**:
-| Parameter | Type   | Description                     | Default Value |
-|-----------|--------|---------------------------------|---------------|
-| `component_name__`  | `str` | Names the component for use in the final configuration file.   | _None_     |
-| `base__`  | `Optional[component]` | When a base component is passed, all properties of the base are inherited by the component. Any other specified property during input will override base properties. | _None_        |
-| `**kwargs` | `dict` | The component function requires any property that the component already requires, such as “type”. Refer to the configuration documentation for required properties. | _None_ |
-
-### **Returns**:
-- `Component`: Returns an instantiation of the Component class.
-
-### **Raises**:
-- `RevisitError`: If the required properties are not specified, and exception will be raised.
-
-### **Example**:
-```python
-import revisit as rvt
-
-# Initializing a markdown component with an empty response list.
-my_component = rvt.component(
-    component_name__='my-component',
-    response=[],
-    type='markdown',
-    path='./assets/my-markdown-file.md'
-)
-
-# Instantiating a component with the base as "my_component".
-my_other_component = rvt.component(
-    component_name__='my-other-component',
-    base__=my_component,
-    path='./assets/my-other-markdown-file.md'
-)
-```
-
+Build a study by passing Python objects from one function to the next. The example below creates a single practice question. Run the blocks in order after [installing reVISitPy](../revisitpy/installation.md).
 
 ### `response(**kwargs) -> Response`
 
+Give each response a unique ID within its task. Use that ID in `rvt.answer()` to specify the [correct answer](../typedoc/interfaces/Answer.md).
 
-Instantiates a Response class with the given input parameters.
-
-### **Parameters**:
-| Parameter | Type   | Description                     | Default Value |
-|-----------|--------|---------------------------------|---------------|
-| `**kwargs` | `dict` | The component function requires any property that the component already requires, such as “type”. Refer to the configuration documentation for required properties. | _None_ |
-
-### **Returns**:
-- `Response`: Returns an instantiation of the Response class.
-
-### **Raises**:
-- `RevisitError`: If the required properties are not specified, and exception will be raised.
-
-### **Example**:
 ```python
-import revisit as rvt
+import revisitpy as rvt
 
-# Initializing a matrix radio response
-my_response = rvt.response(
-    type='matrix-radio',
-    answerOptions='likely5',
-    questionOptions=['Question 1', 'Question 2', 'Question 3'],
-    required=True,
-    location='sidebar'
+question = rvt.response(id="total", type="numerical", prompt="What is 2 + 2?", required=True)
+```
+
+### `component(component_name__, base__, **kwargs) -> Component`
+
+Use `component_name__` as the component’s key in the reVISit Spec. To reuse an existing component, pass it as `base__` and supply the fields you want to change.
+
+```python
+practice = rvt.component(
+    component_name__="practice",
+    type="questionnaire",
+    response=[question],
+    correctAnswer=[rvt.answer(id="total", answer=4)],
 )
+```
+
+### `sequence(**kwargs) -> ComponentBlock`
+
+Pass the components in presentation order for a fixed sequence. You can also [nest blocks and generate trials](./classes.md#componentblock).
+
+```python
+sequence = rvt.sequence(order="fixed", components=[practice])
 ```
 
 ### `studyMetadata(**kwargs) -> StudyMetadata`
 
-Instantiates a StudyMetadata class with the given parameters.
+[Study metadata](../typedoc/interfaces/StudyMetadata.md) identifies the study on its card and distinguishes versions during analysis.
 
-### **Parameters**:
-| Parameter | Type   | Description                     | Default Value |
-|-----------|--------|---------------------------------|---------------|
-| `**kwargs` | `dict` | Required properties for the StudyMetadata | _None_ |
-
-### **Returns**:
-- `Response`: Returns an instantiation of the Response class.
-
-### **Raises**:
-- `RevisitError`: If the required properties are not specified, and exception will be raised.
-
-### **Example**:
 ```python
-import revisit as rvt
-
-# Initializing a matrix radio response
-my_response = rvt.response(
-    type='matrix-radio',
-    answerOptions='likely5',
-    questionOptions=['Question 1', 'Question 2', 'Question 3'],
-    required=True,
-    location='sidebar'
+metadata = rvt.studyMetadata(
+    title="Practice study", version="pilot", date="2026-12-01",
+    authors=["Sam Lee"], organizations=["Example Lab"],
+    description="Check a numerical response.",
 )
 ```
 
 ### `uiConfig(**kwargs) -> UIConfig`
 
-Instantiates a UIConfig class with the given parameters.
+Set the [interface defaults](../typedoc/interfaces/UIConfig.md) for the whole study.
 
-### **Parameters**:
-| Parameter | Type   | Description                     | Default Value |
-|-----------|--------|---------------------------------|---------------|
-| `**kwargs` | `dict` | The component function requires any property that the component already requires, such as “type”. Refer to the configuration documentation for required properties. | _None_ |
-
-### **Returns**:
-- `Response`: Returns an instantiation of the Response class.
-
-### **Raises**:
-- `RevisitError`: If the required properties are not specified, and exception will be raised.
-
-### **Example**:
 ```python
-import revisit as rvt
-
-# Initializing a matrix radio response
-my_response = rvt.response(
-    type='matrix-radio',
-    answerOptions='likely5',
-    questionOptions=['Question 1', 'Question 2', 'Question 3'],
-    required=True,
-    location='sidebar'
+ui = rvt.uiConfig(
+    contactEmail="sam@example.org", logoPath="revisitAssets/revisitLogoSquare.svg",
+    withProgressBar=True, withSidebar=False,
 )
 ```
 
 ### `studyConfig(studyMetadata, uiConfig, sequence, schema, components) -> StudyConfig`
 
-Instantiates a the final `StudyConfig` based on the `UIConfig`, `StudyMetadata`, `Sequence`, and `Components` input. Note that the components list is completely optional: using the `studyConfig` factory function automatically populates all components based on their presence in the sequence.
-
-### **Parameters**:
-| Parameter | Type   | Description                     | Default Value |
-|-----------|--------|---------------------------------|---------------|
-| `studyMetadata` | `StudyMetadata` | An instance of the `StudyMetadata` class | _None_ |
-| `uiConfig` | `UIConfig` | An instance of the `UIConfig` class | _None_ |
-| `sequence` | `ComponentBlock` | The top level member of your sequence. | _None_ |
-| `components` | `Optional[List[Component]]` | The list of `Component`s to be added to the config. This is automatically populated based on the inputted sequence | `[]` |
-| `schema` | `str` |The valid `$schema` value for the config. You can always find the most recent schema value in the public repository of our main study repository, such as [here](https://github.com/revisit-studies/study/blob/main/public/demo-html/config.json) | _None_ |
-
-### **Returns**:
-- `StudyConfig`: Returns an instantiation of the StudyConfig class.
-
-### **Raises**:
-- `RevisitError`: If the required properties are not specified, and exception will be raised.
-
-### **Example**:
+The [study configuration](../typedoc/interfaces/StudyConfig.md) includes components from the sequence automatically. Use the optional `components` list for additional components. Match the schema to the version of reVISit you deploy.
 
 ```python
-ui_config = rvt.uiConfig(...)
-study_metadata = rvt.studyMetadata(...)
-comp_one = rvt.component(...)
-comp_two = rvt.component(...)
-sequence = rvt.sequence(order='fixed',components=[comp_one, comp_two])
-
 study = rvt.studyConfig(
-    schema='https://raw.githubusercontent.com/revisit-studies/study/v2.0.0-rc5/src/parser/StudyConfigSchema.json',
-    studyMetadata=study_metadata,
-    uiConfig=ui_config,
-    sequence=sequence # <-- Do not need to add components list separately if they are already in the sequence.
+    schema="https://raw.githubusercontent.com/revisit-studies/study/dev/src/parser/StudyConfigSchema.json",
+    studyMetadata=metadata, uiConfig=ui, sequence=sequence,
 )
+print(study)
 ```
 
+Older notebooks may use the [v2.0.0-rc5 schema](https://raw.githubusercontent.com/revisit-studies/study/v2.0.0-rc5/src/parser/StudyConfigSchema.json). Check the schema before reusing those examples.
+
+### `widget(study, revisitPath, server, pathToLib)`
+
+To preview this study in Jupyter, save your logo as `revisitAssets/revisitLogoSquare.svg` relative to the notebook or update `logoPath` before creating the study. [Start the server](../revisitpy/overview.md#using-revisitpy-server), then run `rvt.widget(study, server=True)` in a cell.
 
 ### `data(file_path)`
 
-Parses a CSV file with the given `file_path` and returns a list of DataRows. Output can be passed into the `from_data` method of the `sequence` class to generate components based on the CSV data.
+Use a CSV with a header row, for example `trials.csv` in your working directory.
 
-### **Parameters**:
-| Parameter | Type   | Description                     | Default Value |
-|-----------|--------|---------------------------------|---------------|
-| `file_path` | `str` | Path to the CSV file | _None_ |
+```csv
+id,value
+1,0.3
+2,0.1
+```
 
-### **Returns**:
-- `List[DataRow]`: Returns a list of dataclasses called `DataRow`.
-
-
-### **Example**:
-
-In the below example, we create the study data using the `data` method, then create a sequence from this data using the `from_data` method. Each component shown in the new sequence will have the respective data added to their `meta` attribute. From here, you can use the `component` method of the `Sequence` class to transform each component based on their respective `meta` attributes that you applied with `from_data` method.
+`data()` reads the rows. `from_data()` creates a trial for each row and attaches its values as metadata. Use [`component()`](./classes.md#componentblock) to turn the rows into study tasks.
 
 ```python
-
-'''
-'my_csv_file.csv' contents
-
-id | value_1 | value_2
----|---------|--------
- 1 | 0.3     | 3
- 2 | 0.1     | 4
- 3 | 1.2     | 1
-'''
-
-study_data = rvt.data('path/to/my_csv_file.csv')
-
-sequence = rvt.sequence(order='fixed').from_data(study_data)
-
-print(sequence)
-'''
-{
-    "order": "fixed",
-    "components": [
-        'id:1__value_1:0.3__value_2:3',
-        'id:2__value_1:0.1__value_2:4',
-        'id:3__value_1:1.2__value_2:1',
-    ]
-}
-'''
+rows = rvt.data("trials.csv")
+trials = rvt.sequence(order="fixed").from_data(rows)
+print(trials)
 ```

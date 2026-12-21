@@ -1,10 +1,6 @@
 # Enhancing The Simple HTML Study
 
-In the previous example, we went over creating the configuration file shown [here](https://github.com/revisit-studies/study/blob/v3.0.0/public/demo-html-input/config.json). While that example is still a valid use case for the `revisitpy` package, this may be a configuration that is simpler to write in standard JSON. In this example, we'll go over a use case which more readily requires the `revisitpy` package.
-
-Instead of defining the data for each bar chart directly in the python notebook, suppose we have a CSV file which contains the data for each bar chart. Depending on your specific needs, you may be generating data in R or some other separate Python environment. In these cases, it is extremely useful to have a seamless way to convert raw data into well-defined reVISit components.
-
-Rather than copy this data over into our Jupyter notebook, we will use the built-in `data` function to first import the CSV file and then generate components from the data set using the `Sequence` class's `from_data` method.
+Extend the [simple HTML study](./example_simple_html.md) by generating one trial for each row in a CSV file.
 
 ## Using the Data Parser and `from_data` method
 
@@ -238,28 +234,15 @@ process = rs.serve()
 
 w = rvt.widget(study, server=True)
 
-# In your own Jupyter notebook, calling `w` will now display the widget in a fully interactive manner.
-# w
-```
-**Output:**
-```output
-Server is running in the background at http://localhost:8080
-Copying file from ./assets/introduction.md to /Users/bbollen23/revisit-py-examples/.venv/lib/python3.12/site-packages/revisitpy_server/static/__revisit-widget/assets/introduction.md
-Copying file from ./assets/bar-chart-interaction.html to /Users/bbollen23/revisit-py-examples/.venv/lib/python3.12/site-packages/revisitpy_server/static/__revisit-widget/assets/bar-chart-interaction.html
-Copying file from ./assets/bar-chart-interaction.html to /Users/bbollen23/revisit-py-examples/.venv/lib/python3.12/site-packages/revisitpy_server/static/__revisit-widget/assets/bar-chart-interaction.html
-Copying file from ./assets/bar-chart-interaction.html to /Users/bbollen23/revisit-py-examples/.venv/lib/python3.12/site-packages/revisitpy_server/static/__revisit-widget/assets/bar-chart-interaction.html
-Copying file from ./assets/bar-chart-interaction.html to /Users/bbollen23/revisit-py-examples/.venv/lib/python3.12/site-packages/revisitpy_server/static/__revisit-widget/assets/bar-chart-interaction.html
-Copying file from ./assets/bar-chart-interaction.html to /Users/bbollen23/revisit-py-examples/.venv/lib/python3.12/site-packages/revisitpy_server/static/__revisit-widget/assets/bar-chart-interaction.html
-Copying file from ./assets/bar-chart-interaction.html to /Users/bbollen23/revisit-py-examples/.venv/lib/python3.12/site-packages/revisitpy_server/static/__revisit-widget/assets/bar-chart-interaction.html
-Copying file from ./assets/help.md to /Users/bbollen23/revisit-py-examples/.venv/lib/python3.12/site-packages/revisitpy_server/static/__revisit-widget/assets/help.md
-Copying file from ./assets/revisitLogoSquare.svg to /Users/bbollen23/revisit-py-examples/.venv/lib/python3.12/site-packages/revisitpy_server/static/__revisit-widget/assets/revisitLogoSquare.svg
+w
 ```
 
 import StructuredLinks from '@site/src/components/StructuredLinks/StructuredLinks.tsx';
 
 <StructuredLinks
     codeLinks={[
-        {name: "HTML Input Code", url: "https://github.com/revisit-studies/study/blob/v3.0.0/public/demo-html-input/config.json"}
+        {name: "HTML Input Code (3.0)", url: "https://github.com/revisit-studies/study/blob/v3.0.0/public/demo-html-input/config.json"},
+        {name: "HTML Demo (3.1)", url: "https://github.com/revisit-studies/study/blob/main/public/demo-html/config.json"}
     ]}
     referenceLinks={[
         {name: "reVISitPy Classes", url: "https://revisit.dev/docs/revisitpy-reference/classes/"},
