@@ -10,7 +10,7 @@ const moved = new Map(movedDocRoutes);
 const finalRoute = route => (moved.has(route) ? finalRoute(moved.get(route)) : route);
 // Targets of the redirects other than moved docs.
 const otherTargets = [
-    ...['v1.0.6', 'v2.0.2', 'v2.1.1', 'v2.3.2', 'v2.4.3'].map(version => `docs/${version}/introduction/`),
+    ...['v1.0.6', 'v2.0.2', 'v2.1.1', 'v2.3.2', 'v2.4.4'].map(version => `docs/${version}/introduction/`),
     'docs/introduction/',
     'docs/typedoc/type-aliases/MatrixResponse/',
     'docs/typedoc/type-aliases/RankingResponse/',
@@ -24,7 +24,7 @@ const otherTargets = [
     'adoption/',
 ];
 
-test('retired beta tutorial URLs preserve their topic in a prefixed build', async t => {
+test('retired versions preserve matching topics in a prefixed build', async t => {
   const outDir = await mkdtemp(path.join(os.tmpdir(), 'revisit-redirects-'));
   t.after(() => rm(outDir, { recursive: true, force: true }));
   await writeFile(path.join(outDir, '404.html'), '<html><head></head></html>');
@@ -47,6 +47,11 @@ test('retired beta tutorial URLs preserve their topic in a prefixed build', asyn
       const html = await readFile(file, 'utf8');
       assert.ok(html.includes(`href="${target}"`), file);
     }
+  }
+
+  for (const patch of [0, 1, 2, 3]) {
+    const file = path.join(outDir, 'docs', `v2.4.${patch}`, 'typedoc/interfaces/Option/index.html');
+    assert.ok((await readFile(file, 'utf8')).includes('href="/PR312/docs/v2.4.4/typedoc/interfaces/Option/"'), file);
   }
 
   const samePath = path.join(outDir, 'docs/v1.0.0-beta5/data-and-deployment/firebase-setup/index.html');

@@ -22,7 +22,7 @@ const retiredVersions = {
   ],
   'v2.1.1': ['v2.1.0'],
   'v2.3.2': ['v2.3.0', 'v2.3.1'],
-  'v2.4.3': ['v2.4.0', 'v2.4.1', 'v2.4.2'],
+  'v2.4.4': ['v2.4.0', 'v2.4.1', 'v2.4.2', 'v2.4.3'],
 };
 
 // Pages moved within the maintained docs, as [old path, new path]. Each redirects in Current and
