@@ -1,6 +1,6 @@
 # Simple HTML Study
 
-Here we will get familiar with the syntax of the reVISitPy package. To do this, we'll recreate the config for the simple html study [here](https://github.com/revisit-studies/study/blob/main/public/demo-html-input/config.json). We'll start by first creating the study metadata and the UI configuration.
+Here we will get familiar with the syntax of the reVISitPy package. To do this, we'll recreate the config for the simple html study [here](https://github.com/revisit-studies/study/blob/v2.4.4/public/demo-html-input/config.json). We'll start by first creating the study metadata and the UI configuration.
 
 ```python
 import revisitpy as rvt
@@ -280,7 +280,7 @@ import StructuredLinks from '@site/src/components/StructuredLinks/StructuredLink
 
 <StructuredLinks
     codeLinks={[
-        {name: "HTML Input Code", url: "https://github.com/revisit-studies/study/blob/main/public/demo-html-input/config.json"},
+        {name: "HTML Input Code", url: "https://github.com/revisit-studies/study/blob/v2.4.4/public/demo-html-input/config.json"},
         {name: "Simple HTML Code", url: "https://github.com/revisit-studies/revisitpy-examples/tree/main/example_simple_html"}
     ]}
     referenceLinks={[

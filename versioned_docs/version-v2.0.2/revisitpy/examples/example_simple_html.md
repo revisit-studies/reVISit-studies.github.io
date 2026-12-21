@@ -1,6 +1,6 @@
 # Simple HTML Study
 
-Here we will get familiar with the syntax of the reVISitPy package. To do this, we'll recreate the config for the simple html study [here](https://github.com/revisit-studies/study/blob/main/public/demo-html-input/config.json). We'll start by first creating the study metadata and the UI configuration.
+Here we will get familiar with the syntax of the reVISitPy package. To do this, we'll recreate the config for the simple html study [here](https://github.com/revisit-studies/study/blob/v2.0.2/public/demo-html-input/config.json). We'll start by first creating the study metadata and the UI configuration.
 
 
 ```python
