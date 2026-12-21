@@ -501,7 +501,7 @@ print(sequence.get_components()[0])
 
 #### `component(component_function: Optional[Callable]) -> self`
 
-Maps each component in the current sequence to the result of the inputted `component_function`. This will maintain the entire structure of the sequence and will recursively call this function to replace every component.
+Use `component()` to replace each component in a sequence, including those in nested blocks. Check the printed sequence before running a fixed-order study. Mapping visits each list from last to first and can reverse the order.
 
 The `meta` attributes of components are passed in as arguments to the `component_function`. This makes it especially useful after using the `permute` or `from_data` methods since both add `meta` attributes to the components. If an exception is raised when calling the `component_function`, the original input component will be used in its stead. Additionally, the `component_function` can also take in the `component__` parameter which is the original component that is being transformed.
 
@@ -513,7 +513,7 @@ The `meta` attributes of components are passed in as arguments to the `component
 # Basic component function
 def my_component_function(id, value):
     return rvt.component(
-        component_name__=f"{id}_{value}"
+        component_name__=f"{id}_{value}",
         type='website',
         path='path/to/html',
     )
@@ -542,8 +542,8 @@ print(sequence)
 {
     'order':'fixed',
     'components':[
-        '1_2',
-        '2_7'
+        '2_7',
+        '1_2'
     ]
 }
 '''
@@ -555,9 +555,9 @@ In the example below, we'll use the original component to determine if we want t
 
 ```python
 def my_component_function(id, value, component__):
-    if component__.get('type') === 'website':
+    if component__.get('type') == 'website':
         return rvt.component(
-            component_name__=f"website_{id}_{value}"
+            component_name__=f"website_{id}_{value}",
             type='website',
             path='path/to/html',
             parameters={
@@ -567,12 +567,12 @@ def my_component_function(id, value, component__):
         )
     
     return rvt.component(
-        component_name__=f'questionnaire_{id}_{value}'
+        component_name__=f'questionnaire_{id}_{value}',
         type='questionnaire',
     )
 
 first_boring_component = rvt.component(type='questionnaire',meta={'id': 1, 'value': 2}, component_name__='bor-comp-1')
-second_boring_component = rvt.component(type='website',meta={'id': 2, 'value': 7}, component_name__='bor-comp-2')
+second_boring_component = rvt.component(type='website',path='path/to/html',meta={'id': 2, 'value': 7}, component_name__='bor-comp-2')
 
 sequence = rvt.sequence(
     order='fixed',
@@ -585,8 +585,8 @@ print(sequence)
 {
     'order':'fixed',
     'components':[
-        'questionnaire_1_2',
-        'website_2_7'
+        'website_2_7',
+        'questionnaire_1_2'
     ]
 }
 '''
@@ -596,7 +596,7 @@ print(sequence)
 If you'd like to have your `component_function` always take in all `meta` entries and the original component, you can define your component function using the `kwargs` keyword like `def my_component_function(**kwargs)`. Then, to access each entry, you can use `kwargs.get('my_metadata_key')` and `kwargs.get('component__')`.
 :::
 
-You can find more examples of using the `component` method in the [Scatter JND Example](../../revisitpy/examples/example_jnd_study) where we first construct a sequence by permuting over multiple factors, then using the `component` method to alter the components based on the `meta` that is applied during th permutation method.
+You can find more examples of using the `component` method in the [Scatter JND Example](../../revisitpy/examples/example_jnd_study) where we first construct a sequence by permuting over multiple factors, then using the `component` method to alter the components based on the `meta` that is applied during the permutation method.
 
 
 #### `permute(factors: List[dict], order: 'fixed' | 'latinSquare' | 'random', numSamples: Optional[int]) -> self`
@@ -621,7 +621,7 @@ Permutes the existing components of the sequence over the given `factors`. The p
 
 comp_one = rvt.component(component_name__='my-base', type='markdown', path='./my-markdown.md')
 
-sequence = rvt.component(order='fixed',components=[comp_one])
+sequence = rvt.sequence(order='fixed',components=[comp_one])
 
 sequence.permute(
     factors=[{'condition':'A'}, {'condition':'B'}],
@@ -634,18 +634,17 @@ Expected Output:
 {
     "order": "random", <--- Since there was only one component in the original sequence, order gets overwritten.
     "components": [
-        "my-base_condition:A",
-        "my-base_condition:B" <--- Note that the default behavior appends the factors to the name
+        "my-base__condition:A",
+        "my-base__condition:B" <--- Note that the default behavior appends the factors to the name
     ]
 }
 
 The two components generated are inherently identical, except with different meta attributes.
-These meta attributes are not outputed into the final JSON study config or seen when printing out
-the individual components.
+Check the component metadata with the get method before exporting your study.
 '''
 
 sequence.permute(
-    factors=[{'type':'1'}, {'type': '2'}]
+    factors=[{'type':'1'}, {'type': '2'}],
     order='fixed',
     numSamples=1
 )
@@ -659,16 +658,16 @@ Expected Output:
         {
             "order": "fixed", <--- New order gets added to inner most component blocks.
             "components": [
-                "my-base_condition:A_type:1",
-                "my-base_condition:A_type:2",
+                "my-base__condition:B__type:1",
+                "my-base__condition:B__type:2",
             ],
             "numSamples": 1
         },
         {
             "order": "fixed",
             "components": [
-                "my-base_condition:B_type:1",
-                "my-base_condition:B_type:2",
+                "my-base__condition:A__type:1",
+                "my-base__condition:A__type:2",
             ],
             "numSamples": 1
         },
@@ -688,9 +687,10 @@ def my_comp_function(**kwargs):
     type_ = kwargs.get('type')
     # If condition and type_ are both defined, return new component.
     if condition is not None and type_ is not None:
-        rvt.component(
-            type='website'
-            component_name__=f"{condition}__{type_}"
+        return rvt.component(
+            type='website',
+            path='path/to/html',
+            component_name__=f"{condition}__{type_}",
             parameters={
                 'condition': condition,
                 'type': type_
@@ -713,10 +713,10 @@ sequence = rvt.sequence(order='fixed').permute(
     factors=[{'condition':'A'}, {'condition':'B'}],
     order='random'
 ).permute(
-    factors=[{'type':'1'}, {'type': '2'}]
+    factors=[{'type':'1'}, {'type': '2'}],
     order='fixed',
     numSamples=1,
-).component(component_function) # <-- Uses component method to map each component to the result of the component_function
+).component(my_comp_function)
 
 print(sequence)
 '''
@@ -727,16 +727,16 @@ Expected Output:
         {
             "order": "fixed", <--- New order gets added to inner most component blocks.
             "components": [
-                "A__1",
                 "A__2",
+                "A__1",
             ],
             "numSamples": 1
         },
         {
             "order": "fixed",
             "components": [
-                "B__1",
-                "B__2"
+                "B__2",
+                "B__1"
             ],
             "numSamples": 1
         },
