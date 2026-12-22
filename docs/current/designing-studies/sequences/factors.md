@@ -109,6 +109,8 @@ Each condition keeps its original parameter names; `concat` does not rename them
 ### Action: Sample
 **sample**: randomly selects `numSamples` conditions from the listed `factors` for each participant. Set `samplingStrategy` to `withoutReplacement` or `withReplacement`.
 
+ReVISit selects a named sample once for each participant. Every factor block that references the same named sample uses that participant's same selected conditions, provided the blocks have the same eligible conditions. An inline sample is selected separately wherever it is used.
+
 
 ### Naming Output Parameters
 
@@ -138,6 +140,8 @@ The `factors` listed in an action can be names of other factors or inline action
 ### Ordering
 
 A factor can also be an object with a `values` list and an optional `order` (for example `"random"`) and `numSamples`. The selected order is chosen once per participant and shared by every reference to that factor in the sequence.
+
+In a factor block, `order: "random"` shuffles the selected conditions for that participant, including when the factor uses `sample`; components belonging to each condition stay together. `order: "latinSquare"` is not available on a factor block when its factor is sampled or otherwise ordered per participant. To use Latin-square selection with a subset, put `"order": "latinSquare"` and `"numSamples"` on the factor's `values` definition instead.
 
 
 ## Binding Factors to Components

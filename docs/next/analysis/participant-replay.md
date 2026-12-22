@@ -56,6 +56,8 @@ When both screen and webcam recordings are available for a task, use **Replay la
 
 The recordings share the replay controls, so seeking or changing playback speed keeps them synchronized. See [Record a Participant's webcam](../designing-studies/recording/record-screen.md#turning-on-screen-and-webcam-recording) for setup instructions.
 
+If the screen recording was uploaded but is still processing, replay shows the stimulus with a yellow status alert and the screen video is unavailable. Wait up to 15 minutes after the upload, then reload the replay page to check again. Playback stays unavailable while processing is pending.
+
 ![Participant replay with synchronized screen and webcam videos, Webcam on top selected, and Medium webcam size selected](./img/participant-replay/screen-webcam-layout.png)
 
 The example uses a synthetic screen recording and a test camera feed.

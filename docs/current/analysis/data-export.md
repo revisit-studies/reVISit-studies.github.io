@@ -40,7 +40,7 @@ Use the provenance ZIP download for the complete original and revised submission
 
 ### Interpreting task time
 
-The Tidy CSV reports time in milliseconds. `duration` is the elapsed time for a task. `cleanedDuration` subtracts time when the study page was hidden. Treat `-1` as missing and check `cleanedDurationStatus` for the reason.
+The Tidy CSV reports time in milliseconds. `duration` is the elapsed time for a task. `cleanedDuration` subtracts time when the study page was hidden. A value of `0` is valid, including when the page was hidden for the whole task. Treat `-1` as unavailable and check `cleanedDurationStatus` for the reason.
 
 Sharing a browser tab can keep the page marked visible even when the Participant switches tabs. For these tasks, use `outOfFocusDuration` to see how long the window lacked focus. Clicking the address bar also counts. If `outOfFocusDurationStatus` says `estimated`, brief switches may be missed.
 

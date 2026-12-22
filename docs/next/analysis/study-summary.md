@@ -20,7 +20,7 @@ This section shows key numbers about the study.
 - Correctness – overall percentage of correct answers
 
 :::warning
-Window visibility events are sometimes unreliable and may not fire consistently in certain browsers or situations. When clean time cannot be calculated reliably, the system sets the value to -1 to indicate an issue with the calculation.
+Window visibility events are sometimes unreliable and may not fire consistently in certain browsers or situations. When clean time cannot be calculated reliably, the system sets the value to -1 to indicate an issue with the calculation. A clean time of 0 is valid: it means the study page was hidden for the entire task.
 
 ![Average Clean Time Warning](./img/study-summary/clean-time-warning.png)
 

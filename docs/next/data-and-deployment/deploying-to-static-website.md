@@ -63,6 +63,10 @@ VITE_BASE_PATH="/my-study/"
 
 Rebuild and redeploy after changing the base path. Local development with `yarn serve` still uses `/`.
 
+Study links include preview cards when shared. The GitHub Pages workflow sets the site origin automatically. For a custom build workflow, set `REVISIT_SITE_ORIGIN` to the site's origin (scheme and host, without a path); ReVISit adds `VITE_BASE_PATH` to it when it builds the preview image URLs. Rebuild and redeploy after changing either value.
+
+If a study supplies its own `public/<studyId>/index.html`, the build preserves that file as the study page instead of replacing it with a generated preview. Studies without a supplied `index.html` still get a generated preview page.
+
 ## Deploying using Netlify
 
 For a Netlify site served at the domain root, leave `VITE_BASE_PATH` unset or explicitly set it to `/`. If your `.env` still contains an older subpath value, remove it or replace it with:

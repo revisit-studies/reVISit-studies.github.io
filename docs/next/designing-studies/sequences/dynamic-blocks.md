@@ -29,6 +29,8 @@ The dynamic block function is a TypeScript/JavaScript function that is defined i
 
 In this example, the `dynamicBlock` component is a dynamic block that uses the function defined in `src/public/study-name/dynamic.ts` to determine the next component. The `parameters` field is used to pass any parameters to the function.
 
+The `functionPath` is relative to `src/public/`, and the function file must be present in the deployed study at that exact path. ReVISit loads dynamic function modules before the study starts. If a file is missing or cannot be loaded, the study will not start. This runtime module loading check is separate from parser validation of statically declared React component paths; see [Parser Errors](../testing/parser-errors.md) for static configuration errors. A missing or unloadable dynamic function module may only become apparent when the study starts.
+
 The function in `src/public/study-name/dynamic.ts` uses the following types provided by reVISit:
 
 ```ts title="src/public/study-name/dynamic.ts"

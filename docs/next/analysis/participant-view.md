@@ -15,6 +15,12 @@ If participants started the study with a [URL condition](../designing-studies/se
 
 You can quickly navigate to different studies by using the study switcher in the top right corner.
 
+## Inspect Study Config versions
+
+Open the **Config** tab in the analysis interface to see saved versions of the study's reVISit Spec. The table shows each version's label, short hash, date, time frame, and the number of currently visible participants who used it. The current version is marked **Current**. Analysis filters determine which participants are included in the counts and time frames.
+
+Use **View** to inspect a saved config or **Download** to save it as a JSON file. Select configs with the checkboxes to download several as a ZIP; select exactly two to compare their JSON, with added and removed lines highlighted. The tab lists saved configs available from the study's storage, so it may not include versions that were never saved.
+
 ## Rejecting Participants
 
 Reject participants whose data you want to exclude, for example because they did not follow the instructions. Only study administrators can reject participants or undo a rejection; for other users the buttons are disabled.
