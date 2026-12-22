@@ -109,9 +109,9 @@ const config: Config = {
   themeConfig: {
     announcementBar: {
       // Update the id and content for each new announcement to ensure it is shown to users who have dismissed previous announcements
-      id: "version_3.0",
+      id: "version_3.1",
       content:
-        'We released a new version of reVISit! <a href="/blog/2026/12/10/release-3.0/">Read all about reVISit v3.0!</a> &#127881; ',
+        'We released a new version of reVISit! <a href="/blog/2026/12/21/release-3.1/">Read all about reVISit v3.1!</a> &#127881; ',
       backgroundColor: "#f05a30",
       textColor: "#ffffff",
       isCloseable: true,
